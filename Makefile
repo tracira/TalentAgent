@@ -1,0 +1,48 @@
+COMPOSE := docker compose -f deploy/compose.yaml
+
+.DEFAULT_GOAL := help
+.PHONY: help install up stack down logs migrate run test test-unit lint fmt typecheck check
+
+help: ## List targets
+	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
+
+install: ## Install dependencies from the lockfile
+	uv sync --frozen
+
+up: ## Start Postgres and Redis, then migrate
+	$(COMPOSE) up -d --wait postgres redis
+	$(MAKE) migrate
+
+stack: ## Build and run everything, API included, in containers
+	$(COMPOSE) --profile app up -d --build --wait
+
+down: ## Stop containers (data volume is kept)
+	$(COMPOSE) --profile app down
+
+logs: ## Follow container logs
+	$(COMPOSE) --profile app logs -f
+
+migrate: ## Apply database migrations
+	uv run alembic upgrade head
+
+run: ## Run the API on the host with reload
+	uv run uvicorn app.main:create_app --factory --reload --port 8000
+
+test: ## All tests (needs `make up`)
+	uv run pytest
+
+test-unit: ## Tests that need no services
+	uv run pytest -m "not integration"
+
+lint: ## Lint and check formatting
+	uv run ruff check .
+	uv run ruff format --check .
+
+fmt: ## Fix lint findings and format
+	uv run ruff check --fix .
+	uv run ruff format .
+
+typecheck: ## Static types
+	uv run mypy
+
+check: lint typecheck test ## Everything CI runs, except the image build

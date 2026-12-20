@@ -1,0 +1,8 @@
+# Allowlist: nothing enters the build context unless named here.
+**
+!pyproject.toml
+!uv.lock
+!alembic.ini
+!app/**
+!migrations/**
+**/__pycache__
