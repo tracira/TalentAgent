@@ -1,7 +1,12 @@
 COMPOSE := docker compose -f deploy/compose.yaml
 
 .DEFAULT_GOAL := help
-.PHONY: help install up stack down logs migrate run test test-unit lint fmt typecheck check
+DATA ?= data/kaggle-linkedin/postings.csv
+LIMIT ?= 20000
+SOURCES ?= config/job_sources.toml
+ONLY ?=
+
+.PHONY: help install up stack down logs migrate model ingest-check ingest sync-check sync run test test-unit lint fmt typecheck check
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -25,6 +30,21 @@ logs: ## Follow container logs
 migrate: ## Apply database migrations
 	uv run alembic upgrade head
 
+model: ## Download the pinned embedding model into models/ (checksum-verified)
+	uv run python -I scripts/fetch_model.py
+
+ingest-check: ## Dry run on $(DATA): clean, de-duplicate, sample, report. No database or model
+	uv run python -I scripts/ingest.py kaggle-linkedin --path $(DATA) --limit $(LIMIT) --dry-run
+
+ingest: ## Import $(LIMIT) jobs from $(DATA) (needs `make up` and `make model`)
+	uv run python -I scripts/ingest.py kaggle-linkedin --path $(DATA) --limit $(LIMIT)
+
+sync-check: ## Dry run of the daily sync: fetch the job boards in $(SOURCES), report. No database
+	uv run python -I scripts/sync_jobs.py --config $(SOURCES) --dry-run $(foreach s,$(ONLY),--only $(s))
+
+sync: ## Daily sync: import changed jobs, close vanished ones (needs `make up` and `make model`)
+	uv run python -I scripts/sync_jobs.py --config $(SOURCES) $(foreach s,$(ONLY),--only $(s))
+
 run: ## Run the API on the host with reload
 	uv run uvicorn app.main:create_app --factory --reload --port 8000
 
@@ -45,4 +65,4 @@ fmt: ## Fix lint findings and format
 typecheck: ## Static types
 	uv run mypy
 
-check: lint typecheck test ## Everything CI runs, except the image build
+check: lint typecheck test ## What CI runs, except migration rollback and the image build

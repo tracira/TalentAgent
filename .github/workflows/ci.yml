@@ -68,7 +68,15 @@ jobs:
           uv run alembic upgrade head
           uv run alembic downgrade base
           uv run alembic upgrade head
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: models
+          key: model-${{ hashFiles('app/embeddings/spec.py') }}
+      - name: Embedding model (checksum-verified; cached)
+        run: uv run python -I scripts/fetch_model.py
       - run: uv run pytest -m integration
+        env:
+          TA_REQUIRE_MODEL: "1"
 
   image:
     runs-on: ubuntu-latest

@@ -1,0 +1,43 @@
+from app.embeddings.text import build_embedding_text, prioritize_requirements
+
+POSTING = """About us
+We are a friendly company that makes things.
+
+Requirements:
+- 3 years of Python
+- Experience with Docker
+
+Benefits:
+- Free lunch
+"""
+
+
+def test_requirements_section_moves_to_the_front() -> None:
+    result = prioritize_requirements(POSTING)
+
+    assert result.startswith("Requirements:\n- 3 years of Python")
+    assert "Free lunch" in result  # nothing is dropped
+    assert result.index("3 years of Python") < result.index("friendly company")
+    assert "Requirements:" not in result.split("\n\n", 1)[1]
+
+
+def test_posting_without_a_requirements_header_is_unchanged() -> None:
+    text = "We make things.\nYou will help."
+
+    assert prioritize_requirements(text) == text
+
+
+def test_header_inside_a_sentence_is_not_a_header() -> None:
+    text = "Our requirements are simple: be kind.\nThat is all."
+
+    assert prioritize_requirements(text) == text
+
+
+def test_embedding_text_layout() -> None:
+    text = build_embedding_text("Backend Engineer", ["Python", "Docker"], "Build APIs.")
+
+    assert text == "Backend Engineer\nSkills: Python, Docker\nBuild APIs."
+
+
+def test_skills_line_is_omitted_when_there_are_none() -> None:
+    assert build_embedding_text("Nurse", [], "Care for patients.") == "Nurse\nCare for patients."

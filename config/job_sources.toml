@@ -1,0 +1,41 @@
+# Company job boards that `make sync` reads. One [[sources]] entry per company.
+#
+#   kind     "greenhouse" or "lever"
+#   board    the token in the company's board URL:
+#              boards.greenhouse.io/<board>   or   jobs.lever.co/<board>
+#   company  the name shown on every job of the board
+#   eu       (lever only) true if the board lives on Lever's EU instance
+#
+# To add a company, open its careers page; if the address contains greenhouse.io or lever.co,
+# the last part of that address is the token. Try it with `make sync-check ONLY=<kind>:<board>`.
+# These boards were checked on 2026-12-21 and returned jobs.
+
+[[sources]]
+kind = "greenhouse"
+board = "anthropic"
+company = "Anthropic"
+
+[[sources]]
+kind = "greenhouse"
+board = "stripe"
+company = "Stripe"
+
+[[sources]]
+kind = "greenhouse"
+board = "databricks"
+company = "Databricks"
+
+[[sources]]
+kind = "greenhouse"
+board = "figma"
+company = "Figma"
+
+[[sources]]
+kind = "greenhouse"
+board = "airbnb"
+company = "Airbnb"
+
+[[sources]]
+kind = "lever"
+board = "palantir"
+company = "Palantir"

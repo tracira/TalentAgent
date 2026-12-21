@@ -3,7 +3,9 @@ from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 from app.core.config import Settings
 
 
-def create_engine(settings: Settings) -> AsyncEngine:
+def create_engine(settings: Settings, *, statement_timeout_ms: int | None = None) -> AsyncEngine:
+    """The API uses the configured timeout; batch jobs pass a longer one."""
+    timeout_ms = statement_timeout_ms or settings.db_statement_timeout_ms
     return create_async_engine(
         settings.database_url,
         pool_size=settings.db_pool_size,
@@ -14,6 +16,6 @@ def create_engine(settings: Settings) -> AsyncEngine:
         hide_parameters=True,
         connect_args={
             "timeout": 2,
-            "server_settings": {"statement_timeout": str(settings.db_statement_timeout_ms)},
+            "server_settings": {"statement_timeout": str(timeout_ms)},
         },
     )

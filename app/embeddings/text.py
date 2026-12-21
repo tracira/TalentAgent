@@ -1,0 +1,44 @@
+"""The text that gets embedded. Changing it means bumping TEMPLATE_VERSION."""
+
+import re
+from collections.abc import Sequence
+
+_REQUIREMENTS_HEADER = re.compile(
+    r"^[ \t]*(?:requirements|required qualifications|basic qualifications|"
+    r"minimum qualifications|qualifications|required skills|"
+    r"what you(?:'|’)ll need|what we(?:'|’)re looking for|who you are)"
+    r"[ \t]*:?[ \t]*$",
+    re.IGNORECASE | re.MULTILINE,
+)
+# A short line that ends with ":" or is ALL CAPS starts the next section.
+_ANY_HEADER = re.compile(
+    r"^[ \t]*(?:[A-Z][A-Za-z &/'’-]{2,60}:|[A-Z][A-Z &/'’-]{3,60})[ \t]*$", re.MULTILINE
+)
+_MAX_SECTION_CHARS = 1500
+
+
+def prioritize_requirements(description: str) -> str:
+    """Move the requirements section to the front.
+
+    The model reads at most 512 tokens, and the part of a posting that says what
+    the job needs often comes after the company pitch.
+    """
+    header = _REQUIREMENTS_HEADER.search(description)
+    if header is None:
+        return description
+    following = _ANY_HEADER.search(description, header.end())
+    stop = min(
+        following.start() if following else len(description),
+        header.end() + _MAX_SECTION_CHARS,
+    )
+    section = description[header.start() : stop].strip()
+    rest = (description[: header.start()] + description[stop:]).strip()
+    return f"{section}\n\n{rest}" if rest else section
+
+
+def build_embedding_text(title: str, skill_names: Sequence[str], description: str) -> str:
+    parts = [title.strip()]
+    if skill_names:
+        parts.append("Skills: " + ", ".join(skill_names))
+    parts.append(prioritize_requirements(description))
+    return "\n".join(parts)

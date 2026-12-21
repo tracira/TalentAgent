@@ -1,0 +1,315 @@
+# id	name	category	aliases	flags
+# aliases: '|' separated; '^' prefix = case-sensitive + needs list context, '?' = needs list context.
+# flags (apply to the name): cs = case-sensitive, ctx = needs list context.
+# Ids are permanent: never renumber or reuse; append new skills at the end.
+1	Python	language	python3	
+2	Java	language		
+3	JavaScript	language	ecmascript|^JS	
+4	TypeScript	language	^TS	
+5	C	language		cs,ctx
+6	C++	language	cpp	
+7	C#	language	csharp|c-sharp	
+8	Go	language	golang	cs,ctx
+9	Rust	language		ctx
+10	Ruby	language		ctx
+11	PHP	language		
+12	Swift	language		cs,ctx
+13	Kotlin	language		
+14	Scala	language		ctx
+15	R	language	R programming|R language|RStudio	cs,ctx
+16	MATLAB	language		
+17	Perl	language		
+18	Bash	language	shell scripting|shell script	ctx
+19	PowerShell	language		
+20	SQL	language	T-SQL|PL/SQL|PLSQL	
+21	HTML	language	HTML5	
+22	CSS	language	CSS3|SASS|SCSS	
+23	Objective-C	language		
+24	Dart	language		ctx
+25	Lua	language		ctx
+26	Haskell	language		
+27	Elixir	language		
+28	Clojure	language		
+29	Julia	language		cs,ctx
+30	Groovy	language		ctx
+31	VBA	language	Visual Basic for Applications|Excel VBA	
+32	COBOL	language		
+33	Fortran	language		
+34	SAS	language		cs
+35	Solidity	language		
+36	Verilog	language		
+37	VHDL	language		
+38	React	framework	ReactJS|React.js	ctx
+39	Angular	framework	AngularJS|Angular.js	ctx
+40	Vue	framework	Vue.js|VueJS	ctx
+41	Node.js	framework	NodeJS|?Node	
+42	Express	framework	Express.js|ExpressJS	ctx
+43	Django	framework		
+44	Flask	framework		ctx
+45	FastAPI	framework		
+46	Spring	framework	Spring Boot|Spring Framework|Spring MVC	ctx
+47	.NET	framework	dotnet|.NET Core|ASP.NET|ASP.NET Core|.NET Framework	
+48	Ruby on Rails	framework	?Rails|RoR	
+49	Laravel	framework		
+50	Next.js	framework	NextJS	
+51	jQuery	framework		
+52	Bootstrap	framework		ctx
+53	Tailwind CSS	framework	Tailwind	
+54	Redux	framework		
+55	GraphQL	framework		
+56	REST APIs	framework	REST API|RESTful|RESTful APIs|^REST	
+57	gRPC	framework		
+58	React Native	framework		
+59	Flutter	framework		
+60	Android	platform	Android SDK|Android Studio	
+61	iOS	platform	iOS development	cs
+62	TensorFlow	ml		
+63	PyTorch	ml		
+64	Keras	ml		
+65	scikit-learn	ml	sklearn|scikit learn	
+66	Pandas	data		ctx
+67	NumPy	data		
+68	Apache Spark	data	PySpark|?Spark	
+69	Hadoop	data	HDFS|MapReduce	
+70	Apache Kafka	data	Kafka	
+71	Apache Airflow	data	Airflow	
+72	dbt	data		ctx
+73	Apache Flink	data	Flink	
+74	Hive	data	Apache Hive	ctx
+75	Snowflake	data		
+76	Databricks	data		
+77	Tableau	data		
+78	Power BI	data	PowerBI	
+79	Looker	data		
+80	RabbitMQ	data		
+81	Celery	framework		ctx
+82	Microsoft Excel	office	MS Excel|?Excel	
+83	Microsoft Word	office	MS Word	
+84	Microsoft PowerPoint	office	PowerPoint|MS PowerPoint	
+85	Microsoft Outlook	office		
+86	Microsoft Office	office	MS Office|Office 365|Microsoft 365|Microsoft Office Suite	
+87	Google Workspace	office	G Suite|Google Docs|Google Sheets	
+88	PostgreSQL	database	Postgres|psql	
+89	MySQL	database	MariaDB	
+90	MongoDB	database	Mongo	
+91	Redis	database		
+92	Elasticsearch	database	Elastic Search|OpenSearch	
+93	Cassandra	database		ctx
+94	DynamoDB	database		
+95	SQL Server	database	MSSQL|Microsoft SQL Server	
+96	Oracle Database	database	Oracle DB|Oracle SQL	
+97	SQLite	database		
+98	Neo4j	database		
+99	BigQuery	database		
+100	Redshift	database		
+101	NoSQL	database		
+102	AWS	cloud	Amazon Web Services	
+103	Azure	cloud	Microsoft Azure	
+104	Google Cloud Platform	cloud	GCP|Google Cloud	
+105	AWS Lambda	cloud	Lambda functions	
+106	Serverless	cloud		ctx
+107	Docker	devops		
+108	Kubernetes	devops	K8s	
+109	Terraform	devops		
+110	Ansible	devops		
+111	Jenkins	devops		
+112	GitHub Actions	devops		
+113	GitLab	devops	GitLab CI	
+114	CI/CD	devops	CICD|continuous integration|continuous delivery|continuous deployment	
+115	Git	devops		
+116	GitHub	devops		
+117	Linux	devops	Unix	
+118	Helm	devops		ctx
+119	Prometheus	devops		
+120	Grafana	devops		
+121	Nginx	devops		
+122	DevOps	devops		
+123	Site Reliability Engineering	devops	SRE	
+124	Datadog	devops		
+125	Splunk	devops		
+126	Puppet	devops		cs,ctx
+127	Microservices	architecture	microservice	
+128	Machine Learning	ml	^ML	
+129	Deep Learning	ml		
+130	Natural Language Processing	ml	NLP	
+131	Computer Vision	ml		
+132	Large Language Models	ml	LLM|LLMs|GPT	
+133	Statistics	data	statistical analysis|statistical modeling	
+134	Data Analysis	data	data analytics	
+135	Data Visualization	data		
+136	ETL	data	ELT|data pipelines	
+137	Data Warehousing	data	data warehouse	
+138	Data Modeling	data		
+139	Predictive Modeling	data		
+140	A/B Testing	data	AB testing|split testing	
+141	Agile	practice		
+142	Scrum	practice		
+143	Kanban	practice		
+144	Test-Driven Development	practice	TDD	
+145	Unit Testing	practice		
+146	Software Development Life Cycle	practice	SDLC	
+147	Object-Oriented Programming	practice	OOP|object oriented	
+148	Data Structures	practice	data structures and algorithms|DSA	
+149	System Design	practice	distributed systems	
+150	API Development	practice	API design	
+151	Code Review	practice	code reviews|peer review	
+152	Technical Documentation	practice	technical writing	
+153	Selenium	tool		
+154	JUnit	tool		
+155	Pytest	tool		
+156	Jest	tool		ctx
+157	Cypress	tool		ctx
+158	Postman	tool		
+159	Jira	tool		
+160	Confluence	tool		
+161	Figma	design		
+162	Adobe Photoshop	design	Photoshop	
+163	Adobe Illustrator	design	Illustrator	
+164	Adobe InDesign	design	InDesign	
+165	Adobe Creative Suite	design	Adobe Creative Cloud|Creative Suite	
+166	UX Design	design	user experience|UX	
+167	UI Design	design	user interface design|^UI	
+168	Product Management	business		
+169	Project Management	business		
+170	PMP	certification	Project Management Professional	cs
+171	Six Sigma	business	Lean Six Sigma	
+172	Lean Manufacturing	business		
+173	Cybersecurity	security	information security|InfoSec|cyber security	
+174	SIEM	security		
+175	Penetration Testing	security	pentesting|pen testing|ethical hacking	
+176	SOC 2	security		
+177	ISO 27001	security		
+178	OWASP	security		
+179	Vulnerability Management	security	vulnerability assessment	
+180	NIST	security		
+181	Identity and Access Management	security	IAM	
+182	Encryption	security	cryptography	
+183	Firewalls	security	firewall	
+184	TCP/IP	network		
+185	Cisco	network	Cisco IOS	
+186	CCNA	certification		cs
+187	Active Directory	systems		
+188	VMware	systems	vSphere	
+189	Windows Server	systems		
+190	Help Desk	support	service desk|IT support|technical support	
+191	ITIL	practice		
+192	Embedded Systems	engineering	firmware|RTOS	
+193	FPGA	engineering		
+194	AutoCAD	engineering		
+195	SolidWorks	engineering		
+196	Revit	engineering		
+197	CAD	engineering	computer-aided design	cs
+198	PLC	engineering	programmable logic controllers	cs
+199	Unity	engineering	Unity3D	ctx
+200	Unreal Engine	engineering		
+201	Blockchain	engineering	smart contracts	
+202	Salesforce	business-tool	SFDC	
+203	SAP	business-tool	SAP ERP	cs
+204	Workday	business-tool		ctx
+205	ServiceNow	business-tool		
+206	HubSpot	business-tool		
+207	QuickBooks	business-tool		
+208	NetSuite	business-tool		
+209	ERP	business-tool	enterprise resource planning	
+210	CRM	business-tool	Customer Relationship Management	
+211	Microsoft Dynamics	business-tool	Dynamics 365	
+212	Zendesk	business-tool		
+213	Shopify	business-tool		
+214	Asana	business-tool		
+215	Slack	business-tool		ctx
+216	B2B Sales	sales		
+217	Inside Sales	sales		
+218	Cold Calling	sales	cold calls|outbound calls	
+219	Lead Generation	sales		
+220	Account Management	sales		
+221	Business Development	sales		
+222	Negotiation	sales	negotiating	
+223	Sales Forecasting	sales		
+224	Customer Service	customer	customer support|client service|customer care	
+225	Customer Success	customer		
+226	Call Center	customer	contact center	
+227	SEO	marketing	search engine optimization	
+228	SEM	marketing	search engine marketing|PPC|pay-per-click	
+229	Google Analytics	marketing		
+230	Google Ads	marketing	AdWords	
+231	Social Media Marketing	marketing	social media management|social media	
+232	Content Marketing	marketing	content strategy	
+233	Email Marketing	marketing		
+234	Copywriting	marketing		
+235	Marketing Automation	marketing	Marketo|Eloqua	
+236	Brand Management	marketing		
+237	Market Research	marketing		
+238	Public Relations	marketing		
+239	Accounting	finance		
+240	Accounts Payable	finance		
+241	Accounts Receivable	finance		
+242	Bookkeeping	finance		
+243	Financial Analysis	finance		
+244	Financial Reporting	finance		
+245	Financial Modeling	finance		
+246	Budgeting	finance	budget management	
+247	Forecasting	finance		
+248	GAAP	finance		
+249	Auditing	finance	internal audit|audits	
+250	Payroll	finance		
+251	Tax Preparation	finance		
+252	CPA	certification	Certified Public Accountant	cs
+253	Account Reconciliation	finance	reconciliations	
+254	Risk Management	finance		
+255	Underwriting	finance		
+256	Mortgage Lending	finance		
+257	Recruiting	hr	talent acquisition|sourcing candidates	
+258	Onboarding	hr		
+259	Employee Relations	hr		
+260	HRIS	hr		
+261	Benefits Administration	hr		
+262	Data Entry	admin		
+263	Scheduling	admin	calendar management	
+264	Office Administration	admin	administrative support|office management	
+265	Event Planning	admin		
+266	Bilingual	language-skill		
+267	Spanish	language-skill		
+268	Registered Nurse	healthcare	^RN	
+269	Licensed Practical Nurse	healthcare	^LPN	
+270	Certified Nursing Assistant	healthcare	^CNA	
+271	Basic Life Support	healthcare	^BLS	
+272	CPR	healthcare	cardiopulmonary resuscitation	
+273	ACLS	healthcare	Advanced Cardiac Life Support	
+274	Patient Care	healthcare		
+275	Electronic Health Records	healthcare	EHR|EMR|electronic medical records|?Epic	
+276	HIPAA	healthcare		
+277	Phlebotomy	healthcare		
+278	Medical Coding	healthcare	ICD-10|CPT coding|medical billing	
+279	Clinical Research	healthcare		
+280	Medication Administration	healthcare		
+281	Home Health	healthcare		
+282	Physical Therapy	healthcare		
+283	Mental Health	healthcare	behavioral health	
+284	Forklift	operations	forklift operation|pallet jack	
+285	Inventory Management	operations	inventory control	
+286	Supply Chain	operations	supply chain management	
+287	Logistics	operations		
+288	Warehouse Operations	operations	warehousing|order picking	
+289	Quality Assurance	operations	QA|quality control|QC	
+290	Preventive Maintenance	operations		
+291	Commercial Driver's License	operations	^CDL	
+292	HVAC	trades		
+293	Welding	trades		
+294	CNC Machining	trades	CNC	
+295	Blueprint Reading	trades	blueprints|read blueprints	
+296	Plumbing	trades		
+297	OSHA	safety		
+298	Workplace Safety	safety	health and safety	
+299	Cash Handling	retail		
+300	Point of Sale	retail	POS systems|^POS	
+301	Merchandising	retail	visual merchandising	
+302	Food Safety	food	ServSafe|food handler	
+303	Food Preparation	food		
+304	Construction Management	construction		
+305	Estimating	construction		
+306	Curriculum Development	education	lesson planning	
+307	Classroom Management	education		
+308	Tutoring	education		
+309	Legal Research	legal		
+310	Contract Management	legal		
+311	Compliance	legal	regulatory compliance	
