@@ -37,7 +37,9 @@ from app.ingest.sync import clean_feed, sync_sources  # noqa: E402
 from app.matching.skills import Vocabulary  # noqa: E402
 
 SYNC_STATEMENT_TIMEOUT_MS = 120_000  # HNSW maintenance makes batch inserts slower than queries
-_LEFTOVER_TAG = re.compile(r"</?[a-zA-Z][a-zA-Z0-9]*(?:\s[^<>]*)?/?>")
+_LEFTOVER_MARKUP = re.compile(  # a tag or an entity that cleaning should have removed
+    r"</?[a-zA-Z][a-zA-Z0-9]*(?:\s[^<>]*)?/?>|&(?:[a-zA-Z]+|#[0-9]+|#x[0-9a-fA-F]+);"
+)
 
 
 def describe(spec: SourceSpec, raw: list[RawJob], vocab: Vocabulary) -> dict[str, object]:
@@ -54,7 +56,7 @@ def describe(spec: SourceSpec, raw: list[RawJob], vocab: Vocabulary) -> dict[str
         if jobs
         else 0,
         "descriptions_with_leftover_html": sum(
-            1 for j in jobs if _LEFTOVER_TAG.search(j.description)
+            1 for j in jobs if _LEFTOVER_MARKUP.search(j.description)
         ),
         "jobs_with_at_least_one_skill": round(sum(1 for ids in per_job if ids) / len(per_job), 3)
         if per_job

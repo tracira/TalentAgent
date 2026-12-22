@@ -47,7 +47,7 @@ class Rejection(StrEnum):
 # Only well-known tags are touched, so text such as "salary <$50k and >$30k" survives.
 _LIST_ITEM = re.compile(r"<li\b[^>]*>", re.IGNORECASE)
 _BLOCK_TAG = re.compile(
-    r"</?(?:br|p|div|ul|ol|h[1-6]|table|tr|hr|blockquote|pre)\b[^>]*>", re.IGNORECASE
+    r"</?(?:br|p|div|ul|ol|h[1-6]|table|tr|hr|blockquote|pre|header|footer)\b[^>]*>", re.IGNORECASE
 )
 _INLINE_TAG = re.compile(
     r"</?(?:li|span|strong|b|em|i|u|a|font|td|th|tbody|thead|section|article|small|sup|sub)\b[^>]*>",

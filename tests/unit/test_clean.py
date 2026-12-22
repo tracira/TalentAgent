@@ -47,6 +47,7 @@ def test_text_that_only_looks_like_a_tag_survives() -> None:
 
 def test_rules_and_quotes_break_lines_like_other_blocks() -> None:
     assert clean_text("one<hr>two<blockquote>three</blockquote>four") == "one\ntwo\nthree\nfour"
+    assert clean_text("one<header></header>two<footer>three") == "one\n\ntwo\nthree"
 
 
 def test_source_of_is_everything_before_the_last_colon() -> None:

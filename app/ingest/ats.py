@@ -10,6 +10,7 @@ close every job of that company.
 """
 
 import asyncio
+import html
 import json
 import re
 import tomllib
@@ -204,7 +205,9 @@ def parse_greenhouse(spec: SourceSpec, payload: object) -> list[RawJob]:
                 title=_text(job.get("title")),
                 company=spec.company,
                 location=place,
-                description=_text(job.get("content")),  # HTML, entity-escaped
+                # The feed escapes the whole HTML once. Undo that here, so that cleaning sees
+                # real HTML and also decodes the entities written inside it.
+                description=html.unescape(_text(job.get("content"))),
                 remote=_mentions_remote(place),
                 url=_text(job.get("absolute_url")),
             )

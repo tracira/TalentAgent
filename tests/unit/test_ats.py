@@ -1,5 +1,6 @@
 """Job-board adapters. Offline: HTTP is answered by httpx.MockTransport."""
 
+import html
 import json
 from collections.abc import Callable
 from pathlib import Path
@@ -77,6 +78,19 @@ def test_greenhouse_description_is_unescaped_and_stripped_by_cleaning() -> None:
     assert isinstance(cleaned, CleanJob)
     assert "<" not in cleaned.description and "&lt;" not in cleaned.description
     assert "• Python" in cleaned.description
+
+
+def test_greenhouse_entities_inside_the_html_are_decoded_too() -> None:
+    # The feed escapes the whole HTML once, so the HTML's own "&nbsp;" arrives as "&amp;nbsp;".
+    html_body = f"<p>{BODY}</p><p>R&amp;D&nbsp;team &mdash; salary &lt;$50k</p>"
+    (raw,) = parse_greenhouse(
+        GREENHOUSE, {"jobs": [greenhouse_job(content=html.escape(html_body))]}
+    )
+
+    cleaned = clean_record(raw)
+
+    assert isinstance(cleaned, CleanJob)
+    assert cleaned.description.endswith("R&D team — salary <$50k")
 
 
 def test_greenhouse_job_without_an_id_is_skipped() -> None:

@@ -51,8 +51,11 @@ back, so a scheduler notices.
 5xx with backoff (honouring `Retry-After`, at most 60 s), a 64 MB response cap, no redirects, and a
 generic `User-Agent`. No conditional requests: one request per board per day does not need them.
 
-**7. Same cleaning as the Kaggle data.** The one change: `<hr>`, `<blockquote>` and `<pre>` now break
-lines, since they were the only markup left in the real boards.
+**7. Same cleaning as the Kaggle data.** Two changes came from the real boards. `<hr>`,
+`<blockquote>`, `<pre>`, `<header>` and `<footer>` now break lines. Greenhouse's `content` is escaped
+once as a whole, so the adapter unescapes it before cleaning; without that, entities written inside
+the HTML (`&nbsp;`, `&amp;`) stayed in 2,310 of 2,835 stored descriptions. The first check looked
+only for leftover tags and missed them; `make sync-check` now counts entities too.
 
 **8. `url` is not part of `content_hash`.** A link-only change does not re-embed a job, and is not
 picked up until the content changes. Greenhouse and Lever links are stable.
