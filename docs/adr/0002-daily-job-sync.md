@@ -59,6 +59,14 @@ picked up until the content changes. Greenhouse and Lever links are stable.
 
 **9. `httpx` is now a runtime dependency** (it was dev-only). It is already in the lockfile.
 
+**10. Schedule with launchd, from a copy outside the project folder.**
+A launchd agent gets `Operation not permitted` when it reads a file under `~/Downloads` (checked on
+macOS 26). Instead of widening the permissions of the Python interpreter, or requiring the repository
+to move, `scripts/schedule.py` copies what the job needs to `~/Library/Application Support/TalentAgent`
+and builds a virtualenv there from uv's cache. The cost is that the copy goes stale until
+`make schedule-on` is run again. A scheduler inside Docker Compose would avoid that and fit the EC2
+deployment better, but needs the model in the image; revisit when the API image carries it (M2).
+
 ## Measurements
 
 Six boards (Anthropic, Stripe, Databricks, Figma, Airbnb on Greenhouse; Palantir on Lever), arm64 Mac,
@@ -81,5 +89,6 @@ CPU only, real model, a temporary database:
   `duplicate_key`.
 - The boards are tech companies. The skill vocabulary fits them, but the mix is narrow.
 - Job descriptions are the companies' text. They are used here for matching; do not republish them.
-- Scheduling is not installed (see the README). The Docker image has not been rebuilt with `httpx`; the
-  next build installs it, and nothing in the image uses it yet.
+- The schedule is for one Mac. Deployment needs its own.
+- The Docker image has not been rebuilt with `httpx`; the next build installs it, and nothing in the
+  image uses it yet.

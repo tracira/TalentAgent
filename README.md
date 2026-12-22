@@ -67,9 +67,25 @@ make sync ONLY="greenhouse:stripe lever:palantir"  # a subset
   `uv run python -I scripts/sync_jobs.py --allow-mass-close`.
 - **Exit code** is 0 when every board synced, 1 if one failed or was held back. The other boards are
   synced either way.
-- **Scheduling** is not set up by this repo. On a machine that stays on, a crontab line such as
-  `0 4 * * * cd /path/to/TalentAgent && make sync >> sync.log 2>&1` does it (cron needs `uv` on its
-  `PATH`). A laptop that is asleep at 04:00 skips that day; the next run catches up.
+
+### Running it every day (macOS)
+
+```bash
+make schedule-on               # every day at 10:00; HOUR=8 MINUTE=30 to change
+make schedule-status           # next setting, last exit code, end of the log
+make schedule-run              # run it now
+make schedule-off              # remove it
+```
+
+macOS does not let background jobs read `~/Downloads`, `~/Desktop` or `~/Documents`, so
+`schedule-on` installs a copy (code, config, model; about 300 MB) under
+`~/Library/Application Support/TalentAgent`, and a launchd agent runs that copy.
+**Run `make schedule-on` again after changing the code or `config/job_sources.toml`.**
+
+The job starts Docker Desktop and Postgres if they are not running, and stops Postgres again if it
+was stopped before. A run missed while the Mac slept happens when it wakes; a run missed while it was
+powered off is skipped, and the next one catches up. The log is `~/Library/Logs/TalentAgent-sync.log`;
+a failed run also raises a macOS notification.
 
 ## Endpoints
 
@@ -91,7 +107,7 @@ app/
   ingest/       cleaning, sampling, importing, job boards (ats.py), daily sync (sync.py)
 config/         job_sources.toml: which company boards to sync
 migrations/     Alembic (0001 pgvector, 0002 core tables, 0003 event tables, 0004 job sources)
-scripts/        fetch_model.py, ingest.py, sync_jobs.py
+scripts/        fetch_model.py, ingest.py, sync_jobs.py, schedule.py, daily_sync.py
 tests/          unit (no services) and integration (Postgres, Redis, the model)
 deploy/         Compose
 docs/adr/       Architecture decision records

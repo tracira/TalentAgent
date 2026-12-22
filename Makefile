@@ -5,8 +5,10 @@ DATA ?= data/kaggle-linkedin/postings.csv
 LIMIT ?= 20000
 SOURCES ?= config/job_sources.toml
 ONLY ?=
+HOUR ?= 10
+MINUTE ?= 0
 
-.PHONY: help install up stack down logs migrate model ingest-check ingest sync-check sync run test test-unit lint fmt typecheck check
+.PHONY: help install up stack down logs migrate model ingest-check ingest sync-check sync schedule-on schedule-off schedule-status schedule-run run test test-unit lint fmt typecheck check
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -44,6 +46,18 @@ sync-check: ## Dry run of the daily sync: fetch the job boards in $(SOURCES), re
 
 sync: ## Daily sync: import changed jobs, close vanished ones (needs `make up` and `make model`)
 	uv run python -I scripts/sync_jobs.py --config $(SOURCES) $(foreach s,$(ONLY),--only $(s))
+
+schedule-on: ## Sync every day at HOUR:MINUTE (macOS launchd; installs a copy outside this folder)
+	uv run python -I scripts/schedule.py on --hour $(HOUR) --minute $(MINUTE)
+
+schedule-off: ## Remove the daily schedule and the installed copy
+	uv run python -I scripts/schedule.py off
+
+schedule-status: ## Show the schedule, last exit code and end of the log
+	uv run python -I scripts/schedule.py status
+
+schedule-run: ## Run the scheduled job now
+	uv run python -I scripts/schedule.py run
 
 run: ## Run the API on the host with reload
 	uv run uvicorn app.main:create_app --factory --reload --port 8000
