@@ -2,17 +2,20 @@
 
 import pytest
 from httpx import ASGITransport, AsyncClient, Response
+from pydantic import SecretStr
 from sqlalchemy import text
 
 from app.core.config import Settings
 from app.db.session import create_engine
 from app.main import create_app
+from tests.fakes import FakeEncoder
 
 pytestmark = pytest.mark.integration
 
 
 async def _get_readyz(settings: Settings) -> Response:
-    app = create_app(settings)
+    settings = settings.model_copy(update={"jwt_secret": SecretStr("x" * 32)})
+    app = create_app(settings, encoder=FakeEncoder())
     async with (
         app.router.lifespan_context(app),
         AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client,

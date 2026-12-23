@@ -12,6 +12,8 @@ COPY --from=builder /srv/.venv /srv/.venv
 COPY alembic.ini ./
 COPY migrations ./migrations
 COPY app ./app
+# The model is part of the image; nothing is downloaded at run time. `make model` first.
+COPY models/bge-small-en-v1.5 ./models/bge-small-en-v1.5
 ENV PATH="/srv/.venv/bin:$PATH" PYTHONUNBUFFERED=1
 USER app
 EXPOSE 8000

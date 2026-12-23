@@ -4,6 +4,7 @@ import logging
 import time
 from collections.abc import Sequence
 from dataclasses import dataclass
+from typing import Any
 
 from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
@@ -55,6 +56,36 @@ async def sync_skills(engine: AsyncEngine, vocab: Vocabulary) -> None:
     ]
     async with engine.begin() as connection:
         await connection.execute(upsert, rows)
+
+
+def build_job_records(
+    jobs: Sequence[CleanJob], encoder: Encoder, vocab: Vocabulary
+) -> list[dict[str, Any]]:
+    """Column values for `jobs`: skills extracted and text embedded. CPU-bound."""
+    skill_ids = [vocab.extract(f"{job.title}\n{job.description}") for job in jobs]
+    texts = [
+        build_embedding_text(job.title, vocab.names(ids), job.description)
+        for job, ids in zip(jobs, skill_ids, strict=True)
+    ]
+    vectors = encoder.encode(texts)
+    return [
+        {
+            "external_id": job.external_id,
+            "title": job.title,
+            "company": job.company,
+            "location": job.location,
+            "remote": job.remote,
+            "description": job.description,
+            "skill_ids": ids,
+            "embedding": vectors[index],
+            "model_version": encoder.model_version,
+            "skills_version": vocab.version,
+            "content_hash": content_hash(job),
+            "source": source_of(job.external_id),
+            "url": job.url,
+        }
+        for index, (job, ids) in enumerate(zip(jobs, skill_ids, strict=True))
+    ]
 
 
 async def ingest_jobs(
@@ -111,30 +142,7 @@ async def ingest_jobs(
                 pending.append(job)
 
         if pending:
-            skill_ids = [vocab.extract(f"{job.title}\n{job.description}") for job in pending]
-            texts = [
-                build_embedding_text(job.title, vocab.names(ids), job.description)
-                for job, ids in zip(pending, skill_ids, strict=True)
-            ]
-            vectors = encoder.encode(texts)
-            records = [
-                {
-                    "external_id": job.external_id,
-                    "title": job.title,
-                    "company": job.company,
-                    "location": job.location,
-                    "remote": job.remote,
-                    "description": job.description,
-                    "skill_ids": ids,
-                    "embedding": vectors[index],
-                    "model_version": encoder.model_version,
-                    "skills_version": vocab.version,
-                    "content_hash": hashes[job.external_id],
-                    "source": source_of(job.external_id),
-                    "url": job.url,
-                }
-                for index, (job, ids) in enumerate(zip(pending, skill_ids, strict=True))
-            ]
+            records = build_job_records(pending, encoder, vocab)
             async with engine.begin() as connection:
                 await connection.execute(upsert, records)
 

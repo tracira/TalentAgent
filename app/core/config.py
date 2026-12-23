@@ -1,7 +1,10 @@
+from pathlib import Path
 from typing import Literal
 
-from pydantic import model_validator
+from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from app.embeddings.spec import DEFAULT_MODEL_DIR
 
 LOCAL_DATABASE_URL = "postgresql+asyncpg://talent:talent@localhost:5433/talent"
 
@@ -24,6 +27,24 @@ class Settings(BaseSettings):
     redis_connect_timeout_ms: int = 250
 
     readiness_timeout_s: float = 1.0
+
+    # HS256 key for API tokens. No default: a secret committed to the repository would let
+    # anyone mint tokens. Only the API needs it; `make secret` writes one to .env.
+    jwt_secret: SecretStr | None = None
+    jwt_issuer: str = "talentagent"
+    jwt_audience: str = "talentagent-api"
+
+    # Matching. alpha is chosen on the dev profiles only, see eval/reports/relevance.md.
+    # score = alpha * similarity + (1 - alpha) * skill overlap. Close to 1 because cosine
+    # similarity varies far less than the overlap between the jobs being reordered.
+    match_alpha: float = Field(0.97, ge=0, le=1)
+    match_recall_size: int = Field(100, ge=10, le=1000)
+    # 200, not 100: Recall@100 at 20K jobs is 0.93 at 100 and 0.98 at 200 (loadtest/reports).
+    hnsw_ef_search: int = Field(200, ge=10, le=1000)
+    skill_stats_ttl_s: float = 300.0
+
+    model_dir: Path = DEFAULT_MODEL_DIR
+    embed_concurrency: int = Field(2, ge=1, le=64)
 
     @model_validator(mode="after")
     def _reject_local_credentials_in_prod(self) -> "Settings":

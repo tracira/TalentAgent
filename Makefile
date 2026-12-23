@@ -5,10 +5,12 @@ DATA ?= data/kaggle-linkedin/postings.csv
 LIMIT ?= 20000
 SOURCES ?= config/job_sources.toml
 ONLY ?=
+SUB ?= dev-user
+ADMIN ?=
 HOUR ?= 10
 MINUTE ?= 0
 
-.PHONY: help install up stack down logs migrate model ingest-check ingest sync-check sync schedule-on schedule-off schedule-status schedule-run run test test-unit lint fmt typecheck check
+.PHONY: help secret token install up stack down logs migrate model ingest-check ingest sync-check sync schedule-on schedule-off schedule-status schedule-run run test test-unit lint fmt typecheck check
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -20,8 +22,14 @@ up: ## Start Postgres and Redis, then migrate
 	$(COMPOSE) up -d --wait postgres redis
 	$(MAKE) migrate
 
-stack: ## Build and run everything, API included, in containers
-	$(COMPOSE) --profile app up -d --build --wait
+stack: secret model ## Build and run everything, API included, in containers
+	$(COMPOSE) --env-file .env --profile app up -d --build --wait
+
+secret: ## Write a random TA_JWT_SECRET to .env (keeps an existing one)
+	uv run python -I scripts/dev_token.py secret
+
+token: ## Print a local API token: make token SUB=alice [ADMIN=1]
+	@uv run python -I scripts/dev_token.py token --sub '$(SUB)' $(if $(ADMIN),--admin)
 
 down: ## Stop containers (data volume is kept)
 	$(COMPOSE) --profile app down
@@ -59,7 +67,7 @@ schedule-status: ## Show the schedule, last exit code and end of the log
 schedule-run: ## Run the scheduled job now
 	uv run python -I scripts/schedule.py run
 
-run: ## Run the API on the host with reload
+run: secret ## Run the API on the host with reload (needs `make up` and `make model`)
 	uv run uvicorn app.main:create_app --factory --reload --port 8000
 
 test: ## All tests (needs `make up`)

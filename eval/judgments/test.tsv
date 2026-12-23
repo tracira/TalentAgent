@@ -1,0 +1,1280 @@
+profile_id	external_id	grade	company	title
+p02	greenhouse:anthropic:5110511008	0	Anthropic	Staff+ Software Engineer, Developer Productivity
+p02	greenhouse:anthropic:5301737008	1	Anthropic	Staff+ Software Engineer, Caching
+p02	greenhouse:anthropic:5301750008	0	Anthropic	Staff+ Software Engineer, Databases
+p02	greenhouse:anthropic:5367436008	1	Anthropic	Staff Software Engineer, Environments Infrastructure
+p02	greenhouse:anthropic:5499334008	0	Anthropic	Staff+ Software Engineer, Internal Tooling Platform
+p02	greenhouse:anthropic:5510980008	1	Anthropic	Staff+ Software Engineer, Developer Experience
+p02	greenhouse:databricks:7642799002	2	Databricks	Staff Software Engineer - Backend
+p02	greenhouse:databricks:7737233002	3	Databricks	Software Engineer - Backend
+p02	greenhouse:databricks:7807722002	1	Databricks	Senior Staff Software Engineer - App and Partner Ecosystem
+p02	greenhouse:databricks:8012691002	2	Databricks	Software Engineer - Distributed Data Systems
+p02	greenhouse:databricks:8029671002	2	Databricks	Senior Software Engineer - Backend
+p02	greenhouse:databricks:8029679002	2	Databricks	Senior Software Engineer - Fullstack
+p02	greenhouse:databricks:8220840002	1	Databricks	Staff Fullstack Engineer, Agentic Applications
+p02	greenhouse:databricks:8421894002	1	Databricks	Senior Staff Software Engineer - Backend
+p02	greenhouse:databricks:8502991002	0	Databricks	Solutions Architect - Games
+p02	greenhouse:databricks:8530855002	0	Databricks	Staff Forward Deployed Engineer
+p02	greenhouse:databricks:8555674002	0	Databricks	Sr. Staff Forward Deployed Engineer
+p02	greenhouse:databricks:8555864002	0	Databricks	Sr. Staff Software Engineer - Managed Tables
+p02	greenhouse:databricks:8639477002	1	Databricks	Staff Software Engineer, Technical Lead, Lakebase Manager (LBM)
+p02	greenhouse:databricks:8679982002	1	Databricks	Sr Software Engineer - Agentic Applications (Full Stack)
+p02	greenhouse:databricks:8829053002	2	Databricks	Senior Software Engineer, Digital Employee Experience
+p02	greenhouse:databricks:8918882002	1	Databricks	Senior Solutions Engineer
+p02	greenhouse:databricks:8978977002	0	Databricks	Senior Engineering Manager - Managed Tables
+p02	greenhouse:databricks:8996166002	1	Databricks	Sr. Staff Certification Platform Engineer
+p02	greenhouse:figma:5552549004	1	Figma	Software Engineer - Distributed Systems
+p02	greenhouse:figma:6223657004	0	Figma	Manager, Software Engineering - Production Engineering
+p02	greenhouse:figma:6235282004	0	Figma	Manager, Software Engineering - AI Design Systems
+p02	greenhouse:figma:6242561004	2	Figma	Software Engineer - Application Platform
+p02	greenhouse:stripe:7543868	2	Stripe	Software Engineer, Financial Business Insights
+p02	greenhouse:stripe:8185012	2	Stripe	Software Engineer, Payin
+p02	greenhouse:stripe:8231178	2	Stripe	Software Engineer, Storage Integrations
+p02	greenhouse:stripe:8261010	1	Stripe	Staff Backend Engineer, Supportability Decisions
+p02	greenhouse:stripe:8315954	2	Stripe	Full-Stack Software Engineer, Communication Tools
+p02	greenhouse:stripe:8384567	2	Stripe	Software Engineer, Vulnerability Management
+p02	greenhouse:stripe:8501360	0	Stripe	Staff Software Engineer, Transactional Databases
+p02	lever:palantir:1345438c-ebfc-4fa5-b545-30c1414f317c	3	Palantir	Backend Software Engineer - Defense
+p02	lever:palantir:15844944-fb69-4b57-9531-e988650b20c6	0	Palantir	Software Engineer, New Grad - Production Infrastructure
+p02	lever:palantir:27bf5707-96fa-460e-8a5b-53bc192ca87b	1	Palantir	Forward Deployed Software Engineer - Edge Autonomous Systems
+p02	lever:palantir:3c84af24-b7aa-483e-b2c3-e1d83494fe15	2	Palantir	Software Engineer - Developer Productivity
+p02	lever:palantir:6fe5515f-f677-4d98-8ac2-1775a425f5e7	2	Palantir	Backend Software Engineer - Infrastructure
+p02	lever:palantir:7177acab-5c64-4005-9b28-93f33b3e172a	2	Palantir	Senior Backend Software Engineer - Application Development
+p02	lever:palantir:9aadca04-df88-4b46-95d8-c3b2628b30b0	3	Palantir	Backend Software Engineer - Data Connectors
+p02	lever:palantir:ab7e3425-81d5-4705-a7b5-cd60c8a45cdb	3	Palantir	Backend Software Engineer - Application Development
+p02	lever:palantir:b5ad6660-8145-4be5-97e2-3799f2912f5b	1	Palantir	Senior Backend Software Engineer - Infrastructure
+p02	lever:palantir:fb2d3222-dbd8-4e03-8d39-47b820e9509c	2	Palantir	Backend Software Engineer - Infrastructure, Foundations
+p04	greenhouse:airbnb:8197715	1	Airbnb	Staff Software Engineer, Data Warehouse
+p04	greenhouse:airbnb:8330153	1	Airbnb	Engineering Manager, Streaming Infrastructure
+p04	greenhouse:anthropic:4970314008	1	Anthropic	Staff+ Software Engineer, Infrastructure (Distributed Systems)
+p04	greenhouse:anthropic:5114768008	1	Anthropic	Staff+ Software Engineer, Data Infrastructure
+p04	greenhouse:anthropic:5301750008	1	Anthropic	Staff+ Software Engineer, Databases
+p04	greenhouse:anthropic:5499889008	0	Anthropic	Structural Engineer, Data Center Infrastructure
+p04	greenhouse:databricks:5646855002	2	Databricks	Staff Software Engineer - Distributed Data Systems
+p04	greenhouse:databricks:6544325002	3	Databricks	Senior Software Engineer - Distributed Data Systems
+p04	greenhouse:databricks:7642799002	1	Databricks	Staff Software Engineer - Backend
+p04	greenhouse:databricks:7643201002	2	Databricks	Sr. Software Engineer - Backend
+p04	greenhouse:databricks:7737233002	2	Databricks	Software Engineer - Backend
+p04	greenhouse:databricks:7845334002	0	Databricks	Staff Technical Solutions Engineer (Platform)
+p04	greenhouse:databricks:8012658002	3	Databricks	Software Engineer - Database Engine Internals
+p04	greenhouse:databricks:8012691002	3	Databricks	Software Engineer - Distributed Data Systems
+p04	greenhouse:databricks:8012809002	3	Databricks	Senior Software Engineer - Database Engine Internals
+p04	greenhouse:databricks:8012818002	2	Databricks	Staff Software Engineer - Database Engine Internals
+p04	greenhouse:databricks:8029671002	2	Databricks	Senior Software Engineer - Backend
+p04	greenhouse:databricks:8303014002	1	Databricks	Senior Staff Software Engineer - Delta
+p04	greenhouse:databricks:8467083002	0	Databricks	Sr. Engineering Manager - Pipelines Engine
+p04	greenhouse:databricks:8493002002	1	Databricks	Senior Staff Software Engineer - Lakeflow Pipelines Datasets
+p04	greenhouse:databricks:8493170002	2	Databricks	Sr Software Engineer, Infrastructure
+p04	greenhouse:databricks:8517555002	1	Databricks	Staff Software Engineer- Public Sector
+p04	greenhouse:databricks:8530855002	0	Databricks	Staff Forward Deployed Engineer
+p04	greenhouse:databricks:8637768002	0	Databricks	Solutions Architect - Financial Services (Banking and Payments)
+p04	greenhouse:databricks:8798198002	2	Databricks	Staff Software Engineer, Lakeflow Pipelines DR
+p04	greenhouse:databricks:8829039002	2	Databricks	Software Engineer, Infrastructure
+p04	greenhouse:databricks:8870159002	1	Databricks	Specialist Solutions Architect - Data Engineering
+p04	greenhouse:databricks:8918561002	1	Databricks	Sr. Solutions Engineer
+p04	greenhouse:databricks:8918882002	1	Databricks	Senior Solutions Engineer
+p04	greenhouse:databricks:8920303002	1	Databricks	Staff Technical Solutions Engineer, Data & AI
+p04	greenhouse:databricks:8932679002	0	Databricks	Director of Engineering - Databricks Commercialization & Marketplace
+p04	greenhouse:databricks:8933011002	0	Databricks	Senior Solutions Engineer - Enterprise Nordics
+p04	greenhouse:databricks:8967979002	1	Databricks	Specialist Solutions Architect - Data Engineering (Digital Native Business)
+p04	greenhouse:figma:5551686004	3	Figma	Software Engineer - Data Infrastructure
+p04	greenhouse:stripe:7230670	2	Stripe	Software Engineer, Data Orchestration
+p04	greenhouse:stripe:8112043	1	Stripe	Staff Software Engineer, Risk Data Engineering
+p04	greenhouse:stripe:8209970	2	Stripe	Software Engineer, Stripe Data Pipeline
+p04	greenhouse:stripe:8317306	1	Stripe	Senior Staff Engineer, Big Data Infrastructure
+p04	greenhouse:stripe:8318745	3	Stripe	Backend Engineer, Datalake
+p04	greenhouse:stripe:8417797	1	Stripe	Staff Software Engineer, Batch Compute
+p06	greenhouse:airbnb:8121074	0	Airbnb	Staff Experience Designer, International
+p06	greenhouse:airbnb:8376124	0	Airbnb	Marketing & CRM Intern, Experiences
+p06	greenhouse:anthropic:5152817008	0	Anthropic	Product Designer
+p06	greenhouse:anthropic:5386971008	3	Anthropic	Front End Engineer, Marketing
+p06	greenhouse:anthropic:5446776008	0	Anthropic	Product Designer, Growth
+p06	greenhouse:anthropic:5477652008	1	Anthropic	Staff+ Software Engineer, Consumer
+p06	greenhouse:anthropic:5503196008	1	Anthropic	Web Designer
+p06	greenhouse:databricks:6866538002	0	Databricks	Data Science Intern (2027 Start)
+p06	greenhouse:databricks:8787352002	0	Databricks	Product Design Intern (2027 Start)
+p06	greenhouse:figma:5691911004	2	Figma	Software Engineer - Full Stack
+p06	greenhouse:figma:5790627004	1	Figma	Software Engineer - Developer Experience
+p06	greenhouse:figma:6105673004	0	Figma	Product Marketing Manager - Figma Weave (Tel Aviv, Israel)
+p06	greenhouse:figma:6126976004	0	Figma	Product Designer, CMS
+p06	greenhouse:figma:6158162004	1	Figma	Forward Deployed Engineer
+p06	greenhouse:figma:6180005004	0	Figma	Product Design Intern (2027)
+p06	greenhouse:figma:6203089004	0	Figma	Designer Advocate (Berlin, Germany)
+p06	greenhouse:figma:6204360004	0	Figma	Researcher - Rapid Research
+p06	greenhouse:figma:6212642004	0	Figma	Researcher, Figma Design
+p06	greenhouse:figma:6231027004	0	Figma	Product Designer, Core Experience
+p06	greenhouse:figma:6231582004	1	Figma	Developer Advocate, Payload
+p06	greenhouse:figma:6251104004	0	Figma	Product Designer, Growth
+p06	greenhouse:figma:6282422004	0	Figma	Product Designer, FigJam
+p06	greenhouse:figma:6282461004	0	Figma	Content Strategist
+p06	greenhouse:figma:6282558004	0	Figma	Product Manager, Wayfinding
+p06	greenhouse:stripe:6567104	2	Stripe	Full Stack Engineer, Developer & End User Experience Platform
+p06	greenhouse:stripe:7292520	1	Stripe	Backend Engineer, Developer & End-user Experience Platform
+p06	greenhouse:stripe:7586413	0	Stripe	Product Manager, Terminal Developer Experiences
+p06	greenhouse:stripe:7793636	0	Stripe	Senior Designer, Brand Advertising
+p06	greenhouse:stripe:7913698	0	Stripe	Staff Product Manager, Sail Core
+p06	greenhouse:stripe:7954207	0	Stripe	Product Designer, Internal Tools
+p06	greenhouse:stripe:7980578	0	Stripe	Product Designer - Dashboard
+p06	greenhouse:stripe:8131129	0	Stripe	Senior Brand Designer, Experiential
+p06	greenhouse:stripe:8172672	0	Stripe	Senior Brand Designer, Link
+p06	greenhouse:stripe:8289422	3	Stripe	Frontend Engineer, Payments & Risk
+p06	greenhouse:stripe:8332681	0	Stripe	Product Design Intern
+p06	greenhouse:stripe:8353949	3	Stripe	Frontend Engineer, Link
+p06	greenhouse:stripe:8397257	1	Stripe	Designer, Web Presence & Platform
+p06	greenhouse:stripe:8464634	2	Stripe	Design Engineer, Design AI
+p06	greenhouse:stripe:8477558	0	Stripe	Engineering Manager, Dashboard Agentic Experiences
+p06	lever:palantir:25378ba0-db78-4c70-8174-a05ce514fc65	0	Palantir	Product Designer, New Grad - US Government
+p06	lever:palantir:4255e21c-d0f2-4f57-b5db-1f65830d6425	3	Palantir	Web Application Developer - Defense
+p06	lever:palantir:a3eaa0ef-3378-495f-8308-edbd9a93d26c	2	Palantir	Web Design Engineer
+p06	lever:palantir:d2a87a1d-63f4-4dcd-b0d0-f6be91fed4d3	2	Palantir	Senior Front End Software Engineer - Application Development
+p08	greenhouse:airbnb:8257909	2	Airbnb	Staff Software Engineer, Cloud Infrastructure
+p08	greenhouse:anthropic:4970314008	2	Anthropic	Staff+ Software Engineer, Infrastructure (Distributed Systems)
+p08	greenhouse:anthropic:5063007008	2	Anthropic	Staff+ Software Engineer, Cybersecurity Products
+p08	greenhouse:anthropic:5065894008	2	Anthropic	Staff+ Software Engineer, Claude App Infrastructure
+p08	greenhouse:anthropic:5110511008	1	Anthropic	Staff+ Software Engineer, Developer Productivity
+p08	greenhouse:anthropic:5114768008	2	Anthropic	Staff+ Software Engineer, Data Infrastructure
+p08	greenhouse:anthropic:5157847008	3	Anthropic	Staff+ Software Engineer, Platform
+p08	greenhouse:anthropic:5174743008	2	Anthropic	Senior Software Engineer, Full-stack
+p08	greenhouse:anthropic:5245851008	1	Anthropic	Staff + Senior Software Engineer, Inference Infrastructure
+p08	greenhouse:anthropic:5250091008	2	Anthropic	Staff+ Software Engineer, GRC Platform
+p08	greenhouse:anthropic:5363469008	3	Anthropic	Staff Software Engineer, Growth
+p08	greenhouse:anthropic:5367436008	2	Anthropic	Staff Software Engineer, Environments Infrastructure
+p08	greenhouse:anthropic:5368034008	3	Anthropic	Staff+ Software Engineer, Enterprise AI Products
+p08	greenhouse:anthropic:5394943008	2	Anthropic	Staff+ Software Engineer, Product Sandboxing
+p08	greenhouse:anthropic:5400153008	2	Anthropic	Software Engineer, Business Technology
+p08	greenhouse:anthropic:5436684008	1	Anthropic	Staff + Sr. Software Engineer, Cloud Inference
+p08	greenhouse:anthropic:5436697008	1	Anthropic	Staff + Sr. Software Engineer, Cloud Inference Launch Engineering
+p08	greenhouse:anthropic:5440475008	1	Anthropic	Staff + Software Security Engineer, Secure Frameworks
+p08	greenhouse:anthropic:5456453008	2	Anthropic	Staff+ Software Engineer, Memory & Search
+p08	greenhouse:anthropic:5468901008	2	Anthropic	Staff+ Software Engineer, STEM
+p08	greenhouse:anthropic:5478876008	3	Anthropic	Staff Software Engineer, Support Technology
+p08	greenhouse:anthropic:5481096008	3	Anthropic	Staff Software Engineer, Internal Products
+p08	greenhouse:anthropic:5503755008	2	Anthropic	Product Engineer, Finetuning
+p08	greenhouse:anthropic:5505465008	2	Anthropic	Staff+ Software Engineer, Multi-Agent Systems
+p08	greenhouse:anthropic:5510980008	2	Anthropic	Staff+ Software Engineer, Developer Experience
+p08	greenhouse:databricks:7274902002	1	Databricks	Senior Staff Software Engineer - Security Infrastructure
+p08	greenhouse:databricks:7994759002	1	Databricks	Staff Software Engineer - Security Infrastructure
+p08	greenhouse:databricks:8133691002	0	Databricks	Software Engineer - New Grad (2027 Start) - Aarhus
+p08	greenhouse:databricks:8509534002	3	Databricks	Staff Software Engineer, Fullstack - AI Product (NYC)
+p08	greenhouse:databricks:8997347002	3	Databricks	Founding Engineer (Staff level), Stealth AI Product
+p08	greenhouse:stripe:7292520	2	Stripe	Backend Engineer, Developer & End-user Experience Platform
+p08	greenhouse:stripe:7369543	2	Stripe	Backend/API Engineer, Money as a Service (Product)
+p08	greenhouse:stripe:7913698	0	Stripe	Staff Product Manager, Sail Core
+p08	greenhouse:stripe:8404115	1	Stripe	Staff Software Engineer, Mobile Development Productivity
+p08	greenhouse:stripe:8474306	2	Stripe	Staff Software Engineer, Terminal Developer Productivity
+p08	lever:palantir:10dfc8bc-99ad-4ca2-ab76-853cb90a92c2	2	Palantir	Backend Software Engineer - Application Development
+p08	lever:palantir:15844944-fb69-4b57-9531-e988650b20c6	0	Palantir	Software Engineer, New Grad - Production Infrastructure
+p08	lever:palantir:2cd25c0b-088d-4a5c-9b96-1165a33fe652	2	Palantir	Senior Backend Software Engineer - Infrastructure
+p08	lever:palantir:373367a9-3160-49d8-b7af-2efec062fad1	0	Palantir	Software Engineer, Internship - Production Infrastructure
+p08	lever:palantir:4abf26b4-795c-420a-bf22-1ab98db268b4	0	Palantir	Software Engineer, New Grad - Infrastructure
+p08	lever:palantir:6fe5515f-f677-4d98-8ac2-1775a425f5e7	1	Palantir	Backend Software Engineer - Infrastructure
+p08	lever:palantir:7177acab-5c64-4005-9b28-93f33b3e172a	2	Palantir	Senior Backend Software Engineer - Application Development
+p08	lever:palantir:71ed917e-850a-484b-9454-fa66bdf24540	1	Palantir	Software Engineer - Frontend Developer Productivity
+p08	lever:palantir:aaee4d20-7f1b-48b1-ad23-d52ffbf42a49	1	Palantir	Backend Software Engineer - Infrastructure, Foundations
+p08	lever:palantir:cd2423c6-da68-430c-8be5-0ae7eea36497	1	Palantir	Software Engineer - Environment Platform
+p08	lever:palantir:d372c805-d0cd-4a10-9522-fbecc78d6f3e	0	Palantir	Software Engineer, New Grad
+p10	greenhouse:airbnb:7453190	2	Airbnb	Senior Mobile Software Engineer, Quality Engineering
+p10	greenhouse:airbnb:8334880	1	Airbnb	Senior Software Engineer, Experimentation Platform
+p10	greenhouse:airbnb:8502470	1	Airbnb	Senior Backend Engineer, GraphQL
+p10	greenhouse:anthropic:4899511008	2	Anthropic	Staff Software Engineer, Android
+p10	greenhouse:anthropic:5206870008	0	Anthropic	Developer Relations, Platform
+p10	greenhouse:anthropic:5251609008	0	Anthropic	Technical Program Manager, Apps Platform
+p10	greenhouse:anthropic:5311465008	0	Anthropic	Developer Education Lead, Claude Platform
+p10	greenhouse:anthropic:5367562008	0	Anthropic	Developer Relations Manager, Claude Platform
+p10	greenhouse:anthropic:5396384008	0	Anthropic	IT Systems Engineer, Mobile Client Platform Engineer
+p10	greenhouse:databricks:7643201002	1	Databricks	Sr. Software Engineer - Backend
+p10	greenhouse:databricks:8012650002	1	Databricks	Software Engineer - Backend
+p10	greenhouse:databricks:8029671002	1	Databricks	Senior Software Engineer - Backend
+p10	greenhouse:databricks:8029674002	0	Databricks	Staff Software Engineer - Backend
+p10	greenhouse:databricks:8741922002	0	Databricks	Forward Deployed Engineer (Full-stack)
+p10	greenhouse:databricks:8760176002	1	Databricks	Staff Software Engineer, Data Collection (Tags & SDKs)
+p10	greenhouse:databricks:8934111002	0	Databricks	Forward Deployed Engineer
+p10	greenhouse:stripe:6567104	1	Stripe	Full Stack Engineer, Developer & End User Experience Platform
+p10	greenhouse:stripe:7292520	1	Stripe	Backend Engineer, Developer & End-user Experience Platform
+p10	greenhouse:stripe:7377101	0	Stripe	Technical Solutions Engineer
+p10	greenhouse:stripe:7586413	0	Stripe	Product Manager, Terminal Developer Experiences
+p10	greenhouse:stripe:8130927	0	Stripe	Software Engineer, New Grad - Frontend
+p10	greenhouse:stripe:8140438	0	Stripe	Staff Product Manager, Mobile
+p10	greenhouse:stripe:8239006	2	Stripe	Android BSP Engineer
+p10	greenhouse:stripe:8257354	0	Stripe	Staff Full Stack Software Engineer, Link - Consumer Preference
+p10	greenhouse:stripe:8274893	3	Stripe	Android Engineer, Terminal - CA
+p10	greenhouse:stripe:8311069	3	Stripe	Android Engineer, Identity
+p10	greenhouse:stripe:8311082	1	Stripe	iOS Engineer, Identity
+p10	greenhouse:stripe:8318745	0	Stripe	Backend Engineer, Datalake
+p10	greenhouse:stripe:8404115	1	Stripe	Staff Software Engineer, Mobile Development Productivity
+p10	greenhouse:stripe:8407180	0	Stripe	Engineering Manager - Developer Tooling
+p10	greenhouse:stripe:8465328	3	Stripe	Android Engineer, Terminal, US
+p10	greenhouse:stripe:8474306	0	Stripe	Staff Software Engineer, Terminal Developer Productivity
+p10	lever:palantir:3c84af24-b7aa-483e-b2c3-e1d83494fe15	1	Palantir	Software Engineer - Developer Productivity
+p10	lever:palantir:74aed644-d963-4c5d-b7a0-149bc35f9c50	1	Palantir	Mixed Reality Developer
+p12	greenhouse:airbnb:6757302	1	Airbnb	Senior Staff Machine Learning Engineer, Data & Eval
+p12	greenhouse:airbnb:7955579	1	Airbnb	Principal Machine Learning Engineer- LLM Fine-tuning and Optimization
+p12	greenhouse:airbnb:8330153	0	Airbnb	Engineering Manager, Streaming Infrastructure
+p12	greenhouse:anthropic:4970314008	2	Anthropic	Staff+ Software Engineer, Infrastructure (Distributed Systems)
+p12	greenhouse:anthropic:5065894008	2	Anthropic	Staff+ Software Engineer, Claude App Infrastructure
+p12	greenhouse:anthropic:5245851008	3	Anthropic	Staff + Senior Software Engineer, Inference Infrastructure
+p12	greenhouse:anthropic:5364804008	3	Anthropic	Machine Learning Infrastructure Engineer, Safeguards Research
+p12	greenhouse:anthropic:5367436008	2	Anthropic	Staff Software Engineer, Environments Infrastructure
+p12	greenhouse:anthropic:5419869008	2	Anthropic	Staff+ Software Engineer, ML Inference Path
+p12	greenhouse:anthropic:5438030008	3	Anthropic	Research Engineer / Performance Engineer, RL Distributed Systems
+p12	greenhouse:anthropic:5438044008	1	Anthropic	Research Engineer / Research Scientist, RL Frontiers
+p12	greenhouse:anthropic:5458420008	1	Anthropic	Security Engineer / Research Engineer, RL Security
+p12	greenhouse:anthropic:5501579008	0	Anthropic	Compute & Infrastructure Counsel, Networks & Datacenter Operations
+p12	greenhouse:databricks:7872746002	1	Databricks	Staff Backline Engineer – ML/AI
+p12	greenhouse:databricks:8091041002	0	Databricks	Applied AI Engineer
+p12	greenhouse:databricks:8410762002	1	Databricks	AI Engineer – Forward Deployed Engineering (AI FDE)
+p12	greenhouse:databricks:8574655002	1	Databricks	AI Engineer - FDE (Forward Deployed Engineer)
+p12	greenhouse:databricks:8589169002	1	Databricks	Staff Technical Solution Engineering
+p12	greenhouse:databricks:8657553002	1	Databricks	Senior Specialist Solutions Engineer (Security, Networking, Cloud Platform)
+p12	greenhouse:databricks:8829039002	2	Databricks	Software Engineer, Infrastructure
+p12	greenhouse:databricks:8878948002	1	Databricks	AI Engineer, AI FDE
+p12	greenhouse:databricks:8923831002	1	Databricks	Staff Machine Learning Engineer, CustomerLake (ML/LLM)
+p12	greenhouse:databricks:8927179002	1	Databricks	AI Forward Deployed Engineer (AI FDE - All levels)
+p12	greenhouse:databricks:8977871002	1	Databricks	Sr Specialist Solutions Engineer - AI & ML
+p12	greenhouse:databricks:8982504002	1	Databricks	Sr. Specialist Solutions Engineer - AI & ML
+p12	greenhouse:figma:5552549004	2	Figma	Software Engineer - Distributed Systems
+p12	greenhouse:stripe:7230670	1	Stripe	Software Engineer, Data Orchestration
+p12	greenhouse:stripe:7292520	1	Stripe	Backend Engineer, Developer & End-user Experience Platform
+p12	greenhouse:stripe:7939868	2	Stripe	Staff Engineer, ML Platform
+p12	greenhouse:stripe:7975725	2	Stripe	Software Engineer, Core Infrastructure
+p12	greenhouse:stripe:8022713	0	Stripe	ML Engineer Manager, AI Conversation Platform
+p12	greenhouse:stripe:8070949	1	Stripe	Staff Engineer, Core Infrastructure
+p12	greenhouse:stripe:8148653	1	Stripe	Staff Machine Learning Engineer, Financial Connections
+p12	greenhouse:stripe:8231439	1	Stripe	Software Engineer, Metronome Infrastructure
+p12	greenhouse:stripe:8243615	1	Stripe	Staff Machine Learning Engineer, Radar
+p12	greenhouse:stripe:8282171	0	Stripe	Integration Reliability Engineer, Technical Operations
+p12	greenhouse:stripe:8317306	1	Stripe	Senior Staff Engineer, Big Data Infrastructure
+p12	greenhouse:stripe:8379544	0	Stripe	Technical Operations Engineer, Revenue
+p12	greenhouse:stripe:8386610	0	Stripe	Engineering Manager, Core Infrastructure
+p12	greenhouse:stripe:8417797	1	Stripe	Staff Software Engineer, Batch Compute
+p12	lever:palantir:2cd25c0b-088d-4a5c-9b96-1165a33fe652	2	Palantir	Senior Backend Software Engineer - Infrastructure
+p12	lever:palantir:39c57909-ae76-4c86-9290-9fb50c689c4f	2	Palantir	Senior Software Engineer, Network Infrastructure
+p12	lever:palantir:6fe5515f-f677-4d98-8ac2-1775a425f5e7	2	Palantir	Backend Software Engineer - Infrastructure
+p14	greenhouse:airbnb:6757302	1	Airbnb	Senior Staff Machine Learning Engineer, Data & Eval
+p14	greenhouse:airbnb:7716341	2	Airbnb	Machine Learning Engineer, Assistance Engineering
+p14	greenhouse:airbnb:7858738	1	Airbnb	Senior Staff Machine Learning Engineer, Post Training
+p14	greenhouse:airbnb:7955579	1	Airbnb	Principal Machine Learning Engineer- LLM Fine-tuning and Optimization
+p14	greenhouse:airbnb:7975743	2	Airbnb	Senior Machine Learning Engineer, Assistance Engineering
+p14	greenhouse:anthropic:4017331008	2	Anthropic	Research Engineer, Knowledge Team
+p14	greenhouse:anthropic:4017544008	1	Anthropic	Staff+ Research Scientist, Multi-Agent
+p14	greenhouse:anthropic:4593216008	2	Anthropic	Staff Research Engineer, Discovery Team
+p14	greenhouse:anthropic:4610158008	3	Anthropic	[Expression of Interest] Research Engineer / Scientist, Alignment - London
+p14	greenhouse:anthropic:4613568008	3	Anthropic	Research Engineer, Machine Learning (Reinforcement Learning)
+p14	greenhouse:anthropic:4631822008	3	Anthropic	Research Engineer / Scientist, Alignment
+p14	greenhouse:anthropic:4938436008	2	Anthropic	Research Engineer, Pretraining Scaling - London
+p14	greenhouse:anthropic:4951814008	2	Anthropic	Research Engineer / Research Scientist, Tokens
+p14	greenhouse:anthropic:4952051008	3	Anthropic	Research Engineer, RL Engineering
+p14	greenhouse:anthropic:5074217008	1	Anthropic	Research Engineer, Visual Knowledge Work
+p14	greenhouse:anthropic:5112018008	3	Anthropic	Research Engineer, Production Model Post-Training
+p14	greenhouse:anthropic:5119713008	2	Anthropic	Research Engineer, Pretraining
+p14	greenhouse:anthropic:5183051008	2	Anthropic	Anthropic Fellows Program, ML Systems & Reinforcement Learning
+p14	greenhouse:anthropic:5198074008	3	Anthropic	Research Engineer, Machine Learning (RL Velocity)
+p14	greenhouse:anthropic:5198255008	3	Anthropic	Research Engineer, Post-Training Model Evaluations
+p14	greenhouse:anthropic:5254364008	3	Anthropic	Research Engineer, Code RL (Reinforcement Learning)
+p14	greenhouse:anthropic:5264619008	3	Anthropic	Research Engineer, RL Scaling Science
+p14	greenhouse:anthropic:5285246008	2	Anthropic	Research Engineer/Research Scientist, Computer Use
+p14	greenhouse:anthropic:5289450008	1	Anthropic	Staff+ Software Engineer, Enterprise Knowledge Work
+p14	greenhouse:anthropic:5364804008	2	Anthropic	Machine Learning Infrastructure Engineer, Safeguards Research
+p14	greenhouse:anthropic:5412334008	2	Anthropic	Research Engineer, Cybersecurity RL (Reinforcement Learning)
+p14	greenhouse:anthropic:5438030008	2	Anthropic	Research Engineer / Performance Engineer, RL Distributed Systems
+p14	greenhouse:anthropic:5438044008	3	Anthropic	Research Engineer / Research Scientist, RL Frontiers
+p14	greenhouse:anthropic:5468901008	1	Anthropic	Staff+ Software Engineer, STEM
+p14	greenhouse:anthropic:5468937008	2	Anthropic	Research Scientist, Discovery (Engineering & Applied Sciences)
+p14	greenhouse:anthropic:5468947008	2	Anthropic	Research Engineer / Scientist, Pretraining
+p14	greenhouse:anthropic:5477379008	1	Anthropic	Staff+ Software Engineer, Safeguards Evals
+p14	greenhouse:anthropic:5485188008	2	Anthropic	Research Engineer, Beneficial Deployments
+p14	greenhouse:anthropic:5487188008	2	Anthropic	Software Engineer, Model-to-Product Behavior Engineering
+p14	greenhouse:anthropic:5489567008	3	Anthropic	Research Engineer / Research Scientist, Finetuning
+p14	greenhouse:anthropic:5503602008	1	Anthropic	Research Engineer, Visual Safety
+p14	greenhouse:anthropic:5506000008	3	Anthropic	Research Engineer / Scientist, Pretraining Alignment
+p14	greenhouse:anthropic:5509744008	2	Anthropic	Staff+ Research Engineer, RL Data
+p16	greenhouse:anthropic:5392856008	2	Anthropic	DevOps / AgentOps Engineer, GTM Systems
+p16	greenhouse:anthropic:5419154008	0	Anthropic	Staff / Senior Data Center Security Engineer
+p16	greenhouse:anthropic:5466480008	1	Anthropic	Staff+ Software Engineer, Deployment
+p16	greenhouse:anthropic:5478876008	0	Anthropic	Staff Software Engineer, Support Technology
+p16	greenhouse:databricks:7839474002	1	Databricks	Sr Designated Support Engineer
+p16	greenhouse:databricks:7845334002	0	Databricks	Staff Technical Solutions Engineer (Platform)
+p16	greenhouse:databricks:8041698002	1	Databricks	Senior Technical Solutions Engineer (Platform)
+p16	greenhouse:databricks:8125173002	1	Databricks	Sr. Designated Support Engineer
+p16	greenhouse:databricks:8407875002	2	Databricks	Staff Production Engineer - Realtime Products
+p16	greenhouse:databricks:8438791002	0	Databricks	Sr. Forward Deployed Engineer (FDE) - Financial Services
+p16	greenhouse:databricks:8493170002	2	Databricks	Sr Software Engineer, Infrastructure
+p16	greenhouse:databricks:8517577002	2	Databricks	Sr Production Engineer- Public Sector
+p16	greenhouse:databricks:8519350002	2	Databricks	Staff Production Engineer- Public Sector
+p16	greenhouse:databricks:8519396002	1	Databricks	Sr Staff Production Engineer- Public Sector
+p16	greenhouse:databricks:8589169002	1	Databricks	Staff Technical Solution Engineering
+p16	greenhouse:databricks:8635216002	0	Databricks	Senior Software Engineer, AI Native Web Platform
+p16	greenhouse:databricks:8686204002	1	Databricks	Associate Forward Deployed Engineer
+p16	greenhouse:databricks:8798215002	1	Databricks	Senior Support Engineer (GovOps)
+p16	greenhouse:databricks:8798217002	2	Databricks	Staff Systems Development Engineer (GovOps)
+p16	greenhouse:databricks:8829039002	2	Databricks	Software Engineer, Infrastructure
+p16	greenhouse:databricks:8829053002	1	Databricks	Senior Software Engineer, Digital Employee Experience
+p16	greenhouse:databricks:8968061002	0	Databricks	Deployment Strategist - AMER Enterprise
+p16	greenhouse:databricks:8968108002	0	Databricks	Deployment Strategist - AMER Industries
+p16	greenhouse:databricks:8980148002	0	Databricks	Sr. Forward Deployed Engineer
+p16	greenhouse:stripe:7369543	1	Stripe	Backend/API Engineer, Money as a Service (Product)
+p16	greenhouse:stripe:7975725	2	Stripe	Software Engineer, Core Infrastructure
+p16	greenhouse:stripe:8282169	0	Stripe	Engineering Manager, Money as a Service (MaaS)
+p16	lever:palantir:0fccbe95-2520-4df3-8600-7897656c06a2	2	Palantir	Forward Deployed Infrastructure Engineer - US Government
+p16	lever:palantir:211f99dc-269e-4f25-84d3-d73dea782080	3	Palantir	Site Reliability Engineer - US Government
+p16	lever:palantir:26176860-7b27-412a-9959-d8b8705acf53	2	Palantir	Senior Software Engineer, Substrate
+p16	lever:palantir:27bf5707-96fa-460e-8a5b-53bc192ca87b	1	Palantir	Forward Deployed Software Engineer - Edge Autonomous Systems
+p16	lever:palantir:2ad0ab10-34c3-410d-883b-8052864a95cd	0	Palantir	Forward Deployed Software Engineer, Internship - Commercial
+p16	lever:palantir:341d5cae-a473-4813-9a6c-0f67fcc1b253	0	Palantir	Forward Deployed Software Engineer, New Grad - Commercial
+p16	lever:palantir:4cba9c95-d16f-440d-83e7-2352480f689f	1	Palantir	Forward Deployed Enablement Engineer - Customer Success
+p16	lever:palantir:51ea4a3b-7764-4c87-96e4-310e19c856d5	3	Palantir	DevOps Engineer
+p16	lever:palantir:5c4c65c5-77da-4d36-856c-4ade87631019	0	Palantir	Year at Palantir - Forward Deployed Software Engineer, Internship - USG
+p16	lever:palantir:689e6869-01bc-40f1-b580-adb33a020065	3	Palantir	Forward Deployed Reliability Engineer
+p16	lever:palantir:72e51928-07f0-4be0-aae5-0ae6956a4846	2	Palantir	Forward Deployed Infrastructure Engineer - UK Government
+p16	lever:palantir:75cc1c09-8ebd-44c8-b3bc-d122cd1fecb3	0	Palantir	Year at Palantir - Forward Deployed Software Engineer, Internship - Commercial
+p16	lever:palantir:a194220b-684a-4b4e-b918-1f70154b464c	3	Palantir	Forward Deployed Site Reliability Engineer - US Government
+p16	lever:palantir:c80690ca-704b-46c2-9d95-e4f6e98ce4e2	2	Palantir	Production Engineer - Database Operations
+p16	lever:palantir:cadc0eb2-2703-43e4-8e4f-41edf5b071c6	0	Palantir	Forward Deployed Infrastructure Engineer, New Grad - UK Government
+p16	lever:palantir:cd2423c6-da68-430c-8be5-0ae7eea36497	2	Palantir	Software Engineer - Environment Platform
+p18	greenhouse:airbnb:8374537	2	Airbnb	Senior Security Engineer, Threat Detection & Incident Response
+p18	greenhouse:anthropic:4502508008	1	Anthropic	Staff+ Application Security Engineer
+p18	greenhouse:anthropic:4982193008	3	Anthropic	Security Engineer, Detection & Response
+p18	greenhouse:anthropic:5250052008	1	Anthropic	Staff Security Engineer, Risk Engineering
+p18	greenhouse:anthropic:5311159008	1	Anthropic	Safeguards Enforcement Analyst, Cyber Harm
+p18	greenhouse:anthropic:5397319008	2	Anthropic	Security Engineer, Corporate Security
+p18	greenhouse:anthropic:5397749008	2	Anthropic	Incident Manager - Detection & Response
+p18	greenhouse:anthropic:5427893008	1	Anthropic	Supplier Security & Assurance, Security GRC
+p18	greenhouse:anthropic:5434559008	1	Anthropic	Staff / Senior Software Engineer, Security Fusion Platform
+p18	greenhouse:anthropic:5436826008	2	Anthropic	Controls Specialist, Security GRC
+p18	greenhouse:anthropic:5448539008	2	Anthropic	Senior/Staff Security Engineer, Detection & Response
+p18	greenhouse:anthropic:5448733008	0	Anthropic	GTM Support & Automation Analyst
+p18	greenhouse:anthropic:5491501008	0	Anthropic	Area Lead, Data Center Security Operations (NORAM - North East)
+p18	greenhouse:anthropic:5494145008	0	Anthropic	Safeguards Enforcement Analyst, Targeting, Tracking & Surveillance
+p18	greenhouse:anthropic:5506867008	0	Anthropic	Safeguards Enforcement Analyst, Geo Operations
+p18	greenhouse:anthropic:5507727008	0	Anthropic	Discovery Operations Analyst
+p18	greenhouse:anthropic:5509432008	0	Anthropic	Cybersecurity Sales Specialist
+p18	greenhouse:anthropic:5513317008	2	Anthropic	Program Manager, Security GRC
+p18	greenhouse:anthropic:5515221008	0	Anthropic	Sanctions Operations Analyst
+p18	greenhouse:databricks:8612868002	2	Databricks	Staff Security Engineer, Incident Response
+p18	greenhouse:databricks:8798215002	0	Databricks	Senior Support Engineer (GovOps)
+p18	greenhouse:databricks:8987604002	1	Databricks	Technical Insider Risk Investigator
+p18	greenhouse:stripe:7981587	0	Stripe	User Operations Associate - Product Support Operations (CDMX)
+p18	greenhouse:stripe:8014995	0	Stripe	Operations Associate, Financial Crimes (AML Investigations)
+p18	greenhouse:stripe:8164674	0	Stripe	Sales Strategy & Operations Analyst
+p18	greenhouse:stripe:8174963	0	Stripe	Staff Security Engineer, Abuse Control
+p18	greenhouse:stripe:8174984	2	Stripe	Security Engineer, ACE
+p18	greenhouse:stripe:8186442	0	Stripe	Financial Data Analyst Intern, Technical Operations
+p18	greenhouse:stripe:8205278	0	Stripe	Internal Audit - Operational Audit Lead, EMEA
+p18	greenhouse:stripe:8233889	1	Stripe	Offensive Security Engineer
+p18	greenhouse:stripe:8247120	0	Stripe	Monetization Operations Analyst
+p18	greenhouse:stripe:8257892	0	Stripe	Security Engineer, New Grad
+p18	greenhouse:stripe:8399913	0	Stripe	Staff Offensive Security Engineer, Proactive threat
+p18	greenhouse:stripe:8443028	2	Stripe	Security GRC, Program Manager
+p18	greenhouse:stripe:8484847	0	Stripe	Sales Strategy & Operations, Sales Strategy & Operations Analyst
+p18	greenhouse:stripe:8486684	0	Stripe	Security GRC, Staff Program Manager
+p18	greenhouse:stripe:8488861	0	Stripe	Staff Program Manager, Security Business Enablement
+p18	lever:palantir:2127f3af-1fb3-4aa3-9aa1-eb06967e0166	2	Palantir	Information Security Engineer - Insider Risk
+p18	lever:palantir:26c63e91-64bb-4a9d-8b24-f51754bffb83	2	Palantir	Supply Chain Security Analyst
+p18	lever:palantir:4d3986f0-4c01-4327-a0e4-e7d9bc7bc0c3	1	Palantir	Compliance Analyst
+p18	lever:palantir:8704b8c0-80b3-48b1-a82c-939994a0316c	1	Palantir	Security Systems Engineer
+p18	lever:palantir:a468565d-8502-4baf-8788-b7ffe233b725	1	Palantir	Operations Analyst - US Government Security
+p18	lever:palantir:d505f854-d339-448b-bf7e-46e2f32cff78	0	Palantir	Sales Finance Operations Analyst
+p20	greenhouse:anthropic:5468901008	0	Anthropic	Staff+ Software Engineer, STEM
+p20	greenhouse:databricks:6865687002	1	Databricks	Software Engineering Intern (2027)
+p20	greenhouse:databricks:6866531002	1	Databricks	Software Engineering Intern (2027 Start) - Berlin
+p20	greenhouse:databricks:7640764002	1	Databricks	Software Engineering Intern (2027 Start) - Belgrade
+p20	greenhouse:databricks:8012691002	0	Databricks	Software Engineer - Distributed Data Systems
+p20	greenhouse:databricks:8012800002	0	Databricks	Senior Software Engineer - Distributed Data Systems
+p20	greenhouse:databricks:8012831002	0	Databricks	Staff Software Engineer - Distributed Data Systems
+p20	greenhouse:databricks:8133691002	3	Databricks	Software Engineer - New Grad (2027 Start) - Aarhus
+p20	greenhouse:databricks:8133710002	1	Databricks	Software Engineering Intern (2027 Start) - Aarhus
+p20	greenhouse:databricks:8555674002	0	Databricks	Sr. Staff Forward Deployed Engineer
+p20	greenhouse:databricks:8589169002	0	Databricks	Staff Technical Solution Engineering
+p20	greenhouse:databricks:8686204002	0	Databricks	Associate Forward Deployed Engineer
+p20	greenhouse:databricks:8847738002	1	Databricks	Software Engineering Intern (2027 Start) - London
+p20	greenhouse:databricks:8847747002	3	Databricks	Software Engineer - New Grad (2027 Start) - London
+p20	greenhouse:databricks:8980148002	0	Databricks	Sr. Forward Deployed Engineer
+p20	greenhouse:databricks:8980150002	0	Databricks	Forward Deployed Engineer- Toronto, CA
+p20	greenhouse:databricks:8980152002	0	Databricks	Forward Deployed Engineer- Montreal, CA
+p20	greenhouse:figma:5552530004	0	Figma	Software Engineer - C++
+p20	greenhouse:figma:6143238004	1	Figma	Software Engineer Intern (Summer 2027)
+p20	greenhouse:stripe:8203973	0	Stripe	Integration Engineer, Professional Services
+p20	greenhouse:stripe:8417797	0	Stripe	Staff Software Engineer, Batch Compute
+p20	lever:palantir:0a838e66-1ab0-4fc4-b4d3-4671c0352278	3	Palantir	Software Engineer, New Grad - Defense
+p20	lever:palantir:15844944-fb69-4b57-9531-e988650b20c6	3	Palantir	Software Engineer, New Grad - Production Infrastructure
+p20	lever:palantir:26e23f5d-083b-45aa-b223-1a6e43d960bf	1	Palantir	Forward Deployed Software Engineer, Internship - UK Government
+p20	lever:palantir:2ad0ab10-34c3-410d-883b-8052864a95cd	1	Palantir	Forward Deployed Software Engineer, Internship - Commercial
+p20	lever:palantir:2e6b0ac8-83e9-4be5-a3aa-cf319f751728	2	Palantir	Forward Deployed Software Engineer, New Grad - Commercial
+p20	lever:palantir:373eb939-6f57-4836-8479-be79a5e07249	1	Palantir	Software Engineer, Internship
+p20	lever:palantir:397fb983-47b7-4a53-a7df-f080f43f7720	0	Palantir	Software Engineer - Edge
+p20	lever:palantir:45e4617d-d658-4b30-8dc9-378ca84a027a	1	Palantir	Software Engineer, Internship - Data Connectors
+p20	lever:palantir:4abf26b4-795c-420a-bf22-1ab98db268b4	3	Palantir	Software Engineer, New Grad - Infrastructure
+p20	lever:palantir:655f9937-a4ce-4e7d-80e2-a6659af07329	1	Palantir	Year at Palantir - Software Engineer, Internship
+p20	lever:palantir:66b495eb-aaf9-4bf9-a759-41854534add7	2	Palantir	Forward Deployed Software Engineer, New Grad - Warp Speed
+p20	lever:palantir:90329118-d9b7-4b96-acdf-13377e3196ac	3	Palantir	Software Engineer, New Grad - Query Engines
+p20	lever:palantir:94984771-0704-446c-88c6-91ce748f6d92	3	Palantir	Software Engineer, New Grad
+p20	lever:palantir:b229baac-494b-4a0d-9a13-2e38806e06f3	1	Palantir	Software Engineer, Internship - Infrastructure
+p20	lever:palantir:b4aa51a2-bc43-4d67-bf55-12db7feefb3a	2	Palantir	Forward Deployed Software Engineer, New Grad - UK Government
+p20	lever:palantir:cbe90327-3e6e-451c-a54c-1d3cbcef5aeb	2	Palantir	Forward Deployed Software Engineer, New Grad - US Government
+p20	lever:palantir:fbca0358-083a-4222-bdbb-3bd729b48382	2	Palantir	Forward Deployed Software Engineer, New Grad - Intel, US Government
+p22	greenhouse:airbnb:7662244	2	Airbnb	Senior Data Scientist, Guest & Host
+p22	greenhouse:airbnb:8301515	2	Airbnb	Senior Data Scientist, People Analytics & Research
+p22	greenhouse:airbnb:8350696	1	Airbnb	Staff Data Scientist - Martech Platform (ML/Algos)
+p22	greenhouse:anthropic:5238460008	0	Anthropic	Data Operations Manager, Human Data
+p22	greenhouse:anthropic:5325909008	1	Anthropic	Staff+ Software Engineer, Payment Fraud
+p22	greenhouse:anthropic:5362838008	1	Anthropic	People Research Scientist, Recruiting
+p22	greenhouse:anthropic:5494145008	0	Anthropic	Safeguards Enforcement Analyst, Targeting, Tracking & Surveillance
+p22	greenhouse:anthropic:5503213008	0	Anthropic	Safeguards Enforcement Analyst, Elections
+p22	greenhouse:anthropic:5507727008	0	Anthropic	Discovery Operations Analyst
+p22	greenhouse:databricks:6866538002	0	Databricks	Data Science Intern (2027 Start)
+p22	greenhouse:figma:6265726004	2	Figma	Data Scientist, Marketing
+p22	greenhouse:stripe:5601881	1	Stripe	Data Analyst
+p22	greenhouse:stripe:5895430	3	Stripe	Data Scientist
+p22	greenhouse:stripe:7456167	0	Stripe	Credit Risk Operations Analyst (CDMX)
+p22	greenhouse:stripe:7651078	0	Stripe	Fraud Operations Associate
+p22	greenhouse:stripe:7685460	0	Stripe	Fraud Operations Team Lead
+p22	greenhouse:stripe:7923653	1	Stripe	Data Science Manager, Risk
+p22	greenhouse:stripe:8076652	0	Stripe	Fraud Operations Associate (Mandarin Speaking)
+p22	greenhouse:stripe:8104748	0	Stripe	Credit Risk Operations Associate
+p22	greenhouse:stripe:8112043	0	Stripe	Staff Software Engineer, Risk Data Engineering
+p22	greenhouse:stripe:8148653	1	Stripe	Staff Machine Learning Engineer, Financial Connections
+p22	greenhouse:stripe:8168550	0	Stripe	Fraud Operations Associate (CDMX)
+p22	greenhouse:stripe:8186442	0	Stripe	Financial Data Analyst Intern, Technical Operations
+p22	greenhouse:stripe:8195058	2	Stripe	Fraud Strategist
+p22	greenhouse:stripe:8196283	0	Stripe	HR Operations Team Lead (Centralized Operations)
+p22	greenhouse:stripe:8203220	1	Stripe	Transaction Fraud Architect
+p22	greenhouse:stripe:8205280	1	Stripe	Engineering Manager, Machine Learning - Credit Risk
+p22	greenhouse:stripe:8225567	1	Stripe	Specialist Solutions Architect, Fraud & Risk (Asia-Pacific)
+p22	greenhouse:stripe:8236540	0	Stripe	Team Lead (Risk Operations)
+p22	greenhouse:stripe:8323907	1	Stripe	Staff Data Scientist, Fraud
+p22	greenhouse:stripe:8328662	0	Stripe	PhD Machine Learning Engineer, Intern
+p22	greenhouse:stripe:8331445	1	Stripe	Specialist Solutions Architect, Fraud & Risk
+p22	greenhouse:stripe:8333074	0	Stripe	Master's Machine Learning Engineer, Intern
+p22	greenhouse:stripe:8335413	0	Stripe	Manager, Marketing Analytics
+p22	greenhouse:stripe:8352145	1	Stripe	Data Insights Specialist
+p22	greenhouse:stripe:8354560	1	Stripe	Credit Operations Analyst
+p22	greenhouse:stripe:8374754	1	Stripe	Payments Performance Strategist, Fraud
+p22	greenhouse:stripe:8443759	1	Stripe	Staff Data Scientist, MaaS Risk
+p22	greenhouse:stripe:8486948	1	Stripe	Payments Fraud Investigator
+p24	greenhouse:airbnb:6757302	0	Airbnb	Senior Staff Machine Learning Engineer, Data & Eval
+p24	greenhouse:airbnb:7998356	1	Airbnb	Senior Staff Data Engineer, Data Stewardship
+p24	greenhouse:airbnb:8197715	1	Airbnb	Staff Software Engineer, Data Warehouse
+p24	greenhouse:airbnb:8242248	1	Airbnb	Staff Software Engineer, Data Authoring
+p24	greenhouse:airbnb:8263282	2	Airbnb	Senior Software Engineer, Analytics Infrastructure
+p24	greenhouse:airbnb:8263303	0	Airbnb	Software Engineer, Tech Foundations
+p24	greenhouse:airbnb:8301515	1	Airbnb	Senior Data Scientist, People Analytics & Research
+p24	greenhouse:anthropic:5114768008	1	Anthropic	Staff+ Software Engineer, Data Infrastructure
+p24	greenhouse:anthropic:5301750008	0	Anthropic	Staff+ Software Engineer, Databases
+p24	greenhouse:anthropic:5409569008	0	Anthropic	Data Center OFE - Sourcing Lead, Data Center Power & Cooling
+p24	greenhouse:anthropic:5436293008	0	Anthropic	Staff+ Software Engineer, Account Abuse (Machine Learning)
+p24	greenhouse:anthropic:5462966008	2	Anthropic	Security Data Engineer
+p24	greenhouse:anthropic:5464234008	3	Anthropic	Data Foundations, GTM Systems
+p24	greenhouse:anthropic:5507727008	0	Anthropic	Discovery Operations Analyst
+p24	greenhouse:databricks:4513122002	0	Databricks	Senior Software Engineer - Distributed Data Systems
+p24	greenhouse:databricks:5646855002	0	Databricks	Staff Software Engineer - Distributed Data Systems
+p24	greenhouse:databricks:6117756002	0	Databricks	Solutions Architect - Communications, Media, Entertainment & Gaming
+p24	greenhouse:databricks:7737233002	1	Databricks	Software Engineer - Backend
+p24	greenhouse:databricks:8012658002	0	Databricks	Software Engineer - Database Engine Internals
+p24	greenhouse:databricks:8012809002	0	Databricks	Senior Software Engineer - Database Engine Internals
+p24	greenhouse:databricks:8012818002	0	Databricks	Staff Software Engineer - Database Engine Internals
+p24	greenhouse:databricks:8295792002	0	Databricks	Staff Software Engineer, Search Quality
+p24	greenhouse:databricks:8472398002	0	Databricks	Engineering Manager - Databricks SQL Control Plane
+p24	greenhouse:databricks:8502991002	0	Databricks	Solutions Architect - Games
+p24	greenhouse:databricks:8855171002	1	Databricks	Specialist Solutions Architect (Data Warehousing)
+p24	greenhouse:databricks:8920303002	1	Databricks	Staff Technical Solutions Engineer, Data & AI
+p24	greenhouse:databricks:8967979002	1	Databricks	Specialist Solutions Architect - Data Engineering (Digital Native Business)
+p24	greenhouse:figma:5551686004	2	Figma	Software Engineer - Data Infrastructure
+p24	greenhouse:stripe:5601881	2	Stripe	Data Analyst
+p24	greenhouse:stripe:7230670	1	Stripe	Software Engineer, Data Orchestration
+p24	greenhouse:stripe:8112043	1	Stripe	Staff Software Engineer, Risk Data Engineering
+p24	greenhouse:stripe:8144262	1	Stripe	Specialist Solutions Architect, Data
+p24	greenhouse:stripe:8186442	0	Stripe	Financial Data Analyst Intern, Technical Operations
+p24	greenhouse:stripe:8209970	1	Stripe	Software Engineer, Stripe Data Pipeline
+p24	greenhouse:stripe:8317306	0	Stripe	Senior Staff Engineer, Big Data Infrastructure
+p24	greenhouse:stripe:8318745	1	Stripe	Backend Engineer, Datalake
+p24	greenhouse:stripe:8326579	1	Stripe	Strategy and Analytics Business Partner
+p24	greenhouse:stripe:8335413	1	Stripe	Manager, Marketing Analytics
+p24	greenhouse:stripe:8352145	2	Stripe	Data Insights Specialist
+p24	lever:palantir:1b690123-1766-4e75-a0ef-0f58afa864b4	2	Palantir	Data Engineer - Talent Acquisition Operations
+p26	greenhouse:airbnb:6757302	0	Airbnb	Senior Staff Machine Learning Engineer, Data & Eval
+p26	greenhouse:airbnb:8262207	3	Airbnb	Product Manager, API Platform
+p26	greenhouse:airbnb:8497123	2	Airbnb	Senior Platform Manager, API Supply
+p26	greenhouse:anthropic:5123082008	2	Anthropic	Product Management, Research
+p26	greenhouse:anthropic:5358096008	0	Anthropic	Product Finance & Strategy, Claude Platform, Forecasting & Rhythms
+p26	greenhouse:anthropic:5361472008	0	Anthropic	Engineering Manager, Growth
+p26	greenhouse:anthropic:5424078008	1	Anthropic	Product Marketing Manager, Platform
+p26	greenhouse:anthropic:5492007008	0	Anthropic	Manager, Account Executive - Strategic AI Native Businesses
+p26	greenhouse:anthropic:5504571008	3	Anthropic	Product Manager, Platform Intelligence
+p26	greenhouse:databricks:6322654002	3	Databricks	Sr. Product Manager, Data Engineering
+p26	greenhouse:databricks:7649409002	2	Databricks	Staff Product Manager
+p26	greenhouse:databricks:7680573002	3	Databricks	Sr. Product Manager, Databricks Free Edition
+p26	greenhouse:databricks:7987657002	0	Databricks	Senior Engineering Manager for Self-Serve (Learning)
+p26	greenhouse:databricks:8133727002	0	Databricks	Product Manager, New Grad (2027) - Amsterdam
+p26	greenhouse:databricks:8203285002	2	Databricks	Sr Product Manager, Employee Experience
+p26	greenhouse:databricks:8487145002	0	Databricks	Principal Product Marketing Manager, Application Development
+p26	greenhouse:databricks:8679974002	1	Databricks	Staff Product Manager, SAP
+p26	greenhouse:databricks:8823191002	0	Databricks	Product Finance Senior Manager, Cloud Platform Costs & Operations
+p26	greenhouse:databricks:8863326002	0	Databricks	Product Manager, New Grad (2027) - Belgrade
+p26	greenhouse:databricks:8913000002	2	Databricks	Forward Deployed Product Manager
+p26	greenhouse:stripe:6348471	1	Stripe	Product Marketing Manager
+p26	greenhouse:stripe:7517535	2	Stripe	Staff Product Manager, GenAI and Agent Foundations
+p26	greenhouse:stripe:7773461	1	Stripe	Product Marketing, Data Products
+p26	greenhouse:stripe:7832098	1	Stripe	Product Marketing Manager, Portfolio Pricing
+p26	greenhouse:stripe:7983725	2	Stripe	Staff Product Manager, Billing
+p26	greenhouse:stripe:7984866	2	Stripe	Product Manager, Identity
+p26	greenhouse:stripe:8065034	2	Stripe	Staff Product Manager, Connect
+p26	greenhouse:stripe:8122188	2	Stripe	Product Manager, Strategic Apps
+p26	greenhouse:stripe:8140438	1	Stripe	Staff Product Manager, Mobile
+p26	greenhouse:stripe:8142770	1	Stripe	Product Marketing Manager, Payments
+p26	greenhouse:stripe:8212674	0	Stripe	Manager, Go-to-Market Enablement Business Partners
+p26	greenhouse:stripe:8233263	1	Stripe	Product Marketing Manager, Revenue suite
+p26	greenhouse:stripe:8234705	2	Stripe	Staff Product Manager, Ecosystem
+p26	greenhouse:stripe:8264005	1	Stripe	Senior Staff Product Manager, Risk
+p26	greenhouse:stripe:8284589	0	Stripe	Regional Field Marketing Manager, EMEA Platforms
+p26	greenhouse:stripe:8301646	2	Stripe	Product Manager, Radar
+p26	greenhouse:stripe:8306158	2	Stripe	Product Manager, Radar - Fraud and Abuse Prevention
+p26	greenhouse:stripe:8331124	1	Stripe	Product Marketing Manager, Subscriptions
+p26	greenhouse:stripe:8331852	1	Stripe	Staff Product Manager, Risk
+p26	greenhouse:stripe:8338354	0	Stripe	Regional Product Marketing Manager, Latin America
+p26	greenhouse:stripe:8445145	1	Stripe	OpenRouter Developer Product Marketing Manager
+p26	greenhouse:stripe:8445166	1	Stripe	OpenRouter Enterprise Product Marketing Manager
+p28	greenhouse:airbnb:8360678	2	Airbnb	Creative Lead, Design
+p28	greenhouse:anthropic:5398227008	0	Anthropic	Staff+ Software Engineer, Auth & Identity
+p28	greenhouse:anthropic:5459447008	0	Anthropic	Enterprise Account Executive, Retail and Consumer Brands
+p28	greenhouse:anthropic:5477652008	0	Anthropic	Staff+ Software Engineer, Consumer
+p28	greenhouse:anthropic:5477746008	0	Anthropic	Staff+ Software Engineer, Claude Design
+p28	greenhouse:figma:6073106004	0	Figma	Software Engineer - Figma Weave (Tel Aviv, Israel)
+p28	greenhouse:figma:6105673004	0	Figma	Product Marketing Manager - Figma Weave (Tel Aviv, Israel)
+p28	greenhouse:figma:6126976004	1	Figma	Product Designer, CMS
+p28	greenhouse:figma:6161021004	0	Figma	Account Executive, Mid-Market, Mandarin Speaking (Singapore)
+p28	greenhouse:figma:6180005004	0	Figma	Product Design Intern (2027)
+p28	greenhouse:figma:6203089004	1	Figma	Designer Advocate (Berlin, Germany)
+p28	greenhouse:figma:6204360004	0	Figma	Researcher - Rapid Research
+p28	greenhouse:figma:6204556004	1	Figma	Video Strategist
+p28	greenhouse:figma:6212642004	0	Figma	Researcher, Figma Design
+p28	greenhouse:figma:6227402004	0	Figma	Product Builder, AI Insights
+p28	greenhouse:figma:6228774004	0	Figma	Product Manager, Figma Pattern Library
+p28	greenhouse:figma:6231027004	1	Figma	Product Designer, Core Experience
+p28	greenhouse:figma:6232528004	1	Figma	Director, Creative Brand Experience
+p28	greenhouse:figma:6235282004	0	Figma	Manager, Software Engineering - AI Design Systems
+p28	greenhouse:figma:6247174004	1	Figma	Product Designer - Figma Weave (Tel Aviv, Israel)
+p28	greenhouse:figma:6251104004	1	Figma	Product Designer, Growth
+p28	greenhouse:figma:6266096004	0	Figma	Manager, Designer Advocates - Figma Weave (New York, United States)
+p28	greenhouse:figma:6266114004	3	Figma	Motion Designer - Figma Weave (Tel Aviv, Israel)
+p28	greenhouse:figma:6278330004	0	Figma	Growth Marketing Manager - Figma Weave (New York, United States)
+p28	greenhouse:figma:6278354004	1	Figma	Manager, Creative Operations
+p28	greenhouse:figma:6281209004	0	Figma	Product Marketing Manager, Expressive Design
+p28	greenhouse:figma:6281440004	0	Figma	Growth Marketing Manager
+p28	greenhouse:figma:6282422004	1	Figma	Product Designer, FigJam
+p28	greenhouse:figma:6282461004	0	Figma	Content Strategist
+p28	greenhouse:stripe:7793636	3	Stripe	Senior Designer, Brand Advertising
+p28	greenhouse:stripe:7954207	1	Stripe	Product Designer, Internal Tools
+p28	greenhouse:stripe:8131129	3	Stripe	Senior Brand Designer, Experiential
+p28	greenhouse:stripe:8172672	1	Stripe	Senior Brand Designer, Link
+p28	greenhouse:stripe:8201702	2	Stripe	Staff Brand Designer, Creative Lab
+p28	greenhouse:stripe:8203216	0	Stripe	Editorial Director, Brand & Creative Partnerships
+p28	greenhouse:stripe:8257354	0	Stripe	Staff Full Stack Software Engineer, Link - Consumer Preference
+p28	greenhouse:stripe:8265389	3	Stripe	Motion Designer 3D, Stripe Identity
+p28	greenhouse:stripe:8283782	1	Stripe	Creative Engineer, Stripe Creative Lab
+p28	greenhouse:stripe:8397257	2	Stripe	Designer, Web Presence & Platform
+p30	greenhouse:airbnb:8121074	0	Airbnb	Staff Experience Designer, International
+p30	greenhouse:anthropic:5152817008	1	Anthropic	Product Designer
+p30	greenhouse:anthropic:5468266008	1	Anthropic	Content Strategy Lead, Executive Programs
+p30	greenhouse:anthropic:5477746008	0	Anthropic	Staff+ Software Engineer, Claude Design
+p30	greenhouse:anthropic:5482310008	2	Anthropic	Docs Lead, Platform
+p30	greenhouse:anthropic:5497268008	1	Anthropic	Content Marketing Manager, Enterprise
+p30	greenhouse:anthropic:5503175008	2	Anthropic	Copywriter, Web
+p30	greenhouse:anthropic:5503183008	2	Anthropic	Copywriter, Enterprise
+p30	greenhouse:anthropic:5503193008	0	Anthropic	Web Designer, Editorial
+p30	greenhouse:anthropic:5503196008	0	Anthropic	Web Designer
+p30	greenhouse:databricks:8584704002	0	Databricks	Staff Product Designer, AI Products
+p30	greenhouse:databricks:8860653002	1	Databricks	Principal Brand Content & AI Search Visibility
+p30	greenhouse:figma:6126976004	1	Figma	Product Designer, CMS
+p30	greenhouse:figma:6231027004	1	Figma	Product Designer, Core Experience
+p30	greenhouse:figma:6247174004	1	Figma	Product Designer - Figma Weave (Tel Aviv, Israel)
+p30	greenhouse:figma:6251104004	1	Figma	Product Designer, Growth
+p30	greenhouse:figma:6282461004	3	Figma	Content Strategist
+p30	greenhouse:stripe:6567104	0	Stripe	Full Stack Engineer, Developer & End User Experience Platform
+p30	greenhouse:stripe:7202630	0	Stripe	Staff Product Designer, Link
+p30	greenhouse:stripe:7544547	0	Stripe	Operations Associate, New Grad (Mexico)
+p30	greenhouse:stripe:7954207	1	Stripe	Product Designer, Internal Tools
+p30	greenhouse:stripe:7980578	1	Stripe	Product Designer - Dashboard
+p30	greenhouse:stripe:8131129	0	Stripe	Senior Brand Designer, Experiential
+p30	greenhouse:stripe:8165259	0	Stripe	UX Research Manager, Payments
+p30	greenhouse:stripe:8172672	0	Stripe	Senior Brand Designer, Link
+p30	greenhouse:stripe:8201702	0	Stripe	Staff Brand Designer, Creative Lab
+p30	greenhouse:stripe:8205126	1	Stripe	Product Designer, Treasury
+p30	greenhouse:stripe:8226890	0	Stripe	Frontend Engineer, UI Platform
+p30	greenhouse:stripe:8260290	0	Stripe	Product Design Manager, Treasury
+p30	greenhouse:stripe:8265686	1	Stripe	Writer, Content Marketing
+p30	greenhouse:stripe:8268059	0	Stripe	Staff Product Designer, Checkout
+p30	greenhouse:stripe:8301946	0	Stripe	Engineering Manager, Sandboxes
+p30	greenhouse:stripe:8376773	2	Stripe	Briefing Content Strategist
+p30	greenhouse:stripe:8448104	1	Stripe	Product Designer, Revenue
+p30	greenhouse:stripe:8464591	1	Stripe	Product Designer, Design AI
+p30	greenhouse:stripe:8465119	0	Stripe	Program Manager, Solutions Architecture (Product Interlock)
+p30	greenhouse:stripe:8477558	0	Stripe	Engineering Manager, Dashboard Agentic Experiences
+p30	lever:palantir:25378ba0-db78-4c70-8174-a05ce514fc65	0	Palantir	Product Designer, New Grad - US Government
+p30	lever:palantir:2d8b7eaa-5c08-44ef-a0f0-5a96cee2794d	1	Palantir	Product Designer
+p30	lever:palantir:44129013-01e0-4699-8fc1-7a189bb37b63	0	Palantir	Product Designer, Internship
+p30	lever:palantir:4c0fb3a1-8256-4d14-9a27-23727235752e	0	Palantir	Product Designer, New Grad
+p30	lever:palantir:8f7bbffa-92aa-4d25-9586-943b3322a27d	0	Palantir	Product Designer, Internship - US Government
+p30	lever:palantir:dc02f308-bbcc-4163-b4fb-3f68efb2ce24	1	Palantir	Product Designer - US Government
+p32	greenhouse:anthropic:5160180008	1	Anthropic	Enterprise Account Executive, Public Sector Partners Sales
+p32	greenhouse:anthropic:5206870008	2	Anthropic	Developer Relations, Platform
+p32	greenhouse:anthropic:5390765008	2	Anthropic	Applied AI Architect, Industries
+p32	greenhouse:anthropic:5420994008	1	Anthropic	Integrations Engineer, GTM Systems
+p32	greenhouse:anthropic:5446014008	1	Anthropic	Associate Applied AI, Rotational Program
+p32	greenhouse:anthropic:5477652008	0	Anthropic	Staff+ Software Engineer, Consumer
+p32	greenhouse:anthropic:5482310008	0	Anthropic	Docs Lead, Platform
+p32	greenhouse:anthropic:5497417008	1	Anthropic	Partner Sales Manager
+p32	greenhouse:anthropic:5509432008	1	Anthropic	Cybersecurity Sales Specialist
+p32	greenhouse:anthropic:5510980008	0	Anthropic	Staff+ Software Engineer, Developer Experience
+p32	greenhouse:databricks:8910860002	2	Databricks	Solutions Architect
+p32	greenhouse:databricks:8942061002	0	Databricks	Director, Sales Development
+p32	greenhouse:stripe:7230452	2	Stripe	Forward Deployed Engineer, Privy
+p32	greenhouse:stripe:7456716	1	Stripe	Account Executive, Product Sales - Stablecoin Issuing
+p32	greenhouse:stripe:7576967	0	Stripe	Account Executive, Enterprise Platforms (Grower)
+p32	greenhouse:stripe:7586413	0	Stripe	Product Manager, Terminal Developer Experiences
+p32	greenhouse:stripe:7913698	0	Stripe	Staff Product Manager, Sail Core
+p32	greenhouse:stripe:8040940	1	Stripe	Account Executive, Product Sales - Link
+p32	greenhouse:stripe:8130729	1	Stripe	Account Executive, UK Commercial Hunter
+p32	greenhouse:stripe:8138044	1	Stripe	Account Executive, AI Sales
+p32	greenhouse:stripe:8144185	2	Stripe	Solutions Architect, Enterprise (Pre-sales)
+p32	greenhouse:stripe:8154295	1	Stripe	Account Executive, Product Sales, Metronome
+p32	greenhouse:stripe:8164674	0	Stripe	Sales Strategy & Operations Analyst
+p32	greenhouse:stripe:8181024	0	Stripe	Account Executive Product - Fraud & Risk
+p32	greenhouse:stripe:8188088	0	Stripe	Account Executive Product - Billing (Japanese Fluency)
+p32	greenhouse:stripe:8190044	1	Stripe	Account Executive, Product - Issuing & Treasury (Grower)
+p32	greenhouse:stripe:8190050	1	Stripe	Account Executive, Product Sales - Billing
+p32	greenhouse:stripe:8190057	1	Stripe	Account Executive, Product Sales - Open Issuance
+p32	greenhouse:stripe:8190059	1	Stripe	Account Executive, Product Sales (Data)
+p32	greenhouse:stripe:8194397	0	Stripe	Strategic Account Executive, AI Sales
+p32	greenhouse:stripe:8196254	0	Stripe	Account Executive, Product Sales (Billing) - French speaking
+p32	greenhouse:stripe:8196269	1	Stripe	Account Executive, Product (Payouts) - Hunter
+p32	greenhouse:stripe:8203649	1	Stripe	Account Executive Product - Issuing & Treasury
+p32	greenhouse:stripe:8203973	2	Stripe	Integration Engineer, Professional Services
+p32	greenhouse:stripe:8215758	1	Stripe	Account Executive, Product Sales, Billing (Grower)
+p32	greenhouse:stripe:8227563	2	Stripe	Partner Solutions Engineer, Ecosystem
+p32	greenhouse:stripe:8279202	2	Stripe	Specialist Solutions Architecture, Link
+p32	greenhouse:stripe:8284968	0	Stripe	Enterprise Account Executive (Grower) - German Speaking
+p32	greenhouse:stripe:8316059	0	Stripe	Account Executive, Product Sales (Terminal), Enterprise
+p32	greenhouse:stripe:8336703	1	Stripe	Solutions Architect, Enterprise (German-Speaking)
+p32	greenhouse:stripe:8336719	1	Stripe	Solutions Architect, Platforms (German-Speaking)
+p32	greenhouse:stripe:8338344	3	Stripe	Demo Engineer
+p32	greenhouse:stripe:8350106	0	Stripe	Manager, Sales Development
+p32	greenhouse:stripe:8355353	1	Stripe	Account Executive Product, Fraud & Risk (AUNZ)
+p32	greenhouse:stripe:8387826	1	Stripe	Channel Sales Executive, AWS
+p32	greenhouse:stripe:8412977	1	Stripe	Account Executive Product, Crypto/Stablecoins - Hunter
+p32	greenhouse:stripe:8413289	1	Stripe	Account Executive, Product - Issuing & Treasury (Hunter)
+p32	greenhouse:stripe:8445145	1	Stripe	OpenRouter Developer Product Marketing Manager
+p34	greenhouse:anthropic:4931772008	3	Anthropic	Mid-Market Account Executive, Industries
+p34	greenhouse:anthropic:5077996008	3	Anthropic	Mid-Market Account Executive, Tech
+p34	greenhouse:anthropic:5480875008	1	Anthropic	Strategic Account Executive, Financial Services
+p34	greenhouse:databricks:8294402002	2	Databricks	Enterprise Account Executive - Hunter (New Logo)
+p34	greenhouse:databricks:8365592002	2	Databricks	Strategic Core Account Executive, Financial Services
+p34	greenhouse:databricks:8899929002	2	Databricks	Startup Core Account Executive
+p34	greenhouse:databricks:8902939002	1	Databricks	Strategic Enterprise Account Executive - Financial Services
+p34	greenhouse:databricks:8903962002	2	Databricks	Enterprise Account Executive - Financial Services
+p34	greenhouse:databricks:8906591002	3	Databricks	Emerging Enterprise Core Account Executive
+p34	greenhouse:databricks:8927392002	2	Databricks	Startup Account Executive
+p34	greenhouse:databricks:8975994002	2	Databricks	Strategic Account Executive, Financial Services
+p34	greenhouse:figma:5364702004	1	Figma	Account Executive, Mid-Market (Berlin, Germany)
+p34	greenhouse:figma:5415515004	3	Figma	Account Executive, Mid-Market (London, United Kingdom)
+p34	greenhouse:figma:5564202004	1	Figma	Manager, Mid-Market Sales
+p34	greenhouse:figma:5844225004	1	Figma	Account Executive, Mid-Market (Paris, France)
+p34	greenhouse:figma:6110744004	0	Figma	Manager, Mid-Market Sales (Berlin, Germany)
+p34	greenhouse:figma:6161021004	1	Figma	Account Executive, Mid-Market, Mandarin Speaking (Singapore)
+p34	greenhouse:figma:6186265004	1	Figma	Manager, Mid-Market Sales (London, United Kingdom)
+p34	greenhouse:figma:6280479004	1	Figma	Account Executive, Mid Market (Seoul, South Korea)
+p34	greenhouse:stripe:7277406	3	Stripe	Account Executive, Commercial (Hunter)
+p34	greenhouse:stripe:7576967	1	Stripe	Account Executive, Enterprise Platforms (Grower)
+p34	greenhouse:stripe:7893199	1	Stripe	Account Executive, SMB (China Market)
+p34	greenhouse:stripe:7930343	1	Stripe	Account Executive, Enterprise - Hunter
+p34	greenhouse:stripe:8040940	2	Stripe	Account Executive, Product Sales - Link
+p34	greenhouse:stripe:8048193	2	Stripe	Account Executive, Financial Services, Existing Business
+p34	greenhouse:stripe:8109607	2	Stripe	Enterprise Account Executive - Hunter
+p34	greenhouse:stripe:8123027	3	Stripe	Account Executive, Commercial (Grower)
+p34	greenhouse:stripe:8130729	2	Stripe	Account Executive, UK Commercial Hunter
+p34	greenhouse:stripe:8154295	2	Stripe	Account Executive, Product Sales, Metronome
+p34	greenhouse:stripe:8176730	1	Stripe	Sales Manager, SMB & Mid-Market
+p34	greenhouse:stripe:8190059	2	Stripe	Account Executive, Product Sales (Data)
+p34	greenhouse:stripe:8195584	2	Stripe	Channel Sales Executive
+p34	greenhouse:stripe:8196254	1	Stripe	Account Executive, Product Sales (Billing) - French speaking
+p34	greenhouse:stripe:8237540	2	Stripe	Account Executive, Startup Platforms (Grower)
+p34	greenhouse:stripe:8249652	2	Stripe	Account Executive, Platforms (Hunter)
+p34	greenhouse:stripe:8274920	3	Stripe	Account Executive, Platforms (Grower)
+p34	greenhouse:stripe:8274927	3	Stripe	Account Executive, Amer Platform (Growth Velocity)
+p34	greenhouse:stripe:8280264	2	Stripe	Account Executive, SMB (Hunter)
+p34	greenhouse:stripe:8284983	1	Stripe	Enterprise Account Executive: Hunter - French Speaking
+p34	greenhouse:stripe:8319488	2	Stripe	Account Executive- Enterprise Grower
+p34	greenhouse:stripe:8332821	0	Stripe	Strategic Account Executive, Existing Business (Central Eastern Europe)
+p34	greenhouse:stripe:8349777	1	Stripe	Account Executive, Large Users Platforms (China Market)
+p34	greenhouse:stripe:8379538	2	Stripe	Account Executive, Commercial Hunter
+p34	greenhouse:stripe:8395417	2	Stripe	Account Executive, New Business, UK Financial Services, Banking
+p34	greenhouse:stripe:8429423	1	Stripe	Account Executive, Strategic Accounts, Platforms
+p34	greenhouse:stripe:8431965	2	Stripe	Account Executive, Enterprise Marketplaces (Grower)
+p34	greenhouse:stripe:8462861	1	Stripe	Account Executive, Startup (China Market)
+p34	greenhouse:stripe:8467498	2	Stripe	Account Executive, Product (Payouts Velocity Lifecycle)
+p36	greenhouse:airbnb:8372095	0	Airbnb	Sales Development Intern, Services, Italy
+p36	greenhouse:anthropic:5077996008	0	Anthropic	Mid-Market Account Executive, Tech
+p36	greenhouse:anthropic:5416829008	0	Anthropic	Business Systems Analyst, New Product Introduction
+p36	greenhouse:anthropic:5444778008	0	Anthropic	Marketing Manager, Tech Partnership
+p36	greenhouse:anthropic:5463888008	0	Anthropic	Solutions Marketing Manager, Emerging Industries
+p36	greenhouse:anthropic:5478939008	0	Anthropic	Commercial Activation Lead
+p36	greenhouse:anthropic:5496910008	3	Anthropic	Business Development Representative
+p36	greenhouse:anthropic:5497271008	0	Anthropic	Customer Marketing Manager, Enterprise Tech
+p36	greenhouse:databricks:8839016002	0	Databricks	Sr. Manager, Sales Development
+p36	greenhouse:databricks:8902290002	0	Databricks	Enterprise Sales Director, Retail
+p36	greenhouse:databricks:8936408002	0	Databricks	Senior Solutions Architect - Retail / CPG x3 new roles
+p36	greenhouse:databricks:8936411002	0	Databricks	Pre-sales Field Engineering Manager (Retail & CPG)
+p36	greenhouse:databricks:8949593002	3	Databricks	Business Development Representative
+p36	greenhouse:databricks:8974807002	1	Databricks	Business Development Representative (Hebrew-speaking)
+p36	greenhouse:databricks:8974809002	1	Databricks	Business Development Representative (Italian-speaking)
+p36	greenhouse:stripe:6348471	0	Stripe	Product Marketing Manager
+p36	greenhouse:stripe:6570253	3	Stripe	Sales Development Representative
+p36	greenhouse:stripe:7544547	1	Stripe	Operations Associate, New Grad (Mexico)
+p36	greenhouse:stripe:7576967	0	Stripe	Account Executive, Enterprise Platforms (Grower)
+p36	greenhouse:stripe:7718947	1	Stripe	Tech Operations Associate, New Grad (Mexico)
+p36	greenhouse:stripe:7893199	0	Stripe	Account Executive, SMB (China Market)
+p36	greenhouse:stripe:7896538	0	Stripe	Manager, Sales Development
+p36	greenhouse:stripe:7961609	0	Stripe	Account Executive, Enterprise Platforms, Hunter
+p36	greenhouse:stripe:7993151	0	Stripe	Account Executive, Enterprise (Grower)
+p36	greenhouse:stripe:8123400	1	Stripe	Sales Development Representative (Mandarin-speaking)
+p36	greenhouse:stripe:8148731	1	Stripe	Sales Development Representative, Japan
+p36	greenhouse:stripe:8154295	0	Stripe	Account Executive, Product Sales, Metronome
+p36	greenhouse:stripe:8176726	0	Stripe	Sales Manager, Enterprise, DACH
+p36	greenhouse:stripe:8179341	1	Stripe	Product Sales Development Representative, China Market
+p36	greenhouse:stripe:8190059	0	Stripe	Account Executive, Product Sales (Data)
+p36	greenhouse:stripe:8191706	0	Stripe	Sales Manager, Startups - Hunter
+p36	greenhouse:stripe:8196254	0	Stripe	Account Executive, Product Sales (Billing) - French speaking
+p36	greenhouse:stripe:8201690	0	Stripe	Account Executive, DACH, Commercial (Existing Business)
+p36	greenhouse:stripe:8233263	0	Stripe	Product Marketing Manager, Revenue suite
+p36	greenhouse:stripe:8237540	0	Stripe	Account Executive, Startup Platforms (Grower)
+p36	greenhouse:stripe:8249652	0	Stripe	Account Executive, Platforms (Hunter)
+p36	greenhouse:stripe:8265128	1	Stripe	Sales Development Representative (Polish Fluency)
+p36	greenhouse:stripe:8316059	0	Stripe	Account Executive, Product Sales (Terminal), Enterprise
+p36	greenhouse:stripe:8325019	0	Stripe	Japan Sales Manager, Mid Market (Hunter)
+p36	greenhouse:stripe:8378507	3	Stripe	Sales Development Representative, Southeast Asia
+p36	greenhouse:stripe:8414067	1	Stripe	Sales Development Representative (Dutch Fluency)
+p36	greenhouse:stripe:8419418	1	Stripe	Sales Development Representative (Swedish Fluency)
+p36	greenhouse:stripe:8421107	0	Stripe	Sales Manager, Northern Europe, SMB - New Business
+p36	greenhouse:stripe:8431965	0	Stripe	Account Executive, Enterprise Marketplaces (Grower)
+p36	greenhouse:stripe:8462861	0	Stripe	Account Executive, Startup (China Market)
+p36	greenhouse:stripe:8484847	0	Stripe	Sales Strategy & Operations, Sales Strategy & Operations Analyst
+p36	greenhouse:stripe:8496305	0	Stripe	Finance & Strategy Intern
+p38	greenhouse:airbnb:8336959	2	Airbnb	Team Lead, Account Management
+p38	greenhouse:airbnb:8382057	1	Airbnb	Market Manager, Indonesia
+p38	greenhouse:airbnb:8383026	2	Airbnb	Senior Key Accounts Manager
+p38	greenhouse:airbnb:8462246	1	Airbnb	Customer Service Partner Operations Manager, Japanese Speaking
+p38	greenhouse:airbnb:8485054	2	Airbnb	Account Executive
+p38	greenhouse:airbnb:8485832	2	Airbnb	Market Manager
+p38	greenhouse:airbnb:8498206	2	Airbnb	Market Manager (12 Month Fixed-Term Contract)
+p38	greenhouse:airbnb:8501719	2	Airbnb	Account Executive (12 Month Fixed-Term Contract)
+p38	greenhouse:anthropic:5041299008	1	Anthropic	Strategic Account Executive, Banking
+p38	greenhouse:anthropic:5391203008	2	Anthropic	Partner Account Manager, Systems Integrators
+p38	greenhouse:anthropic:5453322008	1	Anthropic	Partner Support Operations Lead
+p38	greenhouse:anthropic:5456619008	0	Anthropic	Partnership Revenue Accounting & Reporting, Revenue Accounting
+p38	greenhouse:anthropic:5475150008	2	Anthropic	Partner Account Manager, ANZ
+p38	greenhouse:anthropic:5492007008	0	Anthropic	Manager, Account Executive - Strategic AI Native Businesses
+p38	greenhouse:anthropic:5496899008	1	Anthropic	Partner Account Manager, DACH
+p38	greenhouse:anthropic:5497273008	1	Anthropic	Strategy & Operations Lead, Marketplace and Tech Partnerships
+p38	greenhouse:anthropic:5497805008	2	Anthropic	Partner Account Manager, Benelux/Nordics
+p38	greenhouse:anthropic:5503976008	0	Anthropic	Manager, Strategic Account Executive, Tech
+p38	greenhouse:databricks:8294402002	1	Databricks	Enterprise Account Executive - Hunter (New Logo)
+p38	greenhouse:databricks:8735547002	0	Databricks	Manager, Marketing Insights & Operations — EMEA
+p38	greenhouse:databricks:8860665002	0	Databricks	Sr. Partner Marketing Manager, AWS & AI Partners
+p38	greenhouse:databricks:8970663002	0	Databricks	Senior Manager, Revenue Accounting
+p38	greenhouse:databricks:8972941002	0	Databricks	Sr. Partner Marketing Communications Manager
+p38	greenhouse:figma:5426468004	1	Figma	Account Executive, Enterprise
+p38	greenhouse:figma:6288373004	0	Figma	Senior Manager, Technical Revenue Accounting (Dublin, Ireland)
+p38	greenhouse:stripe:7368924	0	Stripe	Sales Manager, Account Executives - Startups (Grower)
+p38	greenhouse:stripe:7576967	1	Stripe	Account Executive, Enterprise Platforms (Grower)
+p38	greenhouse:stripe:7930343	0	Stripe	Account Executive, Enterprise - Hunter
+p38	greenhouse:stripe:7993151	1	Stripe	Account Executive, Enterprise (Grower)
+p38	greenhouse:stripe:8048193	2	Stripe	Account Executive, Financial Services, Existing Business
+p38	greenhouse:stripe:8077887	1	Stripe	Account Executive, Bridge
+p38	greenhouse:stripe:8129954	0	Stripe	Strategic Account Executive, Platforms
+p38	greenhouse:stripe:8152136	0	Stripe	Manager, Technical Account Management
+p38	greenhouse:stripe:8172495	0	Stripe	Marketing Operations Manager, EMEA Events
+p38	greenhouse:stripe:8176256	0	Stripe	Marketing Operations Manager, APAC Events
+p38	greenhouse:stripe:8176730	0	Stripe	Sales Manager, SMB & Mid-Market
+p38	greenhouse:stripe:8212674	0	Stripe	Manager, Go-to-Market Enablement Business Partners
+p38	greenhouse:stripe:8215824	1	Stripe	Account Executive - Bridge
+p38	greenhouse:stripe:8233263	0	Stripe	Product Marketing Manager, Revenue suite
+p38	greenhouse:stripe:8237540	2	Stripe	Account Executive, Startup Platforms (Grower)
+p38	greenhouse:stripe:8249652	1	Stripe	Account Executive, Platforms (Hunter)
+p38	greenhouse:stripe:8267839	1	Stripe	Account Executive, Velocity Platforms (Hunter)
+p38	greenhouse:stripe:8274920	2	Stripe	Account Executive, Platforms (Grower)
+p38	greenhouse:stripe:8274927	2	Stripe	Account Executive, Amer Platform (Growth Velocity)
+p38	greenhouse:stripe:8319488	2	Stripe	Account Executive- Enterprise Grower
+p38	greenhouse:stripe:8329719	0	Stripe	Marketing Strategy & Operations Business Partner, OCMO
+p38	greenhouse:stripe:8332821	0	Stripe	Strategic Account Executive, Existing Business (Central Eastern Europe)
+p38	greenhouse:stripe:8350920	0	Stripe	Revenue and Go-to-Market Accounting Lead
+p38	greenhouse:stripe:8404125	1	Stripe	Platform Partner Marketing Manager
+p38	greenhouse:stripe:8431965	2	Stripe	Account Executive, Enterprise Marketplaces (Grower)
+p38	lever:palantir:14dbdeb9-1537-4ccf-83ac-608287efa00f	0	Palantir	Revenue Accounting Manager
+p40	greenhouse:airbnb:6852954	0	Airbnb	Support Specialist, Premium
+p40	greenhouse:airbnb:7964996	0	Airbnb	Support Specialist, Safety
+p40	greenhouse:airbnb:8214375	2	Airbnb	Senior Executive IT Support Engineer, Tech Foundations
+p40	greenhouse:airbnb:8417974	0	Airbnb	Support Specialist, Premium (Italian)
+p40	greenhouse:anthropic:5173120008	0	Anthropic	Staff+ Software Engineer, Enterprise Connectivity
+p40	greenhouse:anthropic:5228463008	2	Anthropic	Support Engineer
+p40	greenhouse:anthropic:5370555008	2	Anthropic	IT Support Engineer, Executive Support
+p40	greenhouse:anthropic:5409551008	0	Anthropic	Product Support Specialist
+p40	greenhouse:anthropic:5446069008	0	Anthropic	Vendor Admin Lead
+p40	greenhouse:anthropic:5462661008	0	Anthropic	Learning & Education Specialist
+p40	greenhouse:anthropic:5478876008	0	Anthropic	Staff Software Engineer, Support Technology
+p40	greenhouse:anthropic:5487287008	3	Anthropic	IT Support Engineer
+p40	greenhouse:anthropic:5507727008	0	Anthropic	Discovery Operations Analyst
+p40	greenhouse:anthropic:5512137008	0	Anthropic	SOX and Internal Audit Lead, IT
+p40	greenhouse:databricks:7839474002	2	Databricks	Sr Designated Support Engineer
+p40	greenhouse:databricks:8422798002	0	Databricks	Senior Manager, Global Premier Support
+p40	greenhouse:databricks:8798215002	1	Databricks	Senior Support Engineer (GovOps)
+p40	greenhouse:databricks:8817828002	2	Databricks	Sr. Designated Support Engineer
+p40	greenhouse:databricks:8824168002	0	Databricks	Technical Enablement Specialist - Field Engineering Onboarding
+p40	greenhouse:figma:6189444004	1	Figma	Manager, Technical Support (London, United Kingdom)
+p40	greenhouse:figma:6223879004	0	Figma	Product Support Specialist (Bengaluru, India)
+p40	greenhouse:figma:6277975004	1	Figma	Customer Support Specialist
+p40	greenhouse:stripe:8039548	0	Stripe	Full Stack Engineer, Support Experience (Greater China Support)
+p40	greenhouse:stripe:8148497	0	Stripe	Product Support Specialist
+p40	greenhouse:stripe:8175820	0	Stripe	Operations Team Lead (Night Shift)
+p40	greenhouse:stripe:8191248	1	Stripe	Enterprise Support Specialist
+p40	greenhouse:stripe:8275558	0	Stripe	Customer Support Specialist, Clerky
+p40	greenhouse:stripe:8328323	3	Stripe	IT Support Engineer
+p40	greenhouse:stripe:8432344	0	Stripe	Renewals Specialist
+p40	greenhouse:stripe:8435332	0	Stripe	Administrative Coordinator
+p40	greenhouse:stripe:8438352	0	Stripe	People Operations Specialist, Offboarding
+p40	greenhouse:stripe:8439330	0	Stripe	Support Process Program Manager
+p40	greenhouse:stripe:8465988	0	Stripe	Specialist Solutions Architect, Payments (OCS)
+p40	lever:palantir:242321ea-cd7a-4240-bf23-2f995975ab5a	1	Palantir	Support Specialist
+p40	lever:palantir:6f1680dc-3b2e-4ce5-aeb3-dacc159a874a	2	Palantir	Support Engineer
+p40	lever:palantir:d73f352a-1449-4e33-9017-d76deb3a2c0b	0	Palantir	People Operations Specialist
+p42	greenhouse:airbnb:8458256	0	Airbnb	Staff Technical Program Manager, App & Cloud Infrastructure
+p42	greenhouse:anthropic:5367436008	0	Anthropic	Staff Software Engineer, Environments Infrastructure
+p42	greenhouse:anthropic:5434145008	0	Anthropic	Marketing Analytics Lead, Enterprise Marketing
+p42	greenhouse:anthropic:5456453008	0	Anthropic	Staff+ Software Engineer, Memory & Search
+p42	greenhouse:anthropic:5463888008	1	Anthropic	Solutions Marketing Manager, Emerging Industries
+p42	greenhouse:anthropic:5482310008	2	Anthropic	Docs Lead, Platform
+p42	greenhouse:anthropic:5491575008	0	Anthropic	Campaign Manager
+p42	greenhouse:anthropic:5497268008	1	Anthropic	Content Marketing Manager, Enterprise
+p42	greenhouse:anthropic:5497271008	1	Anthropic	Customer Marketing Manager, Enterprise Tech
+p42	greenhouse:anthropic:5498537008	1	Anthropic	Lifecycle Marketing, Claude.ai Retention & Monetization
+p42	greenhouse:anthropic:5503250008	2	Anthropic	Community Marketing Manager
+p42	greenhouse:anthropic:5510980008	0	Anthropic	Staff+ Software Engineer, Developer Experience
+p42	greenhouse:anthropic:5511626008	0	Anthropic	Customer Program Manager, Campaigns
+p42	greenhouse:databricks:8487145002	1	Databricks	Principal Product Marketing Manager, Application Development
+p42	greenhouse:databricks:8860667002	0	Databricks	Director, Technical Marketing
+p42	greenhouse:databricks:8936408002	0	Databricks	Senior Solutions Architect - Retail / CPG x3 new roles
+p42	greenhouse:figma:6105673004	1	Figma	Product Marketing Manager - Figma Weave (Tel Aviv, Israel)
+p42	greenhouse:stripe:6348471	1	Stripe	Product Marketing Manager
+p42	greenhouse:stripe:7230452	0	Stripe	Forward Deployed Engineer, Privy
+p42	greenhouse:stripe:7586413	0	Stripe	Product Manager, Terminal Developer Experiences
+p42	greenhouse:stripe:7773461	1	Stripe	Product Marketing, Data Products
+p42	greenhouse:stripe:7832098	1	Stripe	Product Marketing Manager, Portfolio Pricing
+p42	greenhouse:stripe:8090203	0	Stripe	Product Marketing Lead, Billing
+p42	greenhouse:stripe:8142770	1	Stripe	Product Marketing Manager, Payments
+p42	greenhouse:stripe:8179341	1	Stripe	Product Sales Development Representative, China Market
+p42	greenhouse:stripe:8186442	0	Stripe	Financial Data Analyst Intern, Technical Operations
+p42	greenhouse:stripe:8190059	0	Stripe	Account Executive, Product Sales (Data)
+p42	greenhouse:stripe:8233263	1	Stripe	Product Marketing Manager, Revenue suite
+p42	greenhouse:stripe:8240576	1	Stripe	Social Media Lead
+p42	greenhouse:stripe:8257502	1	Stripe	Growth Marketing Manager, Lifecycle
+p42	greenhouse:stripe:8257939	0	Stripe	Marketing Technology Program Manager
+p42	greenhouse:stripe:8265686	1	Stripe	Writer, Content Marketing
+p42	greenhouse:stripe:8324988	0	Stripe	Technical Account Manager
+p42	greenhouse:stripe:8331124	1	Stripe	Product Marketing Manager, Subscriptions
+p42	greenhouse:stripe:8338344	1	Stripe	Demo Engineer
+p42	greenhouse:stripe:8352145	0	Stripe	Data Insights Specialist
+p42	greenhouse:stripe:8355357	0	Stripe	Account Executive Product, Fraud & Risk (China Market)
+p42	greenhouse:stripe:8379544	0	Stripe	Technical Operations Engineer, Revenue
+p42	greenhouse:stripe:8404125	1	Stripe	Platform Partner Marketing Manager
+p42	greenhouse:stripe:8445140	1	Stripe	Integrated Campaigns Manager, OpenRouter
+p42	greenhouse:stripe:8445145	3	Stripe	OpenRouter Developer Product Marketing Manager
+p42	greenhouse:stripe:8445166	1	Stripe	OpenRouter Enterprise Product Marketing Manager
+p42	lever:palantir:3c84af24-b7aa-483e-b2c3-e1d83494fe15	0	Palantir	Software Engineer - Developer Productivity
+p42	lever:palantir:5c4c65c5-77da-4d36-856c-4ade87631019	0	Palantir	Year at Palantir - Forward Deployed Software Engineer, Internship - USG
+p42	lever:palantir:655f9937-a4ce-4e7d-80e2-a6659af07329	0	Palantir	Year at Palantir - Software Engineer, Internship
+p42	lever:palantir:71ed917e-850a-484b-9454-fa66bdf24540	0	Palantir	Software Engineer - Frontend Developer Productivity
+p42	lever:palantir:75cc1c09-8ebd-44c8-b3bc-d122cd1fecb3	0	Palantir	Year at Palantir - Forward Deployed Software Engineer, Internship - Commercial
+p44	greenhouse:airbnb:8287849	2	Airbnb	Senior Communications Manager, Spanish-Speaking South America
+p44	greenhouse:airbnb:8351488	0	Airbnb	Senior Market Manager, Luxe
+p44	greenhouse:airbnb:8376005	0	Airbnb	Communications Intern, France
+p44	greenhouse:airbnb:8385577	3	Airbnb	Communications Manager, Trust
+p44	greenhouse:airbnb:8442350	1	Airbnb	Senior Communications Lead - Spain & Portugal
+p44	greenhouse:airbnb:8493919	0	Airbnb	CRM & Engagement Manager (12 Month Fixed-Term Contract)
+p44	greenhouse:anthropic:5358138008	0	Anthropic	Operations Lead, Investor Relations
+p44	greenhouse:anthropic:5441387008	0	Anthropic	Channel Partner Manager, Public Sector
+p44	greenhouse:anthropic:5441832008	0	Anthropic	Strategic Business Development Lead
+p44	greenhouse:anthropic:5445316008	2	Anthropic	Policy Communications Manager, Responsible Scaling, Security, and Governance
+p44	greenhouse:anthropic:5445577008	3	Anthropic	Communications Manager, Safeguards
+p44	greenhouse:anthropic:5461534008	3	Anthropic	Communications Manager, The Anthropic Institute
+p44	greenhouse:anthropic:5462511008	0	Anthropic	Corporate Counsel, Public Reporting
+p44	greenhouse:anthropic:5468266008	1	Anthropic	Content Strategy Lead, Executive Programs
+p44	greenhouse:anthropic:5482209008	2	Anthropic	Enterprise Communications Specialist
+p44	greenhouse:anthropic:5497268008	1	Anthropic	Content Marketing Manager, Enterprise
+p44	greenhouse:anthropic:5497271008	0	Anthropic	Customer Marketing Manager, Enterprise Tech
+p44	greenhouse:anthropic:5499471008	2	Anthropic	Policy Communications Manager, DC
+p44	greenhouse:anthropic:5502443008	0	Anthropic	Manager, Account Executive - Startups
+p44	greenhouse:anthropic:5506393008	2	Anthropic	EMEA Communications Associate
+p44	greenhouse:databricks:8632280002	1	Databricks	Sr. Director of Corporate Communications
+p44	greenhouse:databricks:8755476002	0	Databricks	Solutions Architect - Communications, Media, Entertainment and Games
+p44	greenhouse:databricks:8802705002	0	Databricks	Program Manager, Public Sector (Commercial Legal)
+p44	greenhouse:databricks:8816437002	0	Databricks	Staff Unified Communications Engineer
+p44	greenhouse:databricks:8860657002	3	Databricks	Sr. Public Relations Manager
+p44	greenhouse:databricks:8910842002	0	Databricks	Strategic Core Account Executive - Public Sector
+p44	greenhouse:databricks:8937973002	0	Databricks	Named Core Account Executive- Media
+p44	greenhouse:databricks:8972941002	0	Databricks	Sr. Partner Marketing Communications Manager
+p44	greenhouse:figma:6282461004	1	Figma	Content Strategist
+p44	greenhouse:stripe:6348471	0	Stripe	Product Marketing Manager
+p44	greenhouse:stripe:7368924	0	Stripe	Sales Manager, Account Executives - Startups (Grower)
+p44	greenhouse:stripe:7684149	3	Stripe	Communications Manager, APAC
+p44	greenhouse:stripe:7827403	2	Stripe	Corporate Communications
+p44	greenhouse:stripe:7993151	0	Stripe	Account Executive, Enterprise (Grower)
+p44	greenhouse:stripe:8131129	0	Stripe	Senior Brand Designer, Experiential
+p44	greenhouse:stripe:8191718	0	Stripe	Sales Manager, Enterprise Hunter - Public Sector
+p44	greenhouse:stripe:8195584	0	Stripe	Channel Sales Executive
+p44	greenhouse:stripe:8196254	0	Stripe	Account Executive, Product Sales (Billing) - French speaking
+p44	greenhouse:stripe:8203216	1	Stripe	Editorial Director, Brand & Creative Partnerships
+p44	greenhouse:stripe:8222212	0	Stripe	Events Manager, Event Technology and Registration
+p44	greenhouse:stripe:8240576	1	Stripe	Social Media Lead
+p44	greenhouse:stripe:8243621	0	Stripe	International Employee Relations, People Risk & Compliance Lead
+p44	greenhouse:stripe:8265686	1	Stripe	Writer, Content Marketing
+p44	greenhouse:stripe:8281536	0	Stripe	Implementation Consultant Professional Services (AI Companies)
+p44	greenhouse:stripe:8323732	0	Stripe	Account Executive, Money Management- Issuing and Treasury
+p44	greenhouse:stripe:8331124	0	Stripe	Product Marketing Manager, Subscriptions
+p44	greenhouse:stripe:8336057	0	Stripe	Account Executive, Enterprise Platforms, Grower
+p44	greenhouse:stripe:8376773	1	Stripe	Briefing Content Strategist
+p44	greenhouse:stripe:8430966	1	Stripe	Executive Briefing Manager
+p44	greenhouse:stripe:8440115	0	Stripe	Paid Media Lead, OpenRouter
+p44	greenhouse:stripe:8444693	0	Stripe	Employee Relations Partner (Fixed Term Contract)
+p44	greenhouse:stripe:8485422	0	Stripe	Employee Relations Partner
+p46	greenhouse:anthropic:5041299008	0	Anthropic	Strategic Account Executive, Banking
+p46	greenhouse:anthropic:5079133008	0	Anthropic	Finance & Strategy, GTM - Korea
+p46	greenhouse:anthropic:5358096008	2	Anthropic	Product Finance & Strategy, Claude Platform, Forecasting & Rhythms
+p46	greenhouse:anthropic:5416829008	0	Anthropic	Business Systems Analyst, New Product Introduction
+p46	greenhouse:anthropic:5443875008	2	Anthropic	Finance & Strategy Compute, Infrastructure
+p46	greenhouse:anthropic:5448886008	2	Anthropic	Finance & Strategy, Deal Strategy - APAC
+p46	greenhouse:anthropic:5480875008	0	Anthropic	Strategic Account Executive, Financial Services
+p46	greenhouse:anthropic:5497077008	0	Anthropic	Treasury, FX Risk Management
+p46	greenhouse:anthropic:5506765008	2	Anthropic	Product Finance, Enterprise & Verticals
+p46	greenhouse:anthropic:5508620008	1	Anthropic	Finance Systems, Senior Business Systems Analyst, Accounting (International)
+p46	greenhouse:anthropic:5509049008	1	Anthropic	Finance & Strategy Compute, Non-Accelerator
+p46	greenhouse:anthropic:5510796008	0	Anthropic	Finance Systems Analyst, Tax
+p46	greenhouse:anthropic:5512232008	2	Anthropic	Corporate Finance & Strategy, Equity FP&A
+p46	greenhouse:databricks:8365592002	0	Databricks	Strategic Core Account Executive, Financial Services
+p46	greenhouse:databricks:8637768002	0	Databricks	Solutions Architect - Financial Services (Banking and Payments)
+p46	greenhouse:databricks:8679970002	0	Databricks	Sr Business Systems Analyst, Finance Systems
+p46	greenhouse:databricks:8682362002	0	Databricks	Senior Solutions Architect (Banking, Financial Services)
+p46	greenhouse:databricks:8823189002	0	Databricks	Product Finance Director, AI Products & GPU Investment Strategy
+p46	greenhouse:databricks:8902939002	0	Databricks	Strategic Enterprise Account Executive - Financial Services
+p46	greenhouse:databricks:8975994002	0	Databricks	Strategic Account Executive, Financial Services
+p46	greenhouse:figma:6251998004	3	Figma	Strategic Finance
+p46	greenhouse:figma:6252853004	1	Figma	Manager, Strategic Finance
+p46	greenhouse:stripe:7473983	2	Stripe	Finance and Strategy Partner
+p46	greenhouse:stripe:7813411	1	Stripe	Strategy and Analytics Business Partner
+p46	greenhouse:stripe:7960875	2	Stripe	Deal Pricing Strategist, APAC
+p46	greenhouse:stripe:8127182	0	Stripe	Software Engineer, Revenue and Financial Automation
+p46	greenhouse:stripe:8131132	1	Stripe	F&S COE Manager
+p46	greenhouse:stripe:8186442	0	Stripe	Financial Data Analyst Intern, Technical Operations
+p46	greenhouse:stripe:8247120	1	Stripe	Monetization Operations Analyst
+p46	greenhouse:stripe:8325189	3	Stripe	Finance & Strategy Analyst Rotational Program
+p46	greenhouse:stripe:8354560	1	Stripe	Credit Operations Analyst
+p46	greenhouse:stripe:8364868	2	Stripe	Finance and Strategy Data Analyst
+p46	greenhouse:stripe:8376775	0	Stripe	Analyst Relations Senior Manager
+p46	greenhouse:stripe:8395417	0	Stripe	Account Executive, New Business, UK Financial Services, Banking
+p46	greenhouse:stripe:8397987	3	Stripe	Finance & Strategy Analyst
+p46	greenhouse:stripe:8411217	0	Stripe	Accounts Payable Analyst
+p46	greenhouse:stripe:8477964	3	Stripe	Finance & Strategy Analyst, Crypto
+p46	greenhouse:stripe:8496305	0	Stripe	Finance & Strategy Intern
+p46	lever:palantir:4c13fdb2-308e-4185-bb6b-105d7bf38d92	0	Palantir	Finance Operator
+p46	lever:palantir:d505f854-d339-448b-bf7e-46e2f32cff78	2	Palantir	Sales Finance Operations Analyst
+p46	lever:palantir:f5fd9dca-06c0-4268-ad40-82a02947e78c	2	Palantir	Sales Finance Strategist
+p48	greenhouse:airbnb:7964996	0	Airbnb	Support Specialist, Safety
+p48	greenhouse:airbnb:8080766	0	Airbnb	Support Specialist, Premium
+p48	greenhouse:airbnb:8360382	0	Airbnb	Legal Intern, Tax
+p48	greenhouse:airbnb:8417974	0	Airbnb	Support Specialist, Premium (Italian)
+p48	greenhouse:airbnb:8477985	1	Airbnb	Principal, LATAM Tax
+p48	greenhouse:anthropic:5358148008	1	Anthropic	APAC Tax Lead
+p48	greenhouse:anthropic:5459290008	0	Anthropic	Audit Operations Lead
+p48	greenhouse:anthropic:5501861008	1	Anthropic	Director, Tax Policy and Special Projects
+p48	greenhouse:anthropic:5503134008	2	Anthropic	Sales & Use Tax Lead, Infrastructure
+p48	greenhouse:anthropic:5503786008	2	Anthropic	EMEA Tax Compliance Lead
+p48	greenhouse:anthropic:5508322008	0	Anthropic	Program Manager, Corporate Accounting
+p48	greenhouse:anthropic:5510796008	1	Anthropic	Finance Systems Analyst, Tax
+p48	greenhouse:anthropic:5511175008	0	Anthropic	International Revenue Accounting
+p48	greenhouse:anthropic:5511571008	1	Anthropic	Director, State & Local Tax
+p48	greenhouse:anthropic:5511966008	0	Anthropic	Corporate Counsel, Global Entity Management
+p48	greenhouse:anthropic:5512137008	0	Anthropic	SOX and Internal Audit Lead, IT
+p48	greenhouse:anthropic:5513054008	0	Anthropic	SOX and Internal Audit, Corporate Accounting
+p48	greenhouse:anthropic:5515416008	0	Anthropic	Product Support Specialist
+p48	greenhouse:figma:6223879004	0	Figma	Product Support Specialist (Bengaluru, India)
+p48	greenhouse:stripe:7703750	1	Stripe	Manager - Legal Entity Controller
+p48	greenhouse:stripe:7997359	2	Stripe	Indirect Tax Systems Specialist
+p48	greenhouse:stripe:8090244	0	Stripe	Specialist Solutions Architect, Tax
+p48	greenhouse:stripe:8148497	0	Stripe	Product Support Specialist
+p48	greenhouse:stripe:8189020	1	Stripe	India Tax Lead - Tax, APAC
+p48	greenhouse:stripe:8191248	0	Stripe	Enterprise Support Specialist
+p48	greenhouse:stripe:8205278	0	Stripe	Internal Audit - Operational Audit Lead, EMEA
+p48	greenhouse:stripe:8240148	0	Stripe	Equity and Reporting Accounting
+p48	greenhouse:stripe:8248088	2	Stripe	Product Tax Specialist
+p48	greenhouse:stripe:8282721	2	Stripe	Indirect Tax (VAT/GST) Advisory Consultant
+p48	greenhouse:stripe:8318680	1	Stripe	Financial Services Transfer Pricing Strategist
+p48	greenhouse:stripe:8350920	0	Stripe	Revenue and Go-to-Market Accounting Lead
+p48	greenhouse:stripe:8364864	1	Stripe	Legal Entity Controller
+p48	greenhouse:stripe:8383460	0	Stripe	Engineering Manager, Tax Filing and Remittance
+p48	greenhouse:stripe:8476316	0	Stripe	Sales Manager, Tax
+p48	greenhouse:stripe:8486680	0	Stripe	Deal and Contract Operations Specialist
+p48	lever:palantir:242321ea-cd7a-4240-bf23-2f995975ab5a	0	Palantir	Support Specialist
+p48	lever:palantir:b4d82318-0ad6-4730-9b6e-2c8676b2e768	3	Palantir	Senior Tax Analyst
+p48	lever:palantir:d505f854-d339-448b-bf7e-46e2f32cff78	0	Palantir	Sales Finance Operations Analyst
+p48	lever:palantir:ff2c33a1-f707-4fc2-b003-4ba878812edf	2	Palantir	International Tax Manager
+p50	greenhouse:anthropic:5041299008	0	Anthropic	Strategic Account Executive, Banking
+p50	greenhouse:anthropic:5074052008	1	Anthropic	Commercial Counsel, GTM
+p50	greenhouse:anthropic:5275765008	1	Anthropic	Commercial Counsel, SPARC
+p50	greenhouse:anthropic:5319626008	0	Anthropic	Safeguards Enforcement Analyst, Access Controls & Identity
+p50	greenhouse:anthropic:5358096008	0	Anthropic	Product Finance & Strategy, Claude Platform, Forecasting & Rhythms
+p50	greenhouse:anthropic:5383114008	0	Anthropic	Staff+ Software Engineer, Privacy
+p50	greenhouse:anthropic:5398360008	0	Anthropic	IP Counsel, Trademarks & Domains
+p50	greenhouse:anthropic:5413418008	1	Anthropic	Research Counsel
+p50	greenhouse:anthropic:5430695008	3	Anthropic	Privacy Counsel
+p50	greenhouse:anthropic:5453569008	0	Anthropic	IP Counsel, Life Sciences Patents
+p50	greenhouse:anthropic:5462511008	1	Anthropic	Corporate Counsel, Public Reporting
+p50	greenhouse:anthropic:5462761008	2	Anthropic	Product Counsel
+p50	greenhouse:anthropic:5477753008	0	Anthropic	Principal Engineer, Privacy
+p50	greenhouse:anthropic:5494132008	1	Anthropic	Commercial Counsel, Product Partnerships
+p50	greenhouse:anthropic:5498882008	0	Anthropic	IP Counsel, Copyright
+p50	greenhouse:anthropic:5499848008	1	Anthropic	Commercial Counsel, Procurement
+p50	greenhouse:anthropic:5504676008	2	Anthropic	Compute & Infrastructure Counsel, Regulatory Compliance
+p50	greenhouse:anthropic:5505985008	0	Anthropic	Research Counsel, Bio & Life Sciences
+p50	greenhouse:anthropic:5515831008	2	Anthropic	Privacy Governance Lead
+p50	greenhouse:anthropic:5515849008	3	Anthropic	Lead Privacy Counsel
+p50	greenhouse:anthropic:5515865008	3	Anthropic	Senior Privacy Counsel, EMEA
+p50	greenhouse:databricks:8509534002	0	Databricks	Staff Software Engineer, Fullstack - AI Product (NYC)
+p50	greenhouse:databricks:8570009002	1	Databricks	Sr. Counsel, Commercial (Healthcare & Life Sciences)
+p50	greenhouse:databricks:8584704002	0	Databricks	Staff Product Designer, AI Products
+p50	greenhouse:databricks:8645429002	3	Databricks	Sr. Counsel, Privacy Compliance
+p50	greenhouse:databricks:8823189002	0	Databricks	Product Finance Director, AI Products & GPU Investment Strategy
+p50	greenhouse:databricks:8922118002	2	Databricks	Sr. Counsel, Product
+p50	greenhouse:databricks:8997347002	0	Databricks	Founding Engineer (Staff level), Stealth AI Product
+p50	greenhouse:figma:5551697004	0	Figma	Software Engineer - AI Product (London, United Kingdom)
+p50	greenhouse:figma:5551730004	0	Figma	Software Engineer - AI Product
+p50	greenhouse:figma:5711913004	0	Figma	Product Designer, AI Models
+p50	greenhouse:figma:6201114004	0	Figma	Director, Product Design - AI & Context
+p50	greenhouse:figma:6227402004	0	Figma	Product Builder, AI Insights
+p50	greenhouse:stripe:8265144	3	Stripe	Privacy Counsel, Americas
+p50	greenhouse:stripe:8326577	0	Stripe	Product Support Operations, Team Lead
+p50	greenhouse:stripe:8464591	0	Stripe	Product Designer, Design AI
+p50	lever:palantir:1198d36e-8163-4205-9492-effd3c86896c	2	Palantir	Regulatory Attorney
+p52	greenhouse:airbnb:8336959	0	Airbnb	Team Lead, Account Management
+p52	greenhouse:airbnb:8431335	0	Airbnb	Programs and Business Operations Lead
+p52	greenhouse:anthropic:5390960008	0	Anthropic	Sales Manager Enablement Lead
+p52	greenhouse:anthropic:5391155008	0	Anthropic	Head of Technology Partnerships
+p52	greenhouse:anthropic:5391184008	0	Anthropic	AWS GTM Partnership Lead, Global System Integrators
+p52	greenhouse:anthropic:5391203008	0	Anthropic	Partner Account Manager, Systems Integrators
+p52	greenhouse:anthropic:5391207008	0	Anthropic	Head of Partnerships, Japan
+p52	greenhouse:anthropic:5391253008	0	Anthropic	Partner Manager, Microsoft Co-sell
+p52	greenhouse:anthropic:5425680008	0	Anthropic	Procurement Operations Business Partner - Workplace, Security and People
+p52	greenhouse:anthropic:5441387008	0	Anthropic	Channel Partner Manager, Public Sector
+p52	greenhouse:anthropic:5441832008	0	Anthropic	Strategic Business Development Lead
+p52	greenhouse:anthropic:5453322008	0	Anthropic	Partner Support Operations Lead
+p52	greenhouse:anthropic:5461871008	2	Anthropic	People Services Partner, Compliance
+p52	greenhouse:anthropic:5494235008	0	Anthropic	Partner Sales Manager, Beneficial Deployments
+p52	greenhouse:anthropic:5497274008	0	Anthropic	Partnership Strategy & Operations, Reseller Partnerships
+p52	greenhouse:anthropic:5497417008	0	Anthropic	Partner Sales Manager
+p52	greenhouse:anthropic:5497773008	1	Anthropic	Administrative Business Partner, People & Program Manager
+p52	greenhouse:anthropic:5497805008	0	Anthropic	Partner Account Manager, Benelux/Nordics
+p52	greenhouse:anthropic:5498426008	1	Anthropic	Internal Mobility Partner
+p52	greenhouse:anthropic:5503243008	0	Anthropic	Administrative Business Partner, Reinforcement Learning
+p52	greenhouse:databricks:8627551002	0	Databricks	Sr Compensation Manager, International
+p52	greenhouse:databricks:8885966002	0	Databricks	Team Lead, Executive Support
+p52	greenhouse:databricks:8922726002	0	Databricks	Senior Sales Compensation Manager - Systems
+p52	greenhouse:figma:6276865004	0	Figma	Product Partner Manager, Emerging & Enterprise
+p52	greenhouse:stripe:7466921	3	Stripe	People Partner, Technology
+p52	greenhouse:stripe:7866374	3	Stripe	People Consultant
+p52	greenhouse:stripe:8175820	0	Stripe	Operations Team Lead (Night Shift)
+p52	greenhouse:stripe:8196283	1	Stripe	HR Operations Team Lead (Centralized Operations)
+p52	greenhouse:stripe:8209639	0	Stripe	Administrative Business Partner, Office of the President
+p52	greenhouse:stripe:8212674	0	Stripe	Manager, Go-to-Market Enablement Business Partners
+p52	greenhouse:stripe:8236540	0	Stripe	Team Lead (Risk Operations)
+p52	greenhouse:stripe:8243621	2	Stripe	International Employee Relations, People Risk & Compliance Lead
+p52	greenhouse:stripe:8248092	3	Stripe	People Partner, Go To Market
+p52	greenhouse:stripe:8248507	0	Stripe	SaaS Platform and AI Partner Marketing Lead
+p52	greenhouse:stripe:8257500	0	Stripe	Partner Marketing Leader, Alliances & Channel
+p52	greenhouse:stripe:8275513	0	Stripe	Partner Development Manager, Strategic Payment Partnerships
+p52	greenhouse:stripe:8393436	0	Stripe	Global Sales Vendor Enablement Business Partner (APAC)
+p52	greenhouse:stripe:8404125	0	Stripe	Platform Partner Marketing Manager
+p52	greenhouse:stripe:8421107	0	Stripe	Sales Manager, Northern Europe, SMB - New Business
+p52	greenhouse:stripe:8444693	2	Stripe	Employee Relations Partner (Fixed Term Contract)
+p52	greenhouse:stripe:8462863	0	Stripe	Sales Strategy & Operations Business Partner (APAC)
+p52	greenhouse:stripe:8485422	2	Stripe	Employee Relations Partner
+p52	greenhouse:stripe:8486956	0	Stripe	GTM Business Operations, Manager
+p52	lever:palantir:6ed76ce8-4156-4b60-b120-403538bd66cd	0	Palantir	Administrative Business Partner
+p52	lever:palantir:99ab8dbd-fd69-4216-8c2a-09a202a1cb17	3	Palantir	People Partner
+p52	lever:palantir:f163223b-db5d-4c6d-b73f-0a2eaf85583f	0	Palantir	Commercial Administrative Business Partner
+p54	greenhouse:airbnb:8402949	1	Airbnb	Senior Financial Operations Manager, Vendor Operations
+p54	greenhouse:airbnb:8403001	2	Airbnb	Senior Vendor Operations Manager
+p54	greenhouse:airbnb:8431393	0	Airbnb	Programs and Business Operations Lead
+p54	greenhouse:airbnb:8432986	1	Airbnb	Operations Manager - 12 month fixed term contract
+p54	greenhouse:anthropic:5264820008	1	Anthropic	Contracts Manager, EMEA
+p54	greenhouse:anthropic:5357933008	3	Anthropic	Procurement Operations Business Partner, R&D Operations
+p54	greenhouse:anthropic:5425680008	2	Anthropic	Procurement Operations Business Partner - Workplace, Security and People
+p54	greenhouse:anthropic:5446069008	3	Anthropic	Vendor Admin Lead
+p54	greenhouse:anthropic:5446641008	2	Anthropic	Procurement Operations Business Partner, Technology
+p54	greenhouse:anthropic:5467233008	1	Anthropic	Contracts Manager, GTM
+p54	greenhouse:anthropic:5467690008	0	Anthropic	Research Operations Lead, Biology
+p54	greenhouse:anthropic:5489900008	0	Anthropic	Manager, Compliance & Regulatory Operations
+p54	greenhouse:anthropic:5491596008	1	Anthropic	Incentive Operations Manager
+p54	greenhouse:anthropic:5497273008	0	Anthropic	Strategy & Operations Lead, Marketplace and Tech Partnerships
+p54	greenhouse:anthropic:5502282008	1	Anthropic	Manager, Compute Infrastructure Procurement Operations - Equipment Lease Administration
+p54	greenhouse:anthropic:5503155008	2	Anthropic	Procurement Operations Business Partner, Compute Infrastructure
+p54	greenhouse:anthropic:5507727008	0	Anthropic	Discovery Operations Analyst
+p54	greenhouse:anthropic:5510744008	0	Anthropic	Strategic Operations Manager
+p54	greenhouse:databricks:8973052002	0	Databricks	Sr. Executive Events Manager, Product Advisory Boards
+p54	greenhouse:stripe:7214197	0	Stripe	Program Manager, Risk Ops Enablement
+p54	greenhouse:stripe:7544547	0	Stripe	Operations Associate, New Grad (Mexico)
+p54	greenhouse:stripe:7584016	0	Stripe	Event Strategy & Operations Manager
+p54	greenhouse:stripe:7967890	1	Stripe	Consumer Operations Associate
+p54	greenhouse:stripe:8093103	2	Stripe	Operations Associate - Managed Support (Includes Weekend Rotation)
+p54	greenhouse:stripe:8172495	0	Stripe	Marketing Operations Manager, EMEA Events
+p54	greenhouse:stripe:8176256	0	Stripe	Marketing Operations Manager, APAC Events
+p54	greenhouse:stripe:8196283	0	Stripe	HR Operations Team Lead (Centralized Operations)
+p54	greenhouse:stripe:8438345	1	Stripe	Manager, Recruiting and Interviewing Operations
+p54	greenhouse:stripe:8438352	0	Stripe	People Operations Specialist, Offboarding
+p54	greenhouse:stripe:8447243	0	Stripe	People Support Associate (Recruitment Coordination)
+p54	greenhouse:stripe:8447255	1	Stripe	People Support Associate (Core Ops)
+p54	greenhouse:stripe:8474043	1	Stripe	HR Operations Specialist (Centralized Operations)
+p54	greenhouse:stripe:8476324	0	Stripe	Strategy & Operations Business Partner, International Renewals
+p54	greenhouse:stripe:8484847	0	Stripe	Sales Strategy & Operations, Sales Strategy & Operations Analyst
+p54	greenhouse:stripe:8486956	1	Stripe	GTM Business Operations, Manager
+p54	greenhouse:stripe:8496836	0	Stripe	Workplace Experience Manager, Singapore
+p54	greenhouse:stripe:8499999	1	Stripe	Operations Program Manager (Collections)
+p54	lever:palantir:26032bad-d713-429d-8b04-2de7db93b5c3	3	Palantir	Procurement Operations Analyst
+p54	lever:palantir:2bc07b65-3f3a-4565-8d7c-d015bed92166	2	Palantir	Contract Operations
+p54	lever:palantir:4a9e0649-a925-4b25-914d-1eea058a3e01	2	Palantir	Site Reliability Operations Analyst - Legal
+p54	lever:palantir:62d74def-2134-427d-baa0-4783f2187266	0	Palantir	Operations Analyst - US Government
+p54	lever:palantir:808cd495-76c2-4c64-b4e1-53d3681a6dfd	3	Palantir	Workplace Operations Lead
+p54	lever:palantir:a468565d-8502-4baf-8788-b7ffe233b725	0	Palantir	Operations Analyst - US Government Security
+p56	greenhouse:anthropic:5205704008	0	Anthropic	Staff+ Software Engineer, Public Sector
+p56	greenhouse:anthropic:5231200008	1	Anthropic	Regional Research Economist, Economic Research
+p56	greenhouse:anthropic:5311159008	0	Anthropic	Safeguards Enforcement Analyst, Cyber Harm
+p56	greenhouse:anthropic:5319626008	1	Anthropic	Safeguards Enforcement Analyst, Access Controls & Identity
+p56	greenhouse:anthropic:5382518008	0	Anthropic	Applied AI Architect, Public Sector
+p56	greenhouse:anthropic:5391381008	0	Anthropic	Account Executive - Public Sector (ASEAN)
+p56	greenhouse:anthropic:5392184008	2	Anthropic	Policy Design Manager, Conventional Weapons
+p56	greenhouse:anthropic:5413418008	0	Anthropic	Research Counsel
+p56	greenhouse:anthropic:5427834008	0	Anthropic	Technical Program Manager, Public Sector
+p56	greenhouse:anthropic:5430695008	1	Anthropic	Privacy Counsel
+p56	greenhouse:anthropic:5435343008	1	Anthropic	State and Local Affairs Lead, Midwest
+p56	greenhouse:anthropic:5435471008	3	Anthropic	Policy Advocacy - Political Research
+p56	greenhouse:anthropic:5445316008	1	Anthropic	Policy Communications Manager, Responsible Scaling, Security, and Governance
+p56	greenhouse:anthropic:5445410008	0	Anthropic	Applied AI Engineer, Public Sector
+p56	greenhouse:anthropic:5453564008	3	Anthropic	Policy Program Manager, Safeguards Regulatory
+p56	greenhouse:anthropic:5455618008	0	Anthropic	Applied AI Architect, Public Sector (State & Local Government)
+p56	greenhouse:anthropic:5455627008	0	Anthropic	Applied AI Architect, Public Sector (Federal Civilian)
+p56	greenhouse:anthropic:5460211008	0	Anthropic	Applied AI Architect, Public Sector (GovTech)
+p56	greenhouse:anthropic:5471361008	0	Anthropic	Applied AI Architect, Beneficial Deployments (Global & Public Health)
+p56	greenhouse:anthropic:5477723008	1	Anthropic	Geopolitics Analyst, Policy
+p56	greenhouse:anthropic:5477753008	0	Anthropic	Principal Engineer, Privacy
+p56	greenhouse:anthropic:5491480008	0	Anthropic	Applied AI Architect, Technology Partnerships
+p56	greenhouse:anthropic:5494145008	0	Anthropic	Safeguards Enforcement Analyst, Targeting, Tracking & Surveillance
+p56	greenhouse:anthropic:5498556008	2	Anthropic	External Affairs, US Federal
+p56	greenhouse:anthropic:5498583008	0	Anthropic	Safeguards Enforcement Analyst, CBRNE Evaluations
+p56	greenhouse:anthropic:5498587008	0	Anthropic	Safeguards Enforcement Analyst, Child Safety Evaluations
+p56	greenhouse:anthropic:5499863008	3	Anthropic	Policy Development, Technical AI Governance
+p56	greenhouse:anthropic:5502942008	0	Anthropic	Applied AI Architect, Beneficial Deployments (Global Education)
+p56	greenhouse:anthropic:5503213008	1	Anthropic	Safeguards Enforcement Analyst, Elections
+p56	greenhouse:anthropic:5503554008	0	Anthropic	Safeguards Enforcement Analyst, Conventional Weapons
+p56	greenhouse:anthropic:5506867008	1	Anthropic	Safeguards Enforcement Analyst, Geo Operations
+p56	greenhouse:anthropic:5507996008	2	Anthropic	International Policy Lead, Technical Government Partnerships
+p56	greenhouse:anthropic:5508116008	3	Anthropic	Policy Development, Competition
+p56	greenhouse:anthropic:5509597008	2	Anthropic	Product Policy Manager, Customer Engagement
+p56	greenhouse:anthropic:5511630008	3	Anthropic	Policy Development, Safety Practices & Standards
+p56	greenhouse:anthropic:5513212008	0	Anthropic	Head of International Public Sector
+p56	greenhouse:anthropic:5515594008	0	Anthropic	Applied AI Architect, Public Sector (National Laboratories)
+p56	greenhouse:databricks:8490644002	0	Databricks	Sr. Engagement Manager, Forward Deployed Engineering - Public Sector
+p56	greenhouse:databricks:8931449002	0	Databricks	AI Engineer – Forward Deployed Engineering (AI FDE), U.S. Public Sector (Federal Focus)
+p56	lever:palantir:62d74def-2134-427d-baa0-4783f2187266	0	Palantir	Operations Analyst - US Government
+p56	lever:palantir:a468565d-8502-4baf-8788-b7ffe233b725	0	Palantir	Operations Analyst - US Government Security
+p58	greenhouse:airbnb:8242248	0	Airbnb	Staff Software Engineer, Data Authoring
+p58	greenhouse:anthropic:5114768008	0	Anthropic	Staff+ Software Engineer, Data Infrastructure
+p58	greenhouse:anthropic:5238460008	0	Anthropic	Data Operations Manager, Human Data
+p58	greenhouse:anthropic:5297059008	0	Anthropic	Engineering Manager, Research Data Platform
+p58	greenhouse:anthropic:5379140008	0	Anthropic	Staff+ Software Engineer, Safeguards Data
+p58	greenhouse:anthropic:5456619008	0	Anthropic	Partnership Revenue Accounting & Reporting, Revenue Accounting
+p58	greenhouse:anthropic:5507727008	0	Anthropic	Discovery Operations Analyst
+p58	greenhouse:databricks:7979523002	0	Databricks	Staff Software Engineer - User Activation
+p58	greenhouse:databricks:8437008002	1	Databricks	Solutions Architect
+p58	greenhouse:databricks:8639477002	0	Databricks	Staff Software Engineer, Technical Lead, Lakebase Manager (LBM)
+p58	greenhouse:databricks:8675570002	1	Databricks	Sr. Solutions Architect
+p58	greenhouse:databricks:8688861002	0	Databricks	Accounting Data & Technology Manager
+p58	greenhouse:databricks:8760171002	0	Databricks	Staff Software Engineer, Sales Data & Agents
+p58	greenhouse:databricks:8760176002	0	Databricks	Staff Software Engineer, Data Collection (Tags & SDKs)
+p58	greenhouse:databricks:8910850002	0	Databricks	Forward Deployed Software Engineering Manager
+p58	greenhouse:figma:6249978004	2	Figma	Technical Operations & Insights Analyst
+p58	greenhouse:stripe:5416444	2	Stripe	Data Analyst
+p58	greenhouse:stripe:7230670	0	Stripe	Software Engineer, Data Orchestration
+p58	greenhouse:stripe:7473983	0	Stripe	Finance and Strategy Partner
+p58	greenhouse:stripe:7718947	0	Stripe	Tech Operations Associate, New Grad (Mexico)
+p58	greenhouse:stripe:7923653	0	Stripe	Data Science Manager, Risk
+p58	greenhouse:stripe:8112043	0	Stripe	Staff Software Engineer, Risk Data Engineering
+p58	greenhouse:stripe:8148497	0	Stripe	Product Support Specialist
+p58	greenhouse:stripe:8155580	0	Stripe	Strategic Business Performance, Central Strategy & Operations
+p58	greenhouse:stripe:8160699	2	Stripe	Technical Account Manager
+p58	greenhouse:stripe:8171095	0	Stripe	Strategy & Operations, Infrastructure
+p58	greenhouse:stripe:8179347	3	Stripe	Implementation Consultant (AUNZ)
+p58	greenhouse:stripe:8191248	0	Stripe	Enterprise Support Specialist
+p58	greenhouse:stripe:8195058	1	Stripe	Fraud Strategist
+p58	greenhouse:stripe:8203977	3	Stripe	Implementation Consultant, Professional Services
+p58	greenhouse:stripe:8230306	0	Stripe	Renewals Analyst
+p58	greenhouse:stripe:8237533	3	Stripe	Implementation Consultant
+p58	greenhouse:stripe:8281536	3	Stripe	Implementation Consultant Professional Services (AI Companies)
+p58	greenhouse:stripe:8325189	0	Stripe	Finance & Strategy Analyst Rotational Program
+p58	greenhouse:stripe:8326579	2	Stripe	Strategy and Analytics Business Partner
+p58	greenhouse:stripe:8329719	0	Stripe	Marketing Strategy & Operations Business Partner, OCMO
+p58	greenhouse:stripe:8335413	1	Stripe	Manager, Marketing Analytics
+p58	greenhouse:stripe:8352145	1	Stripe	Data Insights Specialist
+p58	greenhouse:stripe:8379544	0	Stripe	Technical Operations Engineer, Revenue
+p58	greenhouse:stripe:8384782	0	Stripe	Marketing Strategy & Operations Lead, Global Demand, Campaigns, Field Marketing
+p58	greenhouse:stripe:8397987	0	Stripe	Finance & Strategy Analyst
+p58	greenhouse:stripe:8404118	0	Stripe	AI Solutions Program Manager, Finance
+p58	lever:palantir:9aadca04-df88-4b46-95d8-c3b2628b30b0	0	Palantir	Backend Software Engineer - Data Connectors
+p60	greenhouse:anthropic:5013743008	2	Anthropic	Technical Program Manager, Data Center Infrastructure
+p60	greenhouse:anthropic:5128936008	2	Anthropic	Senior Data Center Capacity Delivery Manager
+p60	greenhouse:anthropic:5215130008	3	Anthropic	Senior Data Center Capacity Delivery Manager, AUS
+p60	greenhouse:anthropic:5255912008	0	Anthropic	Engineering Manager, Enterprise
+p60	greenhouse:anthropic:5297059008	0	Anthropic	Engineering Manager, Research Data Platform
+p60	greenhouse:anthropic:5309805008	0	Anthropic	Engineering Manager, Connectivity - London
+p60	greenhouse:anthropic:5398328008	0	Anthropic	Commercialization Program Manager
+p60	greenhouse:anthropic:5449415008	0	Anthropic	Customer Program Manager, Executive Briefings
+p60	greenhouse:anthropic:5467233008	0	Anthropic	Contracts Manager, GTM
+p60	greenhouse:anthropic:5479135008	0	Anthropic	Technical Program Manager, Pacing
+p60	greenhouse:anthropic:5486907008	1	Anthropic	Community Engagement Manager, Data Centres (Canada)
+p60	greenhouse:anthropic:5493884008	1	Anthropic	Community Engagement Manager, Data Centres (Australia)
+p60	greenhouse:anthropic:5499889008	2	Anthropic	Structural Engineer, Data Center Infrastructure
+p60	greenhouse:anthropic:5502282008	1	Anthropic	Manager, Compute Infrastructure Procurement Operations - Equipment Lease Administration
+p60	greenhouse:anthropic:5504935008	1	Anthropic	Community Engagement Manager, Data Centres (United Kingdom)
+p60	greenhouse:anthropic:5508491008	0	Anthropic	Data Center Electrical Engineer
+p60	greenhouse:anthropic:5509998008	0	Anthropic	Program Manager, Equity Programs
+p60	greenhouse:anthropic:5511457008	1	Anthropic	Global Head of Design, Engineering, and Construction
+p60	greenhouse:anthropic:5513317008	0	Anthropic	Program Manager, Security GRC
+p60	greenhouse:databricks:6322654002	0	Databricks	Sr. Product Manager, Data Engineering
+p60	greenhouse:databricks:6736119002	1	Databricks	Engineering Manager - Compute Infra
+p60	greenhouse:databricks:7914730002	0	Databricks	Sr. Manager – Data & AI Support Engineering
+p60	greenhouse:databricks:8445423002	1	Databricks	Sr. Staff Technical Program Manager - Reliability
+p60	greenhouse:databricks:8476403002	0	Databricks	Manager, Field Engineering - Global Telecommunications
+p60	greenhouse:databricks:8503068002	0	Databricks	Manager, FDE (Forward Deployed Engineering)
+p60	greenhouse:databricks:8563185002	0	Databricks	Manager, Delivery Solutions Architects - Toronto, ON
+p60	greenhouse:databricks:8801844002	0	Databricks	Manager, Delivery Solutions Architects
+p60	greenhouse:databricks:8864290002	1	Databricks	Staff Technical Program Manager- Security
+p60	greenhouse:databricks:8899736002	0	Databricks	Manager, Forward Deployed Engineering
+p60	greenhouse:databricks:8922954002	2	Databricks	Sr. Technical Program Manager, FDE
+p60	greenhouse:databricks:8926037002	0	Databricks	Delivery Solutions Architect Manager - Public Sector, Healthcare, Financials, Science & Logistics
+p60	greenhouse:databricks:8934249002	0	Databricks	Manager, Delivery Solutions Architect - Financial Services
+p60	greenhouse:databricks:8982643002	1	Databricks	Senior Technical Program Manager, Forward Deployed Engineering
+p60	greenhouse:databricks:8994844002	1	Databricks	Technical Program Manager
+p60	greenhouse:stripe:8089353	0	Stripe	Software Engineer, Vulnerability Management
+p60	greenhouse:stripe:8112043	0	Stripe	Staff Software Engineer, Risk Data Engineering
+p60	greenhouse:stripe:8173467	0	Stripe	People Project Manager - Change Management and Enablement
+p60	greenhouse:stripe:8224617	0	Stripe	Program Manager, Commercial Solutions
+p60	greenhouse:stripe:8234252	0	Stripe	Engineering Manager, Accounting Products
+p60	greenhouse:stripe:8279867	0	Stripe	Program Manager, Commercial Solutions (Product Integration)
+p60	greenhouse:stripe:8311071	1	Stripe	Corporate Security Infrastructure Project Manager, EMEA
+p60	greenhouse:stripe:8405750	0	Stripe	Engineering Manager - Risk Engineering
+p60	lever:palantir:7eb0dedb-37ee-4175-b29f-10a9e4340076	1	Palantir	Technical Program Manager (TPM)
+p60	lever:palantir:ac42f0dd-c4df-44c9-895a-773f698a5c49	0	Palantir	Talent Program Manager

@@ -1,4 +1,9 @@
-from app.embeddings.text import build_embedding_text, prioritize_requirements
+from app.embeddings.text import (
+    QUERY_INSTRUCTION,
+    build_embedding_text,
+    build_profile_text,
+    prioritize_requirements,
+)
 
 POSTING = """About us
 We are a friendly company that makes things.
@@ -41,3 +46,11 @@ def test_embedding_text_layout() -> None:
 
 def test_skills_line_is_omitted_when_there_are_none() -> None:
     assert build_embedding_text("Nurse", [], "Care for patients.") == "Nurse\nCare for patients."
+
+
+def test_profile_text_is_a_query_with_an_optional_skills_line() -> None:
+    text = build_profile_text("  Backend developer. ", ["Python", "SQL"])
+
+    assert text == QUERY_INSTRUCTION + "Backend developer."
+    assert build_profile_text("x", ["SQL"], instruction=False, skills_line=True) == "Skills: SQL\nx"
+    assert build_profile_text("x", [], instruction=False, skills_line=True) == "x"

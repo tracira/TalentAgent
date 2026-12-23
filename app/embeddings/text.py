@@ -1,4 +1,8 @@
-"""The text that gets embedded. Changing it means bumping TEMPLATE_VERSION."""
+"""The text that gets embedded.
+
+Changing the job side means bumping TEMPLATE_VERSION (spec.py); changing the candidate side
+means bumping PROFILE_TEMPLATE_VERSION here, so stored vectors are recomputed.
+"""
 
 import re
 from collections.abc import Sequence
@@ -15,6 +19,10 @@ _ANY_HEADER = re.compile(
     r"^[ \t]*(?:[A-Z][A-Za-z &/'’-]{2,60}:|[A-Z][A-Z &/'’-]{3,60})[ \t]*$", re.MULTILINE
 )
 _MAX_SECTION_CHARS = 1500
+
+PROFILE_TEMPLATE_VERSION = "p1"
+# bge models are trained to see this in front of a query that searches longer passages.
+QUERY_INSTRUCTION = "Represent this sentence for searching relevant passages: "
 
 
 def prioritize_requirements(description: str) -> str:
@@ -42,3 +50,22 @@ def build_embedding_text(title: str, skill_names: Sequence[str], description: st
         parts.append("Skills: " + ", ".join(skill_names))
     parts.append(prioritize_requirements(description))
     return "\n".join(parts)
+
+
+def build_profile_text(
+    profile: str,
+    skill_names: Sequence[str],
+    *,
+    instruction: bool = True,
+    skills_line: bool = False,
+) -> str:
+    """The candidate side: the query that is compared with job vectors.
+
+    The two switches exist for the evaluation; the defaults are what the dev profiles chose.
+    """
+    parts = []
+    if skills_line and skill_names:
+        parts.append("Skills: " + ", ".join(skill_names))
+    parts.append(profile.strip())
+    text = "\n".join(parts)
+    return QUERY_INSTRUCTION + text if instruction else text

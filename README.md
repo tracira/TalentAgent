@@ -2,7 +2,13 @@
 
 Semantic job matching engine.
 
-**Status: M1 (data layer) plus a daily job sync.** Schema, import pipeline, skill vocabulary, embeddings and a daily sync from public job boards are in place. Matching, caching and events are not.
+**Status: M2 (matching and API).** A daily sync from public job boards fills the job table, and an
+authenticated API matches candidate profiles against it. Caching and events are not built yet.
+
+The relevance goal is **not met yet**: on 30 held-out profiles the served ranking scores NDCG@10 0.556
+against 0.473 for keyword search, but the 95% interval of the difference includes zero. Grades are
+from an LLM and have not been spot-checked by a person. See
+[eval/reports/relevance.md](eval/reports/relevance.md).
 
 ## Requirements
 
@@ -11,9 +17,11 @@ Docker with Compose, [uv](https://docs.astral.sh/uv/), make.
 ## Quick start
 
 ```bash
-make up
+make up       # Postgres and Redis, migrated
+make model    # the embedding model, once (about 134 MB)
+make sync     # load current jobs
 make test
-make run
+make run      # API on localhost:8000, docs at /docs
 ```
 
 `make up` starts Postgres (pgvector) on `localhost:5433` and Redis on `localhost:6380`, then migrates.
@@ -87,28 +95,54 @@ was stopped before. A run missed while the Mac slept happens when it wakes; a ru
 powered off is skipped, and the next one catches up. The log is `~/Library/Logs/TalentAgent-sync.log`;
 a failed run also raises a macOS notification.
 
-## Endpoints
+## API
 
-| Path | Meaning |
-|------|---------|
-| `/livez` | Process is up |
-| `/readyz` | 503 if Postgres is down; 200 `degraded` if only Redis is down |
+Every `/v1` request needs a bearer token (JWT, HS256). `make run` writes a random `TA_JWT_SECRET` to
+`.env` the first time, and `make token SUB=alice` (add `ADMIN=1` for the admin role) prints a token
+for local use.
+
+| Request | Meaning |
+|---------|---------|
+| `PUT /v1/candidates/{id}/profile` | Create (201) or replace (200) a profile; skills and vector are computed now |
+| `GET /v1/candidates/{id}/matches?limit=&remote=&location=` | Best open jobs, with matched and missing skills |
+| `DELETE /v1/candidates/{id}` | Remove the profile and its applications |
+| `POST /v1/jobs`, `PATCH /v1/jobs/{id}` | Add or edit a posting (admin) |
+| `POST /v1/applications` | Apply; needs an `Idempotency-Key`, a retry returns the same application |
+| `/livez`, `/readyz` | Process is up; 503 if Postgres is down, `degraded` if only Redis is |
+| `/metrics` | Prometheus; do not expose it publicly |
+
+Errors are `application/problem+json` (RFC 9457). A candidate that belongs to someone else answers
+404.
+
+## Evaluation and benchmarks
+
+```bash
+uv run python -I scripts/evaluate.py --help   # snapshot, pool, grade, tune, report, spotcheck, gate
+uv run python -I scripts/bench.py --help      # 20K-job corpus, ANN recall, load test
+```
+
+The job snapshot stays in `data/` (git-ignored); profiles, grades, chosen settings and reports are
+committed under `eval/` and `loadtest/reports/`. CI fails if NDCG@10 on the dev profiles drops by more
+than 0.02.
 
 ## Layout
 
 ```
 app/
-  api/          routes
-  core/         settings, logging, middleware
-  db/           engine, table definitions
+  api/          routes and request/response schemas
+  core/         settings, logging, middleware, auth, errors, metrics
+  db/           engine, table definitions, queries
   cache/        Redis client
   embeddings/   pinned model spec, ONNX encoder, embedding text
-  matching/     skill vocabulary (skills.tsv) and extraction
+  matching/     skill vocabulary and extraction, recall, rerank
+  evaluation/   relevance metrics and the committed evaluation data
   ingest/       cleaning, sampling, importing, job boards (ats.py), daily sync (sync.py)
 config/         job_sources.toml: which company boards to sync
 migrations/     Alembic (0001 pgvector, 0002 core tables, 0003 event tables, 0004 job sources)
-scripts/        fetch_model.py, ingest.py, sync_jobs.py, schedule.py, daily_sync.py
+eval/           profiles, grading rubric, grades, chosen settings, report
+loadtest/       benchmark reports
+scripts/        fetch_model, ingest, sync_jobs, schedule, daily_sync, dev_token, evaluate, bench
 tests/          unit (no services) and integration (Postgres, Redis, the model)
 deploy/         Compose
-docs/adr/       Architecture decision records
+docs/           milestone guides (Chinese) and architecture decision records
 ```

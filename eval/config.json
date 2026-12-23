@@ -1,0 +1,11 @@
+{
+  "instruction": true,
+  "skills_line": false,
+  "alpha": 0.97,
+  "rerank_alpha": 0.97,
+  "fts": [
+    "profile",
+    1,
+    false
+  ]
+}

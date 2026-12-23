@@ -2,6 +2,7 @@ from collections.abc import AsyncIterator
 
 import pytest
 from httpx import ASGITransport, AsyncClient
+from pydantic import SecretStr
 
 from app.api import health
 from app.core.config import Settings
@@ -19,7 +20,7 @@ async def _down(_: object) -> None:
 @pytest.fixture
 async def client() -> AsyncIterator[AsyncClient]:
     # ASGITransport does not run the lifespan, so no real connections are opened.
-    app = create_app(Settings(environment="ci"))
+    app = create_app(Settings(environment="ci", jwt_secret=SecretStr("x" * 32)))
     app.state.engine = app.state.redis = None
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
         yield c

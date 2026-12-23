@@ -3,6 +3,8 @@ name: talentagent
 x-app-env: &app-env
   TA_DATABASE_URL: postgresql+asyncpg://talent:${POSTGRES_PASSWORD:-talent}@postgres:5432/talent
   TA_REDIS_URL: redis://redis:6379/0
+  # From .env (`make secret`). The API refuses to start without it.
+  TA_JWT_SECRET: ${TA_JWT_SECRET:-}
 
 services:
   postgres:
