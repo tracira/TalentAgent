@@ -159,7 +159,7 @@ uv run python -I scripts/evaluate.py agreement && uv run python -I scripts/evalu
 | 非工程类画像（品牌设计、机房项目管理、公关、SDR）常输给关键词搜索 | 这类用户体验差 | 同上 |
 | 公司套话仍被当成技能（M1 遗留） | 重排权重只能给得很小 | 去掉套话段落 |
 | 没有请求体大小限制 | 大请求会占内存 | M6 的 Caddy 上设；同时不要转发 `/metrics` |
-| Docker 镜像改过后没构建过，CI 没在这个分支上跑过 | 部署前要验证 | push 后看 CI |
+| Docker 镜像只在 CI 里构建过，没有启动过 | 不确定容器能否正常运行 | 部署前 `make stack` 跑一遍 |
 
 ## 5. 动手验证（5 分钟）
 

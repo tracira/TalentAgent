@@ -78,5 +78,4 @@ results is M4.
 - The gate does not notice changes to how jobs are embedded, or to recall.
 - There is no request body size limit until the reverse proxy (Caddy, M6), and `/metrics` must not
   be forwarded by it.
-- The Docker image now contains the model; it has not been built since that change, and CI has not
-  run on this branch.
+- The Docker image now contains the model. CI builds it, but the container has not been run.
