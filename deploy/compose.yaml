@@ -28,7 +28,16 @@ services:
 
   redis:
     image: redis:7-alpine@sha256:6ab0b6e7381779332f97b8ca76193e45b0756f38d4c0dcda72dbb3c32061ab99
-    command: ["redis-server", "--maxmemory", "512mb", "--maxmemory-policy", "volatile-lru"]
+    # A cache only. volatile-lru keeps the version keys (no TTL), and nothing is saved to
+    # disk, so a restart cannot bring back old versions and the results filed under them.
+    command:
+      - redis-server
+      - --maxmemory
+      - 512mb
+      - --maxmemory-policy
+      - volatile-lru
+      - --save
+      - ""
     ports:
       - "127.0.0.1:${TA_REDIS_PORT:-6380}:6379"
     healthcheck:

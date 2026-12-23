@@ -66,7 +66,7 @@ every number above is provisional.
 graded dev jobs, without their text. CI fails if dev NDCG@10 drops more than 0.02.
 
 **11. Skill idf is cached in process for five minutes.** Jobs change once a day. Redis caching of
-results is M4.
+results is M3 (ADR 0004).
 
 ## Consequences
 

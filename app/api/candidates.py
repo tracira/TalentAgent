@@ -10,6 +10,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Query, Request, Response
 from pydantic import AfterValidator
+from starlette.datastructures import State
 
 from app.api.deps import off_loop
 from app.api.schemas import (
@@ -19,6 +20,7 @@ from app.api.schemas import (
     ProfileOut,
     storable,
 )
+from app.cache.keys import params_hash
 from app.core.metrics import stage
 from app.core.problems import ProblemError
 from app.core.security import CurrentPrincipal, Principal
@@ -74,6 +76,8 @@ async def put_profile(
             and existing.model_version == encoder.model_version
             and existing.skills_version == vocab.version
         ):
+            # Still bumped: repeating a PUT whose first answer was lost must refresh reads.
+            await state.match_cache.invalidate_candidate(candidate_id)
             return ProfileOut(
                 candidate_id=candidate_id,
                 profile_version=existing.profile_version,
@@ -99,6 +103,7 @@ async def put_profile(
         )
     if version is None:
         raise ProblemError(404, "No such candidate.")
+    await state.match_cache.invalidate_candidate(candidate_id)  # after the commit
     response.status_code = 201 if version == 1 else 200
     return ProfileOut(
         candidate_id=candidate_id,
@@ -108,7 +113,7 @@ async def put_profile(
     )
 
 
-@router.get("/{candidate_id}/matches")
+@router.get("/{candidate_id}/matches", response_model=MatchesOut)
 async def get_matches(
     candidate_id: UUID,
     principal: CurrentPrincipal,
@@ -118,8 +123,25 @@ async def get_matches(
     location: Annotated[
         str | None, Query(min_length=1, max_length=200), AfterValidator(storable)
     ] = None,
-) -> MatchesOut:
+) -> Response:
+    """The best open jobs. Answered from Redis when nothing has changed since last time."""
     state = request.app.state
+    filters = Filters(remote=remote, location=location)
+
+    async def compute() -> bytes:
+        matches = await _rank(state, candidate_id, principal, limit, filters)
+        with stage("serialize"):
+            return matches.model_dump_json().encode()
+
+    result = await state.match_cache.get(
+        candidate_id, principal.sub, params_hash(limit, remote, location), compute
+    )
+    return Response(result.body, media_type="application/json", headers={"X-Cache": result.status})
+
+
+async def _rank(
+    state: State, candidate_id: UUID, principal: Principal, limit: int, filters: Filters
+) -> MatchesOut:
     settings = state.settings
     vocab: Vocabulary = state.vocab
 
@@ -137,19 +159,18 @@ async def get_matches(
                 candidate.model_version,
                 limit=settings.match_recall_size,
                 ef_search=settings.hnsw_ef_search,
-                filters=Filters(remote=remote, location=location),
+                filters=filters,
             )
         weights = await state.skill_stats.weights(connection)
 
     with stage("rerank"):
         ranked = rerank(recalled, set(candidate.skill_ids), weights, settings.match_alpha)
         top = collapse_roles(ranked)[:limit]
-    with stage("serialize"):
-        return MatchesOut(
-            candidate_id=candidate_id,
-            profile_version=candidate.profile_version,
-            matches=[_match(item, vocab) for item in top],
-        )
+    return MatchesOut(
+        candidate_id=candidate_id,
+        profile_version=candidate.profile_version,
+        matches=[_match(item, vocab) for item in top],
+    )
 
 
 def _match(item: Ranked, vocab: Vocabulary) -> MatchOut:
@@ -178,3 +199,4 @@ async def delete_candidate(
         deleted = await repo.delete_candidate(connection, candidate_id, principal.sub)
     if not deleted:
         raise ProblemError(404, "No such candidate.")
+    await request.app.state.match_cache.invalidate_candidate(candidate_id)

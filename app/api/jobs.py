@@ -58,6 +58,7 @@ async def create_job(body: JobIn, _: AdminPrincipal, request: Request) -> JobOut
     records = await off_loop(request, build_job_records, [job], state.encoder, state.vocab)
     async with state.engine.begin() as connection:
         row = await repo.insert_job(connection, records[0])
+    await state.match_cache.invalidate_corpus()  # after the commit
     return _job_out(row, state.vocab)
 
 
@@ -86,4 +87,5 @@ async def update_job(job_id: int, body: JobPatch, _: AdminPrincipal, request: Re
             values |= {"status": status, "closed_at": None}
 
         row = await repo.update_job(connection, job_id, values) if values else current
+    await state.match_cache.invalidate_corpus()
     return _job_out(row, state.vocab)

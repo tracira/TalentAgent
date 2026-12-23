@@ -6,6 +6,8 @@ from fastapi import FastAPI
 
 from app.api import applications, candidates, health, jobs, metrics
 from app.cache.client import create_redis
+from app.cache.keys import ranker_version
+from app.cache.matches import MatchCache
 from app.core.config import Settings
 from app.core.logging import configure_logging
 from app.core.metrics import track_pool
@@ -30,13 +32,26 @@ def create_app(settings: Settings | None = None, *, encoder: Encoder | None = No
         app.state.engine = create_engine(settings)
         track_pool(app.state.engine)
         app.state.redis = create_redis(settings)
+        app.state.match_cache = MatchCache(
+            app.state.redis,
+            ranker=ranker_version(
+                app.state.encoder.model_version,
+                app.state.vocab.version,
+                settings.match_alpha,
+                settings.match_recall_size,
+                settings.hnsw_ef_search,
+            ),
+            prefix=settings.cache_prefix,
+            ttl_s=settings.cache_ttl_s,
+            enabled=settings.cache_enabled,
+        )
         try:
             yield
         finally:
             await app.state.redis.aclose()
             await app.state.engine.dispose()
 
-    app = FastAPI(title="TalentAgent", version="0.2.0", lifespan=lifespan)
+    app = FastAPI(title="TalentAgent", version="0.3.0", lifespan=lifespan)
     app.state.settings = settings
     app.state.vocab = Vocabulary.load()
     app.state.skill_stats = SkillStats(settings.skill_stats_ttl_s)

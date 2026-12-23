@@ -16,6 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from app.cache.matches import bump_corpus_version  # noqa: E402
 from app.core.config import Settings  # noqa: E402
 from app.core.logging import configure_logging  # noqa: E402
 from app.db.session import create_engine  # noqa: E402
@@ -68,6 +69,7 @@ async def run(args: argparse.Namespace) -> int:
         report = await ingest_jobs(engine, jobs, OnnxEncoder(), vocab, batch_size=args.batch_size)
     finally:
         await engine.dispose()
+        await bump_corpus_version(settings)  # even after a failure: batches commit one by one
     print(json.dumps(asdict(report), indent=2))
     return 0
 

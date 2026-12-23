@@ -1,5 +1,4 @@
-"""The API against a real Postgres. Vectors come from FakeEncoder, so similarity is noise and
-ordering is decided by skills, which is what these tests control."""
+"""The API against a real Postgres and Redis."""
 
 import asyncio
 from collections.abc import AsyncIterator
@@ -7,54 +6,28 @@ from uuid import uuid4
 
 import pytest
 from httpx import ASGITransport, AsyncClient
-from pydantic import SecretStr
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from app.core.config import Settings
-from app.core.security import create_token
-from app.ingest.clean import CleanJob
 from app.ingest.pipeline import ingest_jobs
 from app.main import create_app
 from app.matching.retrieval import keyword_search, recall
 from app.matching.skills import Vocabulary
+from tests.api import (
+    JOBS,
+    PROFILE,
+    auth,
+    job_id,
+    matches,
+    posting,
+    purge_cache,
+    put_profile,
+    settings_for,
+)
 from tests.fakes import FakeEncoder
 
 pytestmark = pytest.mark.integration
-
-PROFILE = "Backend developer. Skills: Python, PostgreSQL, Docker, Kubernetes."
-PADDING = " You will join a small team, ship often and look after what you build." * 2
-
-
-def posting(
-    key: str,
-    title: str,
-    skills: str,
-    *,
-    company: str = "Acme",
-    location: str | None = "Berlin",
-    remote: bool = False,
-) -> CleanJob:
-    return CleanJob(f"test:{key}", title, company, location, skills + PADDING, remote)
-
-
-JOBS = [
-    posting("backend", "Backend Engineer", "We use Python, PostgreSQL and Docker."),
-    posting("platform", "Platform Engineer", "We use Kubernetes and Terraform.", remote=True),
-    posting("designer", "Product Designer", "You know Figma and Adobe Photoshop."),
-    posting("sales-ny", "Account Executive", "Salesforce experience.", location="New York"),
-    posting("sales-sf", "Account Executive", "Salesforce experience.", location="San Francisco"),
-]
-
-
-def settings_for(database_url: str) -> Settings:
-    return Settings(
-        environment="ci",
-        database_url=database_url,
-        jwt_secret=SecretStr("integration-test-secret-0123456789abcdef"),
-        db_statement_timeout_ms=5_000,  # CI runners are slow
-        match_alpha=0.5,  # let skills outweigh the noise from FakeEncoder
-    )
 
 
 @pytest.fixture
@@ -71,41 +44,7 @@ async def client(settings: Settings, engine: AsyncEngine) -> AsyncIterator[Async
         transport = ASGITransport(app=app)
         async with AsyncClient(transport=transport, base_url="http://test") as c:
             yield c
-
-
-def auth(settings: Settings, sub: str = "alice", *, admin: bool = False) -> dict[str, str]:
-    return {"Authorization": f"Bearer {create_token(settings, sub, admin=admin)}"}
-
-
-async def put_profile(
-    client: AsyncClient, settings: Settings, candidate: str, profile: str = PROFILE
-) -> None:
-    response = await client.put(
-        f"/v1/candidates/{candidate}/profile",
-        json={"profile_text": profile},
-        headers=auth(settings),
-    )
-    assert response.status_code == 201, response.text
-
-
-async def matches(
-    client: AsyncClient, settings: Settings, candidate: str, query: str = ""
-) -> list[dict[str, object]]:
-    response = await client.get(
-        f"/v1/candidates/{candidate}/matches{query}", headers=auth(settings)
-    )
-    assert response.status_code == 200, response.text
-    result: list[dict[str, object]] = response.json()["matches"]
-    return result
-
-
-async def job_id(engine: AsyncEngine, key: str) -> int:
-    async with engine.connect() as connection:
-        value = await connection.scalar(
-            text("SELECT id FROM jobs WHERE external_id = :key"), {"key": f"test:{key}"}
-        )
-    assert value is not None
-    return int(value)
+    await purge_cache(settings)
 
 
 async def test_profile_is_created_then_left_alone_then_replaced(

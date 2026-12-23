@@ -1,9 +1,10 @@
-"""Local latency and ANN benchmarks (M2). Not the G2 load test, which runs on AWS in M6.
+"""Local latency, ANN and cache benchmarks. Not the load tests of G2 and G3, which are M6.
 
 uv run python -I scripts/bench.py setup          build database talent_bench (~20K jobs)
 uv run python -I scripts/bench.py ann            Recall@100 and HNSW vs exact under concurrency
 uv run python -I scripts/bench.py load           needs the API running on talent_bench, see below
 uv run python -I scripts/bench.py report         results -> loadtest/reports/m2-local.md
+uv run python -I scripts/bench.py cache          hit against miss -> loadtest/reports/m3-cache.md
 uv run python -I scripts/bench.py drop           delete talent_bench
 
 For `load`, start the API in another shell with the same secret:
@@ -11,6 +12,9 @@ For `load`, start the API in another shell with the same secret:
     export TA_JWT_SECRET=$(python3 -c 'import secrets; print(secrets.token_urlsafe(48))')
     TA_DATABASE_URL=postgresql+asyncpg://talent:talent@localhost:5432/talent_bench \
         uv run uvicorn app.main:create_app --factory --port 8077 --no-access-log --log-level warning
+
+`cache` needs two such servers: one as above, and a second on port 8078 with
+TA_CACHE_ENABLED=false as well.
 
 `setup` needs talent_eval (`evaluate.py load`).
 """
@@ -56,6 +60,7 @@ EVAL_DB = "talent_eval"
 COPIES = 7  # 2,837 real jobs x 7 is the 20K scale of the latency goal
 NOISE = 0.25  # length of the random vector added to each copy, relative to the original
 RESULTS = ROOT / "loadtest" / "reports" / "m2-local.json"
+CACHE_RESULTS = ROOT / "loadtest" / "reports" / "m3-cache.json"
 CANDIDATE_NAMESPACE = UUID("6f0e3c1a-9b1d-4c55-8a53-2f0f0d9b7a10")
 SUBJECT = "bench"
 
@@ -480,6 +485,121 @@ def report(notes: Path | None) -> None:
     print(f"wrote {path.relative_to(ROOT)}")
 
 
+# --- the cache -------------------------------------------------------------------------------
+
+
+async def hit_and_miss(base_url: str, token: str, count: int) -> tuple[dict[str, Any], str]:
+    """One request at a time: each candidate is read cold, then again. Returns one URL too."""
+    headers = {"Authorization": f"Bearer {token}"}
+    async with httpx.AsyncClient(base_url=base_url, headers=headers, timeout=10) as client:
+        ids, _ = await create_candidates(client, count + 50)  # a PUT leaves the cache cold
+
+        async def read(candidate: str) -> tuple[float, str]:
+            started = time.perf_counter()
+            response = await client.get(f"/v1/candidates/{candidate}/matches")
+            response.raise_for_status()
+            return time.perf_counter() - started, response.headers["x-cache"]
+
+        for candidate in ids[count:]:
+            await read(candidate)  # warm-up, discarded
+        times: dict[str, list[float]] = {"miss": [], "hit": []}
+        for candidate in ids[:count]:
+            for expected in times:
+                seconds, status = await read(candidate)
+                if status != expected:
+                    raise SystemExit(f"expected a cache {expected}, got {status}")
+                times[expected].append(seconds)
+    results = {
+        status: {"mean_ms": round(float(np.mean(values)) * 1000, 2), **percentiles(values)}
+        for status, values in times.items()
+    }
+    return results, f"{base_url}/v1/candidates/{ids[0]}/matches"
+
+
+def apache_bench(url: str, token: str, requests: int, concurrency: int) -> dict[str, float]:
+    """As many requests as one server takes, from a load generator that is not the limit."""
+    command = ["/usr/sbin/ab", "-q", "-k", "-n", str(requests), "-c", str(concurrency)]
+    command += ["-H", f"Authorization: Bearer {token}", url]
+    out = subprocess.run(command, capture_output=True, text=True, check=True).stdout  # noqa: S603
+
+    def number(pattern: str) -> float:
+        match = re.search(pattern, out)
+        return float(match.group(1)) if match else 0.0
+
+    return {
+        "rps": number(r"Requests per second:\s+([\d.]+)"),
+        "p50_ms": number(r"\n\s+50%\s+(\d+)"),
+        "p95_ms": number(r"\n\s+95%\s+(\d+)"),
+        "failed": number(r"Failed requests:\s+(\d+)") + number(r"Non-2xx responses:\s+(\d+)"),
+    }
+
+
+async def count_jobs() -> int:
+    connection = await asyncpg.connect(url_for(BENCH_DB, driver="postgresql"))
+    try:
+        return int(await connection.fetchval("SELECT count(*) FROM jobs WHERE status = 'open'"))
+    finally:
+        await connection.close()
+
+
+def cache(url: str, uncached_url: str, count: int, requests: int) -> None:
+    token = create_token(Settings(), SUBJECT, ttl_s=7200)
+    latency, cached_one = asyncio.run(hit_and_miss(url, token, count))
+    uncached_one = cached_one.replace(url, uncached_url)
+    throughput = {
+        "off": apache_bench(uncached_one, token, requests, 32),
+        "all hits": apache_bench(cached_one, token, requests, 32),
+    }
+    jobs = asyncio.run(count_jobs())
+    results = {"jobs": jobs, "candidates": count, "latency": latency, "throughput": throughput}
+    CACHE_RESULTS.write_text(json.dumps(results, indent=2) + "\n")
+    cache_report(results)
+
+
+def cache_report(results: dict[str, Any]) -> None:
+    miss, hit = results["latency"]["miss"], results["latency"]["hit"]
+    off, on = results["throughput"]["off"], results["throughput"]["all hits"]
+    ratio = off["rps"] / on["rps"]  # the cost of a hit, in misses
+    rates = [0.5, 0.8, 0.9, 0.95]
+    needed = 0.75 / (1 - ratio) if ratio < 0.25 else None
+    parts = [
+        "# M3 本地基准：匹配缓存",
+        "",
+        f"由 `scripts/bench.py cache` 生成。机器：{machine()}。{results['jobs']} 个职位，"
+        "每个服务 1 个 Uvicorn worker；Postgres、Redis、API 和发压工具在同一台机器上。"
+        "**这不是 G3**：那要用独立压测机、真实的访问分布和 k6（M6）。",
+        "",
+        f"## 单个请求（一次一个，{results['candidates']} 个候选人各读两次）",
+        "",
+        table(["缓存", "平均 ms", "p50 ms", "p95 ms"], [
+            [name, r["mean_ms"], r["p50_ms"], r["p95_ms"]]
+            for name, r in (("未命中", miss), ("命中", hit))
+        ]),
+        "",
+        "## 单 worker 能扛多少（`ab`，并发 32，反复读同一个候选人）",
+        "",
+        table(["缓存", "RPS", "p50 ms", "p95 ms", "失败"], [
+            [name, round(r["rps"]), int(r["p50_ms"]), int(r["p95_ms"]), int(r["failed"])]
+            for name, r in (("关闭", off), ("开启，全部命中", on))
+        ]),
+        "",
+        "## 按命中率推算吞吐倍数",
+        "",
+        f"命中一次的开销是未命中的 {ratio:.2f} 倍，记为 r。命中率为 h 时，"
+        "吞吐约为不用缓存时的 1 / ((1 − h) + h·r) 倍（推算，没有实测混合流量）：",
+        "",
+        table(["命中率", *(f"{h:.0%}" for h in rates)], [
+            ["吞吐倍数", *(f"{1 / ((1 - h) + h * ratio):.1f}×" for h in rates)]
+        ]),
+        "",
+        f"要达到 G3 的 4 倍，命中率需要 ≥ {needed:.0%}。" if needed is not None
+        else "按这个 r，命中率到 100% 也达不到 G3 的 4 倍。",
+    ]  # fmt: skip
+    path = CACHE_RESULTS.with_suffix(".md")
+    path.write_text("\n".join(parts) + "\n")
+    print(f"wrote {path.relative_to(ROOT)}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -492,9 +612,16 @@ def main() -> int:
     run.add_argument("--seconds", type=float, default=60)
     run.add_argument("--label", required=True, help="how the server was started, for the report")
     commands.add_parser("report").add_argument("--notes", type=Path)
+    run = commands.add_parser("cache")
+    run.add_argument("--url", default="http://127.0.0.1:8077")
+    run.add_argument("--uncached-url", default="http://127.0.0.1:8078")
+    run.add_argument("--candidates", type=int, default=500)
+    run.add_argument("--requests", type=int, default=20_000)
     args = parser.parse_args()
 
-    if args.command == "report":
+    if args.command == "cache":
+        cache(args.url, args.uncached_url, args.candidates, args.requests)
+    elif args.command == "report":
         report(args.notes)
     elif args.command == "load":
         asyncio.run(load(args.url, args.rates, args.seconds, args.label))

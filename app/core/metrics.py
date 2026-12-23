@@ -14,6 +14,7 @@ from prometheus_client import (
     CONTENT_TYPE_LATEST,
     REGISTRY,
     CollectorRegistry,
+    Counter,
     Gauge,
     Histogram,
     generate_latest,
@@ -38,6 +39,11 @@ STAGE_DURATION = Histogram(
     ["stage"],
     buckets=_BUCKETS,
 )
+CACHE_REQUESTS = Counter(
+    "cache_requests_total",
+    "Match requests by what the cache did; error means Redis was skipped or unreachable.",
+    ["result"],
+)
 DB_POOL_IN_USE = Gauge(
     "db_pool_in_use", "Database connections checked out.", multiprocess_mode="livesum"
 )
@@ -47,6 +53,10 @@ def observe_request(route: str, method: str, status: int, seconds: float) -> Non
     # Labels come from a fixed set; a client cannot create new time series.
     method = method if method in _METHODS else "OTHER"
     HTTP_DURATION.labels(route, method, str(status)).observe(seconds)
+
+
+def count_cache(result: str) -> None:
+    CACHE_REQUESTS.labels("error" if result == "bypass" else result).inc()
 
 
 @contextmanager

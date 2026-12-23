@@ -2,8 +2,9 @@
 
 Semantic job matching engine.
 
-**Status: M2 (matching and API).** A daily sync from public job boards fills the job table, and an
-authenticated API matches candidate profiles against it. Caching and events are not built yet.
+**Status: M3 (caching).** A daily sync from public job boards fills the job table, and an
+authenticated API matches candidate profiles against it, caching results in Redis. The event pipeline
+is not built yet.
 
 The relevance goal is **not met yet**: on 30 held-out profiles the served ranking scores NDCG@10 0.556
 against 0.473 for keyword search, but the 95% interval of the difference includes zero. Grades are
@@ -114,11 +115,23 @@ for local use.
 Errors are `application/problem+json` (RFC 9457). A candidate that belongs to someone else answers
 404.
 
+### Caching
+
+Match results are cached in Redis for up to five minutes, under keys that carry a version of the
+profile and of the job table, so a change is visible on the next read
+([ADR 0004](docs/adr/0004-versioned-match-cache.md)). The `X-Cache` header says `hit`, `miss` or
+`bypass` (cache off or Redis unreachable; the request is answered from Postgres). Set
+`TA_CACHE_ENABLED=false` to turn it off.
+
+On one machine with 20K jobs, a hit takes 2 ms against 10 ms for a miss (p50), and one worker serves
+2,256 requests a second if every one hits, against 385 without the cache
+([details](loadtest/reports/m3-cache.md)). Throughput under realistic traffic has not been measured.
+
 ## Evaluation and benchmarks
 
 ```bash
 uv run python -I scripts/evaluate.py --help   # snapshot, pool, grade, tune, report, spotcheck, gate
-uv run python -I scripts/bench.py --help      # 20K-job corpus, ANN recall, load test
+uv run python -I scripts/bench.py --help      # 20K-job corpus, ANN recall, load test, cache
 ```
 
 The job snapshot stays in `data/` (git-ignored); profiles, grades, chosen settings and reports are
@@ -132,7 +145,7 @@ app/
   api/          routes and request/response schemas
   core/         settings, logging, middleware, auth, errors, metrics
   db/           engine, table definitions, queries
-  cache/        Redis client
+  cache/        match cache: versioned keys, single flight, circuit breaker
   embeddings/   pinned model spec, ONNX encoder, embedding text
   matching/     skill vocabulary and extraction, recall, rerank
   evaluation/   relevance metrics and the committed evaluation data

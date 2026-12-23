@@ -1,6 +1,6 @@
 # M2 导读：匹配 API 与相关性评测
 
-**M2 让人能用上 M1 的数据**：存画像、返回匹配职位、投递、发职位，加鉴权；另外做了一套评测，回答"语义匹配到底比关键词搜索好多少"。缓存（M4）和 Kafka（M3）还没做。
+**M2 让人能用上 M1 的数据**：存画像、返回匹配职位、投递、发职位，加鉴权；另外做了一套评测，回答"语义匹配到底比关键词搜索好多少"。做完 M2 时，缓存（M3）和 Kafka（M4）都还没有。
 
 **结果先说**：目标 G1（test 集上明显好于关键词搜索）**没有达成**。分数高一些（0.556 对 0.473），但差距在统计上分不清是不是运气，见 ⑨。
 
@@ -197,4 +197,4 @@ curl -s -X DELETE localhost:8000/v1/candidates/$ID -H "Authorization: Bearer $TO
 
 ## 下一步：M3
 
-用 outbox 和 Kafka 把投递、职位变化等事件发出去。M2 的取舍见 [ADR 0003](adr/0003-matching-api-and-evaluation.md)。
+给匹配结果加缓存，见 [M3 导读](M3_GUIDE.md)。M2 的取舍见 [ADR 0003](adr/0003-matching-api-and-evaluation.md)。

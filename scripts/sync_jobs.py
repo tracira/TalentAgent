@@ -21,6 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from app.cache.matches import bump_corpus_version  # noqa: E402
 from app.core.config import Settings  # noqa: E402
 from app.core.logging import configure_logging  # noqa: E402
 from app.db.session import create_engine  # noqa: E402
@@ -107,6 +108,8 @@ async def run(args: argparse.Namespace) -> int:
             )
         finally:
             await engine.dispose()
+            # Even after a failure: some batches may have been committed.
+            await bump_corpus_version(settings)
 
     print(json.dumps([asdict(result) for result in results], indent=2))
     return 0 if all(result.ok for result in results) else 1

@@ -43,6 +43,11 @@ class Settings(BaseSettings):
     hnsw_ef_search: int = Field(200, ge=10, le=1000)
     skill_stats_ttl_s: float = 300.0
 
+    # Match results cached in Redis (docs/adr/0004). Off to measure the path without it.
+    cache_enabled: bool = True
+    cache_ttl_s: int = Field(300, ge=1, le=3600)  # the longest a result can be stale
+    cache_prefix: str = "ta"  # namespace, so two databases can share one Redis
+
     model_dir: Path = DEFAULT_MODEL_DIR
     embed_concurrency: int = Field(2, ge=1, le=64)
 
