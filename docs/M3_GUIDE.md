@@ -191,4 +191,4 @@ curl -s -X DELETE localhost:8000/v1/candidates/$ID -H "Authorization: Bearer $TO
 
 ## 下一步：M4
 
-用 outbox 和 Kafka 把投递、职位变化等事件发出去，顺带补上缓存失效的兜底。
+用 outbox 和 Kafka 把投递、职位变化等事件发出去，顺带补上缓存失效的兜底。读法见 [M4 导读](M4_GUIDE.md)。

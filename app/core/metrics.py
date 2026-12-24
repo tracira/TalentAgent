@@ -47,6 +47,19 @@ CACHE_REQUESTS = Counter(
 DB_POOL_IN_USE = Gauge(
     "db_pool_in_use", "Database connections checked out.", multiprocess_mode="livesum"
 )
+OUTBOX_PUBLISHED = Counter("outbox_published_total", "Events the relay has published.")
+OUTBOX_AGE = Gauge(
+    "outbox_oldest_unpublished_age_seconds",
+    "How long the oldest unpublished event has been waiting.",
+    multiprocess_mode="max",
+)
+EVENTS_HANDLED = Counter("events_handled_total", "Messages a consumer finished.", ["consumer"])
+DLQ_MESSAGES = Counter(
+    "dlq_messages_total", "Messages written to a dead-letter topic.", ["consumer"]
+)
+SEARCH_EVENTS_DROPPED = Counter(
+    "search_events_dropped_total", "Search events that never reached Kafka."
+)
 
 
 def observe_request(route: str, method: str, status: int, seconds: float) -> None:

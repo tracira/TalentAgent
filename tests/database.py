@@ -1,27 +1,24 @@
-"""Integration tests run against a throwaway database, never the one `make up` created."""
+"""A migrated database that exists only for one test run, never the one `make up` created."""
 
 import asyncio
+import contextlib
 import os
 import subprocess
 import sys
 import uuid
-from collections.abc import AsyncIterator, Iterator
+from collections.abc import Iterator
 from pathlib import Path
 
 import asyncpg
-import pytest
-from sqlalchemy import text
 from sqlalchemy.engine import make_url
-from sqlalchemy.ext.asyncio import AsyncEngine
 
 from app.core.config import Settings
-from app.db.session import create_engine
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 
 
-@pytest.fixture(scope="session")
-def test_database_url() -> Iterator[str]:
+@contextlib.contextmanager
+def throwaway_database() -> Iterator[str]:
     base = make_url(Settings().database_url)
     name = f"talent_test_{uuid.uuid4().hex[:8]}"
     url = base.set(database=name).render_as_string(hide_password=False)
@@ -49,12 +46,3 @@ def test_database_url() -> Iterator[str]:
         yield url
     finally:
         asyncio.run(execute(f'DROP DATABASE IF EXISTS "{name}" WITH (FORCE)'))
-
-
-@pytest.fixture
-async def engine(test_database_url: str) -> AsyncIterator[AsyncEngine]:
-    engine = create_engine(Settings(database_url=test_database_url), statement_timeout_ms=30_000)
-    async with engine.begin() as connection:
-        await connection.execute(text("TRUNCATE jobs, candidates, skills CASCADE"))
-    yield engine
-    await engine.dispose()

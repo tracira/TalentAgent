@@ -1,0 +1,852 @@
+{
+  "info": {
+    "command": "make chaos ROUNDS=20 EVENTS=10000",
+    "date": "2026-12-24",
+    "commit": "the one that adds this report",
+    "machine": "Darwin arm64",
+    "minutes": 60.8,
+    "verdict": "nothing counted twice, nothing lost."
+  },
+  "runs": [
+    {
+      "scenario": "C1",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 93,
+      "seconds": 35.420754250139
+    },
+    {
+      "scenario": "C2",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 51,
+      "seconds": 40.15441191568971
+    },
+    {
+      "scenario": "C3",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 31,
+      "seconds": 39.783766083884984
+    },
+    {
+      "scenario": "C4",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 100,
+      "seconds": 33.15195641713217
+    },
+    {
+      "scenario": "C5",
+      "events": 100,
+      "counted": 100,
+      "repeated": 1,
+      "seconds": 7.477448291145265
+    },
+    {
+      "scenario": "C6",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 0,
+      "seconds": 22.00905166566372
+    },
+    {
+      "scenario": "C1",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 61,
+      "seconds": 40.511628000065684
+    },
+    {
+      "scenario": "C2",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 60,
+      "seconds": 39.37013137480244
+    },
+    {
+      "scenario": "C3",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 6,
+      "seconds": 39.551071166060865
+    },
+    {
+      "scenario": "C4",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 100,
+      "seconds": 37.972779917065054
+    },
+    {
+      "scenario": "C5",
+      "events": 100,
+      "counted": 100,
+      "repeated": 1,
+      "seconds": 7.396186499856412
+    },
+    {
+      "scenario": "C6",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 0,
+      "seconds": 22.44532374991104
+    },
+    {
+      "scenario": "C1",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 1,
+      "seconds": 44.92639600019902
+    },
+    {
+      "scenario": "C2",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 80,
+      "seconds": 39.741506666876376
+    },
+    {
+      "scenario": "C3",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 82,
+      "seconds": 36.479215250350535
+    },
+    {
+      "scenario": "C4",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 100,
+      "seconds": 31.373788208235055
+    },
+    {
+      "scenario": "C5",
+      "events": 100,
+      "counted": 100,
+      "repeated": 1,
+      "seconds": 9.329775040969253
+    },
+    {
+      "scenario": "C6",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 0,
+      "seconds": 21.9142837501131
+    },
+    {
+      "scenario": "C1",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 94,
+      "seconds": 36.93699062522501
+    },
+    {
+      "scenario": "C2",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 55,
+      "seconds": 37.53403879189864
+    },
+    {
+      "scenario": "C3",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 54,
+      "seconds": 37.34831529203802
+    },
+    {
+      "scenario": "C4",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 100,
+      "seconds": 30.250085374806076
+    },
+    {
+      "scenario": "C5",
+      "events": 100,
+      "counted": 100,
+      "repeated": 1,
+      "seconds": 7.757352957967669
+    },
+    {
+      "scenario": "C6",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 0,
+      "seconds": 21.128855915740132
+    },
+    {
+      "scenario": "C1",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 95,
+      "seconds": 37.24461770802736
+    },
+    {
+      "scenario": "C2",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 65,
+      "seconds": 36.57538645807654
+    },
+    {
+      "scenario": "C3",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 87,
+      "seconds": 35.778300874866545
+    },
+    {
+      "scenario": "C4",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 100,
+      "seconds": 31.571874583140016
+    },
+    {
+      "scenario": "C5",
+      "events": 100,
+      "counted": 100,
+      "repeated": 1,
+      "seconds": 7.331797665916383
+    },
+    {
+      "scenario": "C6",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 0,
+      "seconds": 20.753526540938765
+    },
+    {
+      "scenario": "C1",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 98,
+      "seconds": 38.24324279092252
+    },
+    {
+      "scenario": "C2",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 92,
+      "seconds": 37.82647187495604
+    },
+    {
+      "scenario": "C3",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 51,
+      "seconds": 36.61783087486401
+    },
+    {
+      "scenario": "C4",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 100,
+      "seconds": 32.20891341706738
+    },
+    {
+      "scenario": "C5",
+      "events": 100,
+      "counted": 100,
+      "repeated": 1,
+      "seconds": 7.975889750290662
+    },
+    {
+      "scenario": "C6",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 0,
+      "seconds": 21.709851999767125
+    },
+    {
+      "scenario": "C1",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 39,
+      "seconds": 43.813391000032425
+    },
+    {
+      "scenario": "C2",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 74,
+      "seconds": 40.30514741688967
+    },
+    {
+      "scenario": "C3",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 29,
+      "seconds": 37.53866504179314
+    },
+    {
+      "scenario": "C4",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 100,
+      "seconds": 31.364615083206445
+    },
+    {
+      "scenario": "C5",
+      "events": 100,
+      "counted": 100,
+      "repeated": 1,
+      "seconds": 8.225642958655953
+    },
+    {
+      "scenario": "C6",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 0,
+      "seconds": 22.48816412501037
+    },
+    {
+      "scenario": "C1",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 34,
+      "seconds": 44.017809458076954
+    },
+    {
+      "scenario": "C2",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 16,
+      "seconds": 43.50917729223147
+    },
+    {
+      "scenario": "C3",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 30,
+      "seconds": 42.381110541988164
+    },
+    {
+      "scenario": "C4",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 100,
+      "seconds": 33.831220833119005
+    },
+    {
+      "scenario": "C5",
+      "events": 100,
+      "counted": 100,
+      "repeated": 1,
+      "seconds": 7.610826417338103
+    },
+    {
+      "scenario": "C6",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 0,
+      "seconds": 22.290618166327477
+    },
+    {
+      "scenario": "C1",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 82,
+      "seconds": 37.94436837499961
+    },
+    {
+      "scenario": "C2",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 75,
+      "seconds": 42.00329775037244
+    },
+    {
+      "scenario": "C3",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 39,
+      "seconds": 39.08050070796162
+    },
+    {
+      "scenario": "C4",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 100,
+      "seconds": 31.879150041844696
+    },
+    {
+      "scenario": "C5",
+      "events": 100,
+      "counted": 100,
+      "repeated": 1,
+      "seconds": 7.819568749982864
+    },
+    {
+      "scenario": "C6",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 0,
+      "seconds": 20.403096333146095
+    },
+    {
+      "scenario": "C1",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 80,
+      "seconds": 48.644443416036665
+    },
+    {
+      "scenario": "C2",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 47,
+      "seconds": 42.90353183308616
+    },
+    {
+      "scenario": "C3",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 80,
+      "seconds": 44.16550704231486
+    },
+    {
+      "scenario": "C4",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 100,
+      "seconds": 41.420074332971126
+    },
+    {
+      "scenario": "C5",
+      "events": 100,
+      "counted": 100,
+      "repeated": 1,
+      "seconds": 8.216426250059158
+    },
+    {
+      "scenario": "C6",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 0,
+      "seconds": 24.20310225011781
+    },
+    {
+      "scenario": "C1",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 56,
+      "seconds": 38.7026998330839
+    },
+    {
+      "scenario": "C2",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 88,
+      "seconds": 49.852703750133514
+    },
+    {
+      "scenario": "C3",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 62,
+      "seconds": 53.12256516702473
+    },
+    {
+      "scenario": "C4",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 100,
+      "seconds": 39.67057133279741
+    },
+    {
+      "scenario": "C5",
+      "events": 100,
+      "counted": 100,
+      "repeated": 1,
+      "seconds": 8.00209412490949
+    },
+    {
+      "scenario": "C6",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 0,
+      "seconds": 23.891482792329043
+    },
+    {
+      "scenario": "C1",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 56,
+      "seconds": 41.63210416678339
+    },
+    {
+      "scenario": "C2",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 77,
+      "seconds": 43.82172937504947
+    },
+    {
+      "scenario": "C3",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 3,
+      "seconds": 70.68967879191041
+    },
+    {
+      "scenario": "C4",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 100,
+      "seconds": 47.9581072088331
+    },
+    {
+      "scenario": "C5",
+      "events": 100,
+      "counted": 100,
+      "repeated": 1,
+      "seconds": 7.37716312520206
+    },
+    {
+      "scenario": "C6",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 0,
+      "seconds": 21.831768124829978
+    },
+    {
+      "scenario": "C1",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 8,
+      "seconds": 35.395393416751176
+    },
+    {
+      "scenario": "C2",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 66,
+      "seconds": 38.49659650027752
+    },
+    {
+      "scenario": "C3",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 97,
+      "seconds": 39.942786041181535
+    },
+    {
+      "scenario": "C4",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 100,
+      "seconds": 29.102446124888957
+    },
+    {
+      "scenario": "C5",
+      "events": 100,
+      "counted": 100,
+      "repeated": 1,
+      "seconds": 7.630407124757767
+    },
+    {
+      "scenario": "C6",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 0,
+      "seconds": 21.19879079191014
+    },
+    {
+      "scenario": "C1",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 23,
+      "seconds": 35.96825629193336
+    },
+    {
+      "scenario": "C2",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 50,
+      "seconds": 36.09331087488681
+    },
+    {
+      "scenario": "C3",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 80,
+      "seconds": 33.479795458260924
+    },
+    {
+      "scenario": "C4",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 100,
+      "seconds": 26.345374332740903
+    },
+    {
+      "scenario": "C5",
+      "events": 100,
+      "counted": 100,
+      "repeated": 1,
+      "seconds": 7.276626333128661
+    },
+    {
+      "scenario": "C6",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 0,
+      "seconds": 19.717748125083745
+    },
+    {
+      "scenario": "C1",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 34,
+      "seconds": 39.954154500272125
+    },
+    {
+      "scenario": "C2",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 75,
+      "seconds": 39.891567833255976
+    },
+    {
+      "scenario": "C3",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 9,
+      "seconds": 36.90653320821002
+    },
+    {
+      "scenario": "C4",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 100,
+      "seconds": 29.154094916768372
+    },
+    {
+      "scenario": "C5",
+      "events": 100,
+      "counted": 100,
+      "repeated": 1,
+      "seconds": 7.257667042315006
+    },
+    {
+      "scenario": "C6",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 0,
+      "seconds": 20.535219749901444
+    },
+    {
+      "scenario": "C1",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 96,
+      "seconds": 38.23949716705829
+    },
+    {
+      "scenario": "C2",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 43,
+      "seconds": 35.28356166603044
+    },
+    {
+      "scenario": "C3",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 90,
+      "seconds": 41.023181125056
+    },
+    {
+      "scenario": "C4",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 100,
+      "seconds": 27.25004275003448
+    },
+    {
+      "scenario": "C5",
+      "events": 100,
+      "counted": 100,
+      "repeated": 1,
+      "seconds": 7.3690855000168085
+    },
+    {
+      "scenario": "C6",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 0,
+      "seconds": 15.763256915844977
+    },
+    {
+      "scenario": "C1",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 54,
+      "seconds": 36.577675458043814
+    },
+    {
+      "scenario": "C2",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 10,
+      "seconds": 36.3195350416936
+    },
+    {
+      "scenario": "C3",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 8,
+      "seconds": 43.37371499976143
+    },
+    {
+      "scenario": "C4",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 100,
+      "seconds": 25.99971400015056
+    },
+    {
+      "scenario": "C5",
+      "events": 100,
+      "counted": 100,
+      "repeated": 1,
+      "seconds": 7.273938541766256
+    },
+    {
+      "scenario": "C6",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 0,
+      "seconds": 14.924151792190969
+    },
+    {
+      "scenario": "C1",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 95,
+      "seconds": 43.0956676248461
+    },
+    {
+      "scenario": "C2",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 6,
+      "seconds": 37.50527324993163
+    },
+    {
+      "scenario": "C3",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 66,
+      "seconds": 38.493099541869015
+    },
+    {
+      "scenario": "C4",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 100,
+      "seconds": 26.100127375219017
+    },
+    {
+      "scenario": "C5",
+      "events": 100,
+      "counted": 100,
+      "repeated": 1,
+      "seconds": 7.706423374824226
+    },
+    {
+      "scenario": "C6",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 0,
+      "seconds": 19.728345999959856
+    },
+    {
+      "scenario": "C1",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 91,
+      "seconds": 33.409344166051596
+    },
+    {
+      "scenario": "C2",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 99,
+      "seconds": 40.97828149981797
+    },
+    {
+      "scenario": "C3",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 30,
+      "seconds": 45.98280195798725
+    },
+    {
+      "scenario": "C4",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 100,
+      "seconds": 41.63359395833686
+    },
+    {
+      "scenario": "C5",
+      "events": 100,
+      "counted": 100,
+      "repeated": 1,
+      "seconds": 7.7496872916817665
+    },
+    {
+      "scenario": "C6",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 0,
+      "seconds": 20.8189047081396
+    },
+    {
+      "scenario": "C1",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 8,
+      "seconds": 34.98478191578761
+    },
+    {
+      "scenario": "C2",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 10,
+      "seconds": 39.66000058315694
+    },
+    {
+      "scenario": "C3",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 69,
+      "seconds": 44.33113504201174
+    },
+    {
+      "scenario": "C4",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 100,
+      "seconds": 28.208270750008523
+    },
+    {
+      "scenario": "C5",
+      "events": 100,
+      "counted": 100,
+      "repeated": 1,
+      "seconds": 7.42849079053849
+    },
+    {
+      "scenario": "C6",
+      "events": 10000,
+      "counted": 10000,
+      "repeated": 0,
+      "seconds": 20.120909666176885
+    }
+  ]
+}

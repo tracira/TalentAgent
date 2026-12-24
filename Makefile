@@ -9,8 +9,13 @@ SUB ?= dev-user
 ADMIN ?=
 HOUR ?= 10
 MINUTE ?= 0
+ROUNDS ?= 20
+EVENTS ?= 10000
+GROUP ?=
+TOPIC ?=
+DRY ?=
 
-.PHONY: help secret token install up stack down logs migrate model ingest-check ingest sync-check sync schedule-on schedule-off schedule-status schedule-run run test test-unit lint fmt typecheck check
+.PHONY: help secret token install up stack down logs migrate model ingest-check ingest sync-check sync schedule-on schedule-off schedule-status schedule-run run workers dlq-replay chaos test test-unit lint fmt typecheck check
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -18,8 +23,8 @@ help: ## List targets
 install: ## Install dependencies from the lockfile
 	uv sync --frozen
 
-up: ## Start Postgres and Redis, then migrate
-	$(COMPOSE) up -d --wait postgres redis
+up: ## Start Postgres, Redis and Kafka, then migrate
+	$(COMPOSE) up -d --wait postgres redis kafka
 	$(MAKE) migrate
 
 stack: secret model ## Build and run everything, API included, in containers
@@ -69,6 +74,15 @@ schedule-run: ## Run the scheduled job now
 
 run: secret ## Run the API on the host with reload (needs `make up` and `make model`)
 	uv run uvicorn app.main:create_app --factory --reload --port 8000
+
+workers: ## Run the outbox relay and the three consumers on the host (needs `make up`)
+	uv run python -m app.workers all
+
+dlq-replay: ## Resend dead letters: make dlq-replay GROUP=analytics TOPIC=talent.job.v1 [DRY=1]
+	uv run python -I scripts/replay_dlq.py '$(GROUP)' '$(TOPIC)' $(if $(DRY),--dry-run)
+
+chaos: ## Full fault matrix: ROUNDS rounds of EVENTS events (about an hour; needs `make up`)
+	uv run python -m tests.chaos.run --rounds $(ROUNDS) --events $(EVENTS)
 
 test: ## All tests (needs `make up`)
 	uv run pytest

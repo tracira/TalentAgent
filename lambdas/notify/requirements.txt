@@ -1,0 +1,2 @@
+# boto3 is part of the Lambda Python runtime.
+aws-lambda-powertools==3.42.2

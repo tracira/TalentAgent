@@ -48,6 +48,16 @@ class Settings(BaseSettings):
     cache_ttl_s: int = Field(300, ge=1, le=3600)  # the longest a result can be stale
     cache_prefix: str = "ta"  # namespace, so two databases can share one Redis
 
+    # The event pipeline (docs/adr/0005). An empty bootstrap stops the API sending search
+    # events; changes are still recorded in the outbox.
+    kafka_bootstrap: str = "localhost:9094"
+    kafka_topic_prefix: str = ""  # namespace, so two databases can share one broker
+    kafka_session_timeout_ms: int = Field(10_000, ge=6_000, le=300_000)
+    outbox_poll_s: float = Field(0.5, gt=0)
+    invalidate_coalesce_s: float = Field(30.0, ge=0)  # job changes: at most one bump per window
+    notify_lambda: str | None = None  # function name; unset, notifications are only logged
+    worker_metrics_port: int | None = None
+
     model_dir: Path = DEFAULT_MODEL_DIR
     embed_concurrency: int = Field(2, ge=1, le=64)
 

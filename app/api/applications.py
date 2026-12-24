@@ -14,6 +14,8 @@ from app.core.problems import ProblemError
 from app.core.security import CurrentPrincipal
 from app.db import repositories as repo
 from app.db.repositories import AnyRow
+from app.events import outbox
+from app.events.schemas import EventType, new_event
 
 router = APIRouter(prefix="/v1/applications", tags=["applications"])
 
@@ -58,6 +60,13 @@ async def apply(
             connection, body.candidate_id, body.job_id, idempotency_key
         )
         if created is not None:
+            submitted = new_event(
+                EventType.APPLICATION_SUBMITTED,
+                application_id=created.id,
+                candidate_id=created.candidate_id,
+                job_id=created.job_id,
+            )
+            await outbox.add(connection, [submitted])
             return _out(created)
         # A concurrent request got there first. Was it this same one, retried?
         if previous := await repo.application_by_key(

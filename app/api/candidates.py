@@ -28,6 +28,8 @@ from app.db import repositories as repo
 from app.db.repositories import AnyRow
 from app.embeddings.encoder import Encoder
 from app.embeddings.text import PROFILE_TEMPLATE_VERSION, build_profile_text
+from app.events import outbox
+from app.events.schemas import EventType, new_event
 from app.matching.rerank import Ranked, collapse_roles, rerank
 from app.matching.retrieval import Filters, recall
 from app.matching.skills import Vocabulary
@@ -101,6 +103,9 @@ async def put_profile(
                 "content_hash": digest,
             },
         )
+        if version is not None:
+            changed = new_event(EventType.CANDIDATE_UPDATED, candidate_id=candidate_id)
+            await outbox.add(connection, [changed])
     if version is None:
         raise ProblemError(404, "No such candidate.")
     await state.match_cache.invalidate_candidate(candidate_id)  # after the commit
@@ -136,6 +141,8 @@ async def get_matches(
     result = await state.match_cache.get(
         candidate_id, principal.sub, params_hash(limit, remote, location), compute
     )
+    if state.search_events is not None:  # cache hits are searches too
+        state.search_events.record(candidate_id)
     return Response(result.body, media_type="application/json", headers={"X-Cache": result.status})
 
 
@@ -197,6 +204,9 @@ async def delete_candidate(
     """Erases the profile text, its vector and the candidate's applications."""
     async with request.app.state.engine.begin() as connection:
         deleted = await repo.delete_candidate(connection, candidate_id, principal.sub)
+        if deleted:
+            gone = new_event(EventType.CANDIDATE_DELETED, candidate_id=candidate_id)
+            await outbox.add(connection, [gone])
     if not deleted:
         raise ProblemError(404, "No such candidate.")
     await request.app.state.match_cache.invalidate_candidate(candidate_id)

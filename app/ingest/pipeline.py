@@ -13,6 +13,8 @@ from sqlalchemy.ext.asyncio import AsyncEngine
 from app.db.models import Job, Skill
 from app.embeddings.encoder import Encoder
 from app.embeddings.text import build_embedding_text
+from app.events import outbox
+from app.events.schemas import EventType, new_event
 from app.ingest.clean import CleanJob, content_hash, source_of
 from app.matching.skills import Vocabulary
 
@@ -144,7 +146,19 @@ async def ingest_jobs(
         if pending:
             records = build_job_records(pending, encoder, vocab)
             async with engine.begin() as connection:
-                await connection.execute(upsert, records)
+                written = await connection.execute(
+                    upsert.returning(Job.id, Job.external_id), records
+                )
+                events = [
+                    new_event(
+                        EventType.JOB_UPDATED
+                        if row.external_id in existing
+                        else EventType.JOB_CREATED,
+                        job_id=row.id,
+                    )
+                    for row in written
+                ]
+                await outbox.add(connection, events)
 
             replaced = sum(1 for job in pending if job.external_id in existing)
             report.updated += replaced

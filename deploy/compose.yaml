@@ -3,8 +3,25 @@ name: talentagent
 x-app-env: &app-env
   TA_DATABASE_URL: postgresql+asyncpg://talent:${POSTGRES_PASSWORD:-talent}@postgres:5432/talent
   TA_REDIS_URL: redis://redis:6379/0
+  TA_KAFKA_BOOTSTRAP: kafka:19092
+  # Unset, notifications are only logged; nothing is sent.
+  TA_NOTIFY_LAMBDA: ${TA_NOTIFY_LAMBDA:-}
   # From .env (`make secret`). The API refuses to start without it.
   TA_JWT_SECRET: ${TA_JWT_SECRET:-}
+
+# The relay and the three consumers: one image, one process each.
+x-worker: &worker
+  profiles: ["app"]
+  image: talentagent:${IMAGE_TAG:-dev}
+  environment: *app-env
+  restart: unless-stopped
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+    redis:
+      condition: service_healthy
+    kafka:
+      condition: service_healthy
 
 services:
   postgres:
@@ -46,6 +63,41 @@ services:
       timeout: 3s
       retries: 30
 
+  # One broker, one replica: enough to develop against, not highly available.
+  kafka:
+    image: apache/kafka:4.3.2@sha256:852a0d49fc4e656b022e7f23785411802c9a088c78a7c5e39f33969de9c227a7
+    environment:
+      KAFKA_NODE_ID: "1"
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      # PLAINTEXT is for containers, EXTERNAL for processes on the host.
+      KAFKA_LISTENERS: PLAINTEXT://:19092,EXTERNAL://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:19092,EXTERNAL://localhost:${TA_KAFKA_PORT:-9094}
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: "0"
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false" # a misspelt topic is an error
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+    ports:
+      - "127.0.0.1:${TA_KAFKA_PORT:-9094}:9092"
+    volumes:
+      # The relay marks an event published once the broker has it, so the broker must keep it.
+      - kafkadata:/var/lib/kafka/data
+    healthcheck:
+      # The check starts a JVM, so it runs often only while the broker is starting.
+      test:
+        - CMD-SHELL
+        - /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:19092 --list
+      start_period: 60s
+      start_interval: 3s
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
   migrate:
     profiles: ["app"]
     image: talentagent:${IMAGE_TAG:-dev}
@@ -78,5 +130,22 @@ services:
       timeout: 3s
       retries: 10
 
+  relay:
+    <<: *worker
+    command: ["python", "-m", "app.workers", "relay"]
+
+  analytics:
+    <<: *worker
+    command: ["python", "-m", "app.workers", "analytics"]
+
+  notification:
+    <<: *worker
+    command: ["python", "-m", "app.workers", "notification"]
+
+  invalidator:
+    <<: *worker
+    command: ["python", "-m", "app.workers", "invalidator"]
+
 volumes:
   pgdata:
+  kafkadata:

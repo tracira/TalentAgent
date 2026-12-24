@@ -46,6 +46,7 @@ def settings_for(database_url: str) -> Settings:
         db_statement_timeout_ms=5_000,  # CI runners are slow
         match_alpha=0.5,  # let skills outweigh the noise from FakeEncoder
         cache_prefix=f"test:{uuid4().hex}",  # each test starts with a cold cache
+        kafka_bootstrap="",  # the pipeline tests turn it on
     )
 
 

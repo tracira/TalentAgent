@@ -16,6 +16,8 @@ from app.core.problems import ProblemError
 from app.core.security import AdminPrincipal
 from app.db import repositories as repo
 from app.db.repositories import AnyRow
+from app.events import outbox
+from app.events.schemas import EventType, new_event
 from app.ingest.clean import CleanJob, clean_text
 from app.ingest.pipeline import build_job_records
 from app.matching.skills import Vocabulary
@@ -58,6 +60,7 @@ async def create_job(body: JobIn, _: AdminPrincipal, request: Request) -> JobOut
     records = await off_loop(request, build_job_records, [job], state.encoder, state.vocab)
     async with state.engine.begin() as connection:
         row = await repo.insert_job(connection, records[0])
+        await outbox.add(connection, [new_event(EventType.JOB_CREATED, job_id=row.id)])
     await state.match_cache.invalidate_corpus()  # after the commit
     return _job_out(row, state.vocab)
 
@@ -86,6 +89,13 @@ async def update_job(job_id: int, body: JobPatch, _: AdminPrincipal, request: Re
             # closed_at stays NULL: it marks closures made by the sync, which may undo them.
             values |= {"status": status, "closed_at": None}
 
-        row = await repo.update_job(connection, job_id, values) if values else current
+        row = current
+        if values:
+            row = await repo.update_job(connection, job_id, values)
+            kind = EventType.JOB_UPDATED
+            if "status" in values:
+                closed = values["status"] == "closed"
+                kind = EventType.JOB_CLOSED if closed else EventType.JOB_REOPENED
+            await outbox.add(connection, [new_event(kind, job_id=job_id)])
     await state.match_cache.invalidate_corpus()
     return _job_out(row, state.vocab)

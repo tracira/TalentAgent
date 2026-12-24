@@ -16,6 +16,7 @@ from app.core.problems import install_problem_handlers
 from app.core.security import require_secret
 from app.db.session import create_engine
 from app.embeddings.encoder import Encoder, OnnxEncoder
+from app.events.search import SearchEvents
 from app.matching.skills import Vocabulary
 from app.matching.stats import SkillStats
 
@@ -45,13 +46,18 @@ def create_app(settings: Settings | None = None, *, encoder: Encoder | None = No
             ttl_s=settings.cache_ttl_s,
             enabled=settings.cache_enabled,
         )
+        app.state.search_events = SearchEvents(settings) if settings.kafka_bootstrap else None
+        if app.state.search_events is not None:
+            app.state.search_events.start()
         try:
             yield
         finally:
+            if app.state.search_events is not None:
+                await app.state.search_events.stop()
             await app.state.redis.aclose()
             await app.state.engine.dispose()
 
-    app = FastAPI(title="TalentAgent", version="0.3.0", lifespan=lifespan)
+    app = FastAPI(title="TalentAgent", version="0.4.0", lifespan=lifespan)
     app.state.settings = settings
     app.state.vocab = Vocabulary.load()
     app.state.skill_stats = SkillStats(settings.skill_stats_ttl_s)

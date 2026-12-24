@@ -37,7 +37,7 @@ def test_round_trip() -> None:
     [
         pytest.param(signed("another-secret-that-is-also-long-enough"), id="wrong key"),
         pytest.param(signed(algorithm="HS512", secret=SECRET * 2), id="other algorithm"),
-        pytest.param(jwt.encode({"sub": "alice"}, None, algorithm="none"), id="unsigned"),
+        pytest.param(jwt.encode({"sub": "alice"}, "", algorithm="none"), id="unsigned"),
         pytest.param(signed(exp=datetime.now(UTC) - timedelta(seconds=1)), id="expired"),
         pytest.param(signed(exp=None), id="never expires"),
         pytest.param(signed(aud="someone-else"), id="wrong audience"),

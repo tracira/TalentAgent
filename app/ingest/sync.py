@@ -20,6 +20,8 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
 from app.embeddings.encoder import Encoder
+from app.events import outbox
+from app.events.schemas import EventType, new_event
 from app.ingest.ats import REQUEST_PAUSE_SECONDS, FeedError, Sleep, SourceSpec
 from app.ingest.clean import CleanJob, RawJob, Rejection, clean_record, source_of
 from app.ingest.pipeline import ingest_jobs
@@ -37,7 +39,7 @@ Fetch = Callable[[SourceSpec], Awaitable[list[RawJob]]]
 _REOPEN = text(
     "UPDATE jobs SET status = 'open', closed_at = NULL, updated_at = now() "
     "WHERE source = :source AND status = 'closed' AND closed_at IS NOT NULL "
-    "AND external_id = ANY(CAST(:seen AS text[]))"
+    "AND external_id = ANY(CAST(:seen AS text[])) RETURNING id"
 )
 _COUNT = text(
     "SELECT count(*) FILTER (WHERE NOT external_id = ANY(CAST(:seen AS text[]))) AS stale, "
@@ -45,7 +47,8 @@ _COUNT = text(
 )
 _CLOSE = text(
     "UPDATE jobs SET status = 'closed', closed_at = now(), updated_at = now() "
-    "WHERE source = :source AND status = 'open' AND NOT external_id = ANY(CAST(:seen AS text[]))"
+    "WHERE source = :source AND status = 'open' AND NOT external_id = ANY(CAST(:seen AS text[])) "
+    "RETURNING id"
 )
 
 
@@ -106,7 +109,9 @@ async def reconcile(
     params = {"source": source, "seen": list(seen_ids)}
     async with engine.begin() as connection:
         # Only jobs a sync closed come back (closed_at is set); a job closed any other way stays.
-        reopened = (await connection.execute(_REOPEN, params)).rowcount
+        back = (await connection.execute(_REOPEN, params)).scalars().all()
+        reopened = len(back)
+        await outbox.add(connection, [new_event(EventType.JOB_REOPENED, job_id=i) for i in back])
         row = (await connection.execute(_COUNT, params)).one()
         stale, open_total = int(row.stale), int(row.open_total)
         if stale and open_total >= min_open_for_guard and stale > max_close_fraction * open_total:
@@ -115,8 +120,9 @@ async def reconcile(
                 "closing none of them"
             )
             return Reconciled(reopened=reopened, refused=stale)
-        closed = (await connection.execute(_CLOSE, params)).rowcount if stale else 0
-    return Reconciled(closed=closed, reopened=reopened)
+        gone = (await connection.execute(_CLOSE, params)).scalars().all() if stale else []
+        await outbox.add(connection, [new_event(EventType.JOB_CLOSED, job_id=i) for i in gone])
+    return Reconciled(closed=len(gone), reopened=reopened)
 
 
 async def sync_source(

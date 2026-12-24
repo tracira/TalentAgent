@@ -8,7 +8,17 @@ request_id_var: ContextVar[str | None] = ContextVar("request_id", default=None)
 
 # Only these `extra=` keys are emitted, so request bodies and profile text
 # cannot reach the logs by accident.
-_EXTRA_FIELDS = ("method", "path", "status", "duration_ms", "dependency")
+_EXTRA_FIELDS = (
+    "method",
+    "path",
+    "status",
+    "duration_ms",
+    "dependency",
+    "error",
+    "consumer",  # the next three: the event pipeline
+    "event_id",
+    "source",
+)
 
 
 class JsonFormatter(logging.Formatter):

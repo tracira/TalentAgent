@@ -1,4 +1,4 @@
-"""A TCP proxy in front of Redis, so a test can take Redis away and give it back."""
+"""A TCP proxy in front of Redis (or Postgres), so a test can take it away and give it back."""
 
 import asyncio
 from typing import Literal
@@ -16,8 +16,8 @@ class RedisProxy:
 
     async def start(self) -> None:
         self._server = await asyncio.start_server(self._serve, "127.0.0.1", 0)
-        port = self._server.sockets[0].getsockname()[1]
-        self.url = f"redis://127.0.0.1:{port}{self._database}"
+        self.port = self._server.sockets[0].getsockname()[1]
+        self.url = f"redis://127.0.0.1:{self.port}{self._database}"
 
     def up(self) -> None:
         self._mode = "up"

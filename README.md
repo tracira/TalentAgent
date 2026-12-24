@@ -2,9 +2,10 @@
 
 Semantic job matching engine.
 
-**Status: M3 (caching).** A daily sync from public job boards fills the job table, and an
-authenticated API matches candidate profiles against it, caching results in Redis. The event pipeline
-is not built yet.
+**Status: M4 (event pipeline).** A daily sync from public job boards fills the job table, and an
+authenticated API matches candidate profiles against it, caching results in Redis. Changes are
+published through an outbox to Kafka, where consumers count them, send a notification and invalidate
+the cache. It runs on one machine; nothing is deployed to AWS yet.
 
 The relevance goal is **not met yet**: on 30 held-out profiles the served ranking scores NDCG@10 0.556
 against 0.473 for keyword search, but the 95% interval of the difference includes zero. Grades are
@@ -18,18 +19,20 @@ Docker with Compose, [uv](https://docs.astral.sh/uv/), make.
 ## Quick start
 
 ```bash
-make up       # Postgres and Redis, migrated
+make up       # Postgres, Redis and Kafka, migrated
 make model    # the embedding model, once (about 134 MB)
 make sync     # load current jobs
 make test
 make run      # API on localhost:8000, docs at /docs
+make workers  # in another terminal: the outbox relay and the consumers
 ```
 
-`make up` starts Postgres (pgvector) on `localhost:5433` and Redis on `localhost:6380`, then migrates.
-The non-default ports avoid clashing with services installed on the host. To change them, set
-`TA_PG_PORT` / `TA_REDIS_PORT` for Compose and the matching URLs in `.env`.
+`make up` starts Postgres (pgvector) on `localhost:5433`, Redis on `localhost:6380` and Kafka on
+`localhost:9094`, then migrates. The non-default ports avoid clashing with services installed on the
+host. To change them, set `TA_PG_PORT` / `TA_REDIS_PORT` / `TA_KAFKA_PORT` for Compose and the
+matching addresses in `.env`.
 
-`make stack` runs the API in a container too. `make help` lists every target.
+`make stack` runs the API and the workers in containers too. `make help` lists every target.
 
 ## Loading job data
 
@@ -127,6 +130,31 @@ On one machine with 20K jobs, a hit takes 2 ms against 10 ms for a miss (p50), a
 2,256 requests a second if every one hits, against 385 without the cache
 ([details](loadtest/reports/m3-cache.md)). Throughput under realistic traffic has not been measured.
 
+### Events
+
+Every change to a job, profile or application is written to an outbox in the same transaction, then
+published to Kafka by the relay ([ADR 0005](docs/adr/0005-event-pipeline.md)). Three consumers read
+it:
+
+| Consumer | Does |
+|----------|------|
+| analytics | counts events per day in `analytics_daily`, each event once (searches too) |
+| notification | calls the Lambda in [lambdas/notify](lambdas/notify/handler.py) for each application |
+| cache-invalidator | bumps cache versions, in case the API could not; at most one job bump per 30 s |
+
+Messages that cannot be handled go to a dead-letter topic:
+
+```bash
+make dlq-replay GROUP=analytics TOPIC=talent.job.v1 DRY=1   # list them
+make dlq-replay GROUP=analytics TOPIC=talent.job.v1         # send them back
+```
+
+Without `TA_NOTIFY_LAMBDA` the notification consumer only logs, so nothing is sent from your machine.
+The function is tested against moto's fakes of DynamoDB and SES and has not been run on AWS.
+
+`make chaos` kills real worker processes at six points and checks that nothing is counted twice or
+lost ([report](loadtest/reports/m4-chaos.md)); `make test` runs one small round of it.
+
 ## Evaluation and benchmarks
 
 ```bash
@@ -146,6 +174,8 @@ app/
   core/         settings, logging, middleware, auth, errors, metrics
   db/           engine, table definitions, queries
   cache/        match cache: versioned keys, single flight, circuit breaker
+  events/       event schemas, outbox, relay, Kafka setup, search events, dead-letter replay
+  workers/      the analytics, notification and cache-invalidator consumers
   embeddings/   pinned model spec, ONNX encoder, embedding text
   matching/     skill vocabulary and extraction, recall, rerank
   evaluation/   relevance metrics and the committed evaluation data
@@ -154,8 +184,10 @@ config/         job_sources.toml: which company boards to sync
 migrations/     Alembic (0001 pgvector, 0002 core tables, 0003 event tables, 0004 job sources)
 eval/           profiles, grading rubric, grades, chosen settings, report
 loadtest/       benchmark reports
-scripts/        fetch_model, ingest, sync_jobs, schedule, daily_sync, dev_token, evaluate, bench
-tests/          unit (no services) and integration (Postgres, Redis, the model)
+lambdas/        notify: the function that sends the email
+scripts/        fetch_model, ingest, sync_jobs, schedule, daily_sync, dev_token, evaluate, bench,
+                replay_dlq
+tests/          unit (no services), integration (Postgres, Redis, Kafka, the model), chaos
 deploy/         Compose
 docs/           milestone guides (Chinese) and architecture decision records
 ```

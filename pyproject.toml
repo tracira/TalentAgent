@@ -5,8 +5,10 @@ description = "Semantic job matching engine"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "aiokafka>=0.15.0",
     "alembic>=1.16",
     "asyncpg>=0.30",
+    "boto3>=1.45.8",
     "fastapi>=0.115",
     "httpx>=0.28",
     "numpy>=2.1",
@@ -25,6 +27,8 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "aws-lambda-powertools>=3.42.2",
+    "moto[dynamodb,ses]>=5.2.7",
     "mypy>=1.13",
     "pytest>=8.3",
     "pytest-asyncio>=0.25",
@@ -51,11 +55,20 @@ strict = true
 explicit_package_bases = true
 mypy_path = "."
 plugins = ["pydantic.mypy"]
-files = ["app", "tests", "migrations", "scripts"]
+files = ["app", "tests", "migrations", "scripts", "lambdas"]
 
 [[tool.mypy.overrides]]
 # These packages ship no type information.
-module = ["ahocorasick", "asyncpg", "onnxruntime.*", "pgvector.*"]
+module = [
+    "ahocorasick",
+    "aiokafka.*",
+    "asyncpg",
+    "boto3",
+    "botocore.*",
+    "moto",
+    "onnxruntime.*",
+    "pgvector.*",
+]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
@@ -64,4 +77,4 @@ pythonpath = ["."]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 addopts = "--strict-markers"
-markers = ["integration: needs real Postgres and Redis"]
+markers = ["integration: needs real Postgres, Redis and Kafka"]
