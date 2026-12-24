@@ -201,4 +201,4 @@ curl -s -X DELETE localhost:8000/v1/candidates/$ID -H "Authorization: Bearer $TO
 
 ## 下一步：M5
 
-看板、告警、安全扫描和 runbook：让"事件积压了""死信来了"不用翻日志就能知道。
+看板、告警、安全扫描和 runbook：让"事件积压了""死信来了"不用翻日志就能知道。读法见 [M5 导读](M5_GUIDE.md)。

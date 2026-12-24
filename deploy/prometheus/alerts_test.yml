@@ -1,0 +1,161 @@
+# Each case feeds series to the rules and lists exactly which alerts are firing, and when.
+rule_files:
+  - alerts.yml
+
+evaluation_interval: 30s
+
+tests:
+  - name: slow matches
+    interval: 30s
+    input_series:
+      # Of every 100 requests, 80 finish within 100 ms: the 95th is far slower.
+      - series: 'http_request_duration_seconds_bucket{route="/v1/candidates/{candidate_id}/matches", le="0.045"}'
+        values: "0+50x30"
+      - series: 'http_request_duration_seconds_bucket{route="/v1/candidates/{candidate_id}/matches", le="0.1"}'
+        values: "0+80x30"
+      - series: 'http_request_duration_seconds_bucket{route="/v1/candidates/{candidate_id}/matches", le="0.25"}'
+        values: "0+100x30"
+      - series: 'http_request_duration_seconds_bucket{route="/v1/candidates/{candidate_id}/matches", le="+Inf"}'
+        values: "0+100x30"
+    promql_expr_test:
+      - expr: ALERTS{alertstate="firing"}
+        eval_time: 4m
+        exp_samples: []
+      - expr: ALERTS{alertstate="firing"}
+        eval_time: 8m
+        exp_samples:
+          - labels: 'ALERTS{alertname="MatchLatencyHigh", alertstate="firing", severity="page"}'
+            value: 1
+
+  - name: fast matches, slow writes
+    interval: 30s
+    input_series:
+      - series: 'http_request_duration_seconds_bucket{route="/v1/candidates/{candidate_id}/matches", le="0.045"}'
+        values: "0+99x30"
+      - series: 'http_request_duration_seconds_bucket{route="/v1/candidates/{candidate_id}/matches", le="0.1"}'
+        values: "0+100x30"
+      - series: 'http_request_duration_seconds_bucket{route="/v1/candidates/{candidate_id}/matches", le="+Inf"}'
+        values: "0+100x30"
+      - series: 'http_request_duration_seconds_bucket{route="/v1/jobs", le="0.1"}'
+        values: "0x30"
+      - series: 'http_request_duration_seconds_bucket{route="/v1/jobs", le="+Inf"}'
+        values: "0+10x30"
+    promql_expr_test:
+      - expr: ALERTS{alertstate="firing"}
+        eval_time: 10m
+        exp_samples: []
+
+  - name: two requests in a hundred fail
+    interval: 30s
+    input_series:
+      - series: 'http_request_duration_seconds_count{job="api", route="/v1/applications", status="201"}'
+        values: "0+98x30"
+      - series: 'http_request_duration_seconds_count{job="api", route="/v1/applications", status="503"}'
+        values: "0+2x30"
+    promql_expr_test:
+      - expr: ALERTS{alertstate="firing"}
+        eval_time: 4m
+        exp_samples: []
+      - expr: ALERTS{alertstate="firing"}
+        eval_time: 8m
+        exp_samples:
+          - labels: 'ALERTS{alertname="ErrorRateHigh", alertstate="firing", severity="page"}'
+            value: 1
+
+  - name: rare failures and failing health checks are not an error rate
+    interval: 30s
+    input_series:
+      - series: 'http_request_duration_seconds_count{job="api", route="/v1/applications", status="201"}'
+        values: "0+999x30"
+      - series: 'http_request_duration_seconds_count{job="api", route="/v1/applications", status="500"}'
+        values: "0+1x30"
+      - series: 'http_request_duration_seconds_count{job="api", route="/readyz", status="503"}'
+        values: "0+500x30"
+    promql_expr_test:
+      - expr: ALERTS{alertstate="firing"}
+        eval_time: 10m
+        exp_samples: []
+
+  - name: nothing is being published
+    interval: 30s
+    input_series:
+      - series: 'outbox_oldest_unpublished_age_seconds{job="relay"}'
+        values: "0 0 30 60 90 120 150 180"
+    promql_expr_test:
+      - expr: ALERTS{alertstate="firing"}
+        eval_time: 1m30s
+        exp_samples: []
+      - expr: ALERTS{alertstate="firing"}
+        eval_time: 3m
+        exp_samples:
+          - labels: 'ALERTS{alertname="OutboxBacklog", alertstate="firing", job="relay", severity="page"}'
+            value: 1
+
+  - name: a consumer falls behind
+    interval: 30s
+    input_series:
+      - series: 'kafka_consumergroup_lag{consumergroup="analytics", topic="talent.job.v1", partition="0"}'
+        values: "0+10x40"
+      - series: 'kafka_consumergroup_lag{consumergroup="analytics", topic="talent.job.v1", partition="1"}'
+        values: "0+10x40"
+    promql_expr_test:
+      - expr: ALERTS{alertstate="firing"}
+        eval_time: 9m
+        exp_samples: []
+      - expr: ALERTS{alertstate="firing"}
+        eval_time: 13m
+        exp_samples:
+          - labels: 'ALERTS{alertname="ConsumerLagGrowing", alertstate="firing", consumergroup="analytics", severity="page"}'
+            value: 1
+
+  - name: a backlog that drains, a flat one, and a replay group are not falling behind
+    interval: 30s
+    input_series:
+      - series: 'kafka_consumergroup_lag{consumergroup="analytics", topic="talent.job.v1", partition="0"}'
+        values: "0 5000-100x39"
+      - series: 'kafka_consumergroup_lag{consumergroup="notification", topic="talent.application.v1", partition="0"}'
+        values: "500x40"
+      - series: 'kafka_consumergroup_lag{consumergroup="replay.analytics", topic="talent.job.v1.analytics.dlq", partition="0"}'
+        values: "0+10x40"
+    promql_expr_test:
+      - expr: ALERTS{alertstate="firing"}
+        eval_time: 18m
+        exp_samples: []
+
+  - name: a message is dead-lettered
+    interval: 30s
+    input_series:
+      - series: 'kafka_topic_partition_current_offset{topic="talent.job.v1.analytics.dlq", partition="0"}'
+        values: "0x9 1x30"
+      - series: 'kafka_topic_partition_current_offset{topic="talent.job.v1", partition="0"}'
+        values: "0+50x40"
+    promql_expr_test:
+      - expr: ALERTS{alertstate="firing"}
+        eval_time: 4m
+        exp_samples: []
+      - expr: ALERTS{alertstate="firing"}
+        eval_time: 6m
+        exp_samples:
+          - labels: 'ALERTS{alertname="DeadLetters", alertstate="firing", topic="talent.job.v1.analytics.dlq", severity="ticket"}'
+            value: 1
+      # Old dead letters do not alert forever.
+      - expr: ALERTS{alertstate="firing"}
+        eval_time: 15m
+        exp_samples: []
+
+  - name: a process is gone
+    interval: 30s
+    input_series:
+      - series: 'up{job="relay", instance="relay:9100"}'
+        values: "1x3 0x20"
+      - series: 'up{job="api", instance="api:8000"}'
+        values: "1x24"
+    promql_expr_test:
+      - expr: ALERTS{alertstate="firing"}
+        eval_time: 2m30s
+        exp_samples: []
+      - expr: ALERTS{alertstate="firing"}
+        eval_time: 5m
+        exp_samples:
+          - labels: 'ALERTS{alertname="TargetDown", alertstate="firing", job="relay", instance="relay:9100", severity="page"}'
+            value: 1

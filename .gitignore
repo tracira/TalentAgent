@@ -18,3 +18,7 @@ data/
 
 .DS_Store
 models/
+
+# Temporary files of `make audit` and `make scan`.
+.scan/
+data/backups/

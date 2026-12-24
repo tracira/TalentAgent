@@ -2,10 +2,11 @@
 
 Semantic job matching engine.
 
-**Status: M4 (event pipeline).** A daily sync from public job boards fills the job table, and an
-authenticated API matches candidate profiles against it, caching results in Redis. Changes are
+**Status: M5 (observability and hardening).** A daily sync from public job boards fills the job table,
+and an authenticated API matches candidate profiles against it, caching results in Redis. Changes are
 published through an outbox to Kafka, where consumers count them, send a notification and invalidate
-the cache. It runs on one machine; nothing is deployed to AWS yet.
+the cache. Prometheus watches all of it, with alerts, runbooks and Grafana dashboards. It runs on one
+machine; nothing is deployed to AWS yet.
 
 The relevance goal is **not met yet**: on 30 held-out profiles the served ranking scores NDCG@10 0.556
 against 0.473 for keyword search, but the 95% interval of the difference includes zero. Grades are
@@ -32,7 +33,8 @@ make workers  # in another terminal: the outbox relay and the consumers
 host. To change them, set `TA_PG_PORT` / `TA_REDIS_PORT` / `TA_KAFKA_PORT` for Compose and the
 matching addresses in `.env`.
 
-`make stack` runs the API and the workers in containers too. `make help` lists every target.
+`make stack` runs everything in containers: the API, the workers, Prometheus on `localhost:9090` and
+Grafana on `localhost:3000`. `make help` lists every target.
 
 ## Loading job data
 
@@ -155,6 +157,32 @@ The function is tested against moto's fakes of DynamoDB and SES and has not been
 `make chaos` kills real worker processes at six points and checks that nothing is counted twice or
 lost ([report](loadtest/reports/m4-chaos.md)); `make test` runs one small round of it.
 
+### Alerts and dashboards
+
+With `make stack`, Grafana shows three dashboards (API, cache, event pipeline) without a login, and
+Prometheus evaluates six alerts, each with a [runbook](docs/runbooks/README.md):
+
+| Alert | Fires when |
+|-------|------------|
+| `MatchLatencyHigh` | p95 of the match endpoint over 100 ms for 5 minutes |
+| `ErrorRateHigh` | more than 1% of requests 5xx for 5 minutes |
+| `OutboxBacklog` | an event has waited over 60 s to be published |
+| `ConsumerLagGrowing` | a consumer's lag has kept rising for 10 minutes |
+| `DeadLetters` | anything new in a dead-letter topic |
+| `TargetDown` | a process cannot be scraped |
+
+Alerts are shown, not sent: there is no Alertmanager. `make drill` breaks a throwaway copy of the
+stack and records how long each alert takes ([report](loadtest/reports/m5-alerts.md));
+`make alerts-test` checks the rules without breaking anything. See
+[ADR 0006](docs/adr/0006-observability-and-hardening.md).
+
+### Checks
+
+CI runs lint, types, tests with a coverage floor, reversible migrations, the alert rule tests,
+`pip-audit`, a Trivy secret scan, and builds and scans the image. The full fault matrix runs nightly.
+`make audit` and `make scan` do the scans locally. The containers run as a non-root user with a
+read-only file system and no Linux capabilities.
+
 ## Evaluation and benchmarks
 
 ```bash
@@ -186,8 +214,8 @@ eval/           profiles, grading rubric, grades, chosen settings, report
 loadtest/       benchmark reports
 lambdas/        notify: the function that sends the email
 scripts/        fetch_model, ingest, sync_jobs, schedule, daily_sync, dev_token, evaluate, bench,
-                replay_dlq
+                replay_dlq, drill
 tests/          unit (no services), integration (Postgres, Redis, Kafka, the model), chaos
-deploy/         Compose
-docs/           milestone guides (Chinese) and architecture decision records
+deploy/         Compose, Prometheus rules and Grafana dashboards
+docs/           milestone guides (Chinese), architecture decision records and runbooks
 ```

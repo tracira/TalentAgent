@@ -22,6 +22,7 @@ from prometheus_client import (
 )
 from sqlalchemy import event
 from sqlalchemy.ext.asyncio import AsyncEngine
+from sqlalchemy.pool import ConnectionPoolEntry
 
 # 0.045 is the latency target of the match endpoint, so it is a bucket edge.
 _BUCKETS = (0.001, 0.002, 0.003, 0.005, 0.0075, 0.01, 0.015, 0.025, 0.045, 0.1, 0.25, 0.5, 1, 2.5)
@@ -82,11 +83,16 @@ def stage(name: str) -> Iterator[None]:
 
 
 def track_pool(engine: AsyncEngine) -> None:
-    def checked_out(*_: Any) -> None:
-        DB_POOL_IN_USE.inc()
+    # A connection that cannot be reopened is checked in without ever having been checked out, so
+    # each pool record remembers whether it was counted.
+    def checked_out(_connection: Any, record: ConnectionPoolEntry, _proxy: Any) -> None:
+        if record.record_info is not None:
+            record.record_info["counted"] = True
+            DB_POOL_IN_USE.inc()
 
-    def checked_in(*_: Any) -> None:
-        DB_POOL_IN_USE.dec()
+    def checked_in(_connection: Any, record: ConnectionPoolEntry) -> None:
+        if record.record_info is not None and record.record_info.pop("counted", False):
+            DB_POOL_IN_USE.dec()
 
     event.listen(engine.sync_engine, "checkout", checked_out)
     event.listen(engine.sync_engine, "checkin", checked_in)

@@ -13,6 +13,9 @@ concurrency:
 
 env:
   TA_ENVIRONMENT: ci
+  PROMETHEUS_IMAGE: prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+  # Pinned by digest: releases of this scanner have been tampered with before.
+  TRIVY_IMAGE: aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
 
 jobs:
   lint:
@@ -29,6 +32,16 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run mypy
       - run: uv run pytest -m "not integration"
+      - name: Alert rules and their tests
+        run: >-
+          docker run --rm --network none -v "$PWD/deploy/prometheus:/p:ro" --entrypoint sh "$PROMETHEUS_IMAGE"
+          -c 'cd /p && promtool check config prometheus.yml && promtool test rules alerts_test.yml'
+      - name: Compose file
+        run: docker compose -f deploy/compose.yaml --profile app config --quiet
+      - name: Known vulnerabilities in the locked dependencies
+        run: |
+          uv export --frozen --no-emit-project --quiet -o "$RUNNER_TEMP/requirements.txt"
+          uvx --from pip-audit==2.10.1 pip-audit -r "$RUNNER_TEMP/requirements.txt" --disable-pip --require-hashes
 
   integration:
     runs-on: ubuntu-latest
@@ -97,7 +110,8 @@ jobs:
           key: model-${{ hashFiles('app/embeddings/spec.py') }}
       - name: Embedding model (checksum-verified; cached)
         run: uv run python -I scripts/fetch_model.py
-      - run: uv run pytest -m integration
+      # Everything, so that coverage counts the unit tests too.
+      - run: uv run pytest --cov --cov-report=term
         env:
           TA_REQUIRE_MODEL: "1"
 
@@ -106,6 +120,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: No secrets in the repository
+        run: docker run --rm -v "$PWD:/src:ro" "$TRIVY_IMAGE" fs --scanners secret --exit-code 1 /src
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: models
@@ -113,3 +129,9 @@ jobs:
       - name: Embedding model, copied into the image
         run: python3 -I scripts/fetch_model.py
       - run: docker build -t talentagent:${{ github.sha }} .
+      # The scanner gets a copy of the image, not the Docker socket.
+      - name: Scan the image
+        run: |
+          docker save talentagent:${{ github.sha }} -o "$RUNNER_TEMP/image.tar"
+          docker run --rm -v "$RUNNER_TEMP/image.tar:/image.tar:ro" "$TRIVY_IMAGE" image --input /image.tar \
+            --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1

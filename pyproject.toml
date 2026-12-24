@@ -32,6 +32,7 @@ dev = [
     "mypy>=1.13",
     "pytest>=8.3",
     "pytest-asyncio>=0.25",
+    "pytest-cov>=7.1.0",
     "ruff>=0.8",
 ]
 
@@ -70,6 +71,17 @@ module = [
     "pgvector.*",
 ]
 ignore_missing_imports = true
+
+[tool.coverage.run]
+source = ["app", "lambdas"]
+# SQLAlchemy's async layer switches greenlets; without this, lines after an await look unrun.
+concurrency = ["greenlet", "thread"]
+
+[tool.coverage.report]
+# The floor for the parts that serve requests and handle events.
+include = ["app/api/*", "app/cache/*", "app/events/*", "app/matching/*", "app/workers/*"]
+fail_under = 80
+skip_covered = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

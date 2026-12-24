@@ -1,0 +1,67 @@
+# Tested by alerts_test.yml: `make alerts-test`.
+groups:
+  - name: talentagent
+    rules:
+      # Replay groups only run by hand, so their lag says nothing about health.
+      - record: group:kafka_consumergroup_lag:sum
+        expr: sum by (consumergroup) (kafka_consumergroup_lag{consumergroup!~"(.*[.])?replay[.].*"})
+
+      - alert: MatchLatencyHigh
+        expr: |
+          histogram_quantile(0.95, sum by (le) (rate(
+            http_request_duration_seconds_bucket{route="/v1/candidates/{candidate_id}/matches"}[2m]
+          ))) > 0.1
+        for: 5m
+        labels: { severity: page }
+        annotations:
+          summary: "p95 of the match endpoint has been over 100 ms for 5 minutes"
+          runbook: docs/runbooks/latency.md
+
+      # Health checks are left out: they are frequent, and would dilute or inflate the ratio.
+      - alert: ErrorRateHigh
+        expr: |
+          sum(rate(http_request_duration_seconds_count{status=~"5..", route!~"/livez|/readyz|/metrics"}[2m]))
+          /
+          sum(rate(http_request_duration_seconds_count{route!~"/livez|/readyz|/metrics"}[2m]))
+          > 0.01
+        for: 5m
+        labels: { severity: page }
+        annotations:
+          summary: "more than 1% of requests have failed with a 5xx for 5 minutes"
+          runbook: docs/runbooks/errors.md
+
+      # Every process exports the gauge; only the relay's means anything.
+      - alert: OutboxBacklog
+        expr: outbox_oldest_unpublished_age_seconds{job="relay"} > 60
+        for: 30s
+        labels: { severity: page }
+        annotations:
+          summary: "an event has waited over a minute to be published"
+          runbook: docs/runbooks/outbox-backlog.md
+
+      # Growing, not merely large: a bulk import makes a backlog that then drains. A consumer
+      # that stops while nothing new arrives is caught by TargetDown instead.
+      - alert: ConsumerLagGrowing
+        expr: delta(group:kafka_consumergroup_lag:sum[2m]) > 0 and group:kafka_consumergroup_lag:sum > 10
+        for: 10m
+        labels: { severity: page }
+        annotations:
+          summary: "{{ $labels.consumergroup }} has been falling behind for 10 minutes"
+          runbook: docs/runbooks/consumer-lag.md
+
+      # Read from the topics themselves, so a consumer that restarts cannot lose the fact.
+      - alert: DeadLetters
+        expr: sum by (topic) (delta(kafka_topic_partition_current_offset{topic=~".+[.]dlq"}[5m])) > 0
+        labels: { severity: ticket }
+        annotations:
+          summary: "new messages in {{ $labels.topic }}"
+          runbook: docs/runbooks/dead-letters.md
+
+      # Without this, a dead process takes its own metrics with it and nothing else fires.
+      - alert: TargetDown
+        expr: up == 0
+        for: 1m
+        labels: { severity: page }
+        annotations:
+          summary: "{{ $labels.job }} cannot be scraped"
+          runbook: docs/runbooks/target-down.md

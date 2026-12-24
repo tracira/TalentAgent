@@ -1,0 +1,38 @@
+[
+  {
+    "alert": "DeadLetters",
+    "broken": "published an unreadable message",
+    "fired_after_s": 15,
+    "cleared_after_s": null
+  },
+  {
+    "alert": "TargetDown",
+    "broken": "stopped the analytics consumer",
+    "fired_after_s": 80,
+    "cleared_after_s": null
+  },
+  {
+    "alert": "ConsumerLagGrowing",
+    "broken": "kept publishing while it was stopped",
+    "fired_after_s": 626,
+    "cleared_after_s": 30
+  },
+  {
+    "alert": "MatchLatencyHigh",
+    "broken": "limited the API to 0.05 CPU under load",
+    "fired_after_s": 330,
+    "cleared_after_s": 115
+  },
+  {
+    "alert": "ErrorRateHigh",
+    "broken": "paused Postgres under load",
+    "fired_after_s": 400,
+    "cleared_after_s": 130
+  },
+  {
+    "alert": "OutboxBacklog",
+    "broken": "paused Kafka while jobs were edited",
+    "fired_after_s": 110,
+    "cleared_after_s": 25
+  }
+]

@@ -2,6 +2,9 @@ from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 
 from app.core.config import Settings
 
+# How much longer than the server's statement_timeout the client waits for an answer.
+CLIENT_GRACE_S = 2
+
 
 def create_engine(settings: Settings, *, statement_timeout_ms: int | None = None) -> AsyncEngine:
     """The API uses the configured timeout; batch jobs pass a longer one."""
@@ -16,6 +19,8 @@ def create_engine(settings: Settings, *, statement_timeout_ms: int | None = None
         hide_parameters=True,
         connect_args={
             "timeout": 2,
+            # For a server that has stopped answering, which cannot enforce its own timeout.
+            "command_timeout": timeout_ms / 1000 + CLIENT_GRACE_S,
             "server_settings": {"statement_timeout": str(timeout_ms)},
         },
     )
