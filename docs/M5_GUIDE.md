@@ -170,4 +170,4 @@ make alerts-test
 
 ## 下一步：M6
 
-部署到 AWS（Terraform、EC2、Lambda）和压测，把简历里的延迟和吞吐数字做实。
+部署到 AWS（Terraform、EC2、Lambda）和压测，把简历里的延迟和吞吐数字做实。读法见 [M6 导读](M6_GUIDE.md)。

@@ -113,10 +113,6 @@ class MatchCache:
         """Call after the change is committed."""
         await self._bump(keys.candidate_version_key(self._prefix, candidate_id))
 
-    async def invalidate_corpus(self) -> None:
-        """Call after a job change is committed."""
-        await self._bump(keys.corpus_version_key(self._prefix))
-
     async def _current_key(self, candidate_id: UUID, params: str) -> str:
         for pending in list(self._pending):
             await self._redis.incr(pending)

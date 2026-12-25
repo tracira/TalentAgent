@@ -101,6 +101,13 @@ was stopped before. A run missed while the Mac slept happens when it wakes; a ru
 powered off is skipped, and the next one catches up. The log is `~/Library/Logs/TalentAgent-sync.log`;
 a failed run also raises a macOS notification.
 
+## Deploying
+
+Terraform for one EC2 instance and a load generator, a production Compose file with TLS, and k6
+tests with a script that judges the latency and throughput goals
+([runbook](docs/runbooks/deploy.md), [ADR 0007](docs/adr/0007-deployment-and-load-testing.md)).
+**None of it has been run on AWS yet**, so there are no deployed numbers.
+
 ## API
 
 Every `/v1` request needs a bearer token (JWT, HS256). `make run` writes a random `TA_JWT_SECRET` to
@@ -123,8 +130,9 @@ Errors are `application/problem+json` (RFC 9457). A candidate that belongs to so
 ### Caching
 
 Match results are cached in Redis for up to five minutes, under keys that carry a version of the
-profile and of the job table, so a change is visible on the next read
-([ADR 0004](docs/adr/0004-versioned-match-cache.md)). The `X-Cache` header says `hit`, `miss` or
+profile and of the job table ([ADR 0004](docs/adr/0004-versioned-match-cache.md)). A change to a
+profile is visible on the next read; a job change within 30 seconds, because the cache-invalidator
+applies job changes at most once per window, so that frequent edits do not empty the cache. The `X-Cache` header says `hit`, `miss` or
 `bypass` (cache off or Redis unreachable; the request is answered from Postgres). Set
 `TA_CACHE_ENABLED=false` to turn it off.
 
@@ -142,7 +150,7 @@ it:
 |----------|------|
 | analytics | counts events per day in `analytics_daily`, each event once (searches too) |
 | notification | calls the Lambda in [lambdas/notify](lambdas/notify/handler.py) for each application |
-| cache-invalidator | bumps cache versions, in case the API could not; at most one job bump per 30 s |
+| cache-invalidator | invalidates cached matches: job changes at most once per 30 s, and profile changes again in case the API could not |
 
 Messages that cannot be handled go to a dead-letter topic:
 

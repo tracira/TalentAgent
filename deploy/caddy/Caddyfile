@@ -1,0 +1,15 @@
+{
+	admin off
+	https_port 8443
+	auto_https disable_redirects
+	# A client that connects to an IP address sends no server name.
+	default_sni {$TA_SITE_ADDRESS}
+}
+
+{$TA_SITE_ADDRESS} {
+	# Signed by Caddy's own authority: there is no domain name, so clients must be told to accept it.
+	tls internal
+	# Metrics are for Prometheus, inside the network.
+	respond /metrics 404
+	reverse_proxy api:8000
+}

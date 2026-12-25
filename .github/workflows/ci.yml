@@ -16,6 +16,7 @@ env:
   PROMETHEUS_IMAGE: prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
   # Pinned by digest: releases of this scanner have been tampered with before.
   TRIVY_IMAGE: aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+  TERRAFORM_IMAGE: hashicorp/terraform:1.17.3@sha256:6d6999dfef9c3b8c2e2b34bd13cd8c5f856b17565933d505c62add4893891a0f
 
 jobs:
   lint:
@@ -37,7 +38,14 @@ jobs:
           docker run --rm --network none -v "$PWD/deploy/prometheus:/p:ro" --entrypoint sh "$PROMETHEUS_IMAGE"
           -c 'cd /p && promtool check config prometheus.yml && promtool test rules alerts_test.yml'
       - name: Compose file
-        run: docker compose -f deploy/compose.yaml --profile app config --quiet
+        run: |
+          docker compose -f deploy/compose.yaml --profile app config --quiet
+          POSTGRES_PASSWORD=ci docker compose -f deploy/compose.yaml -f deploy/compose.prod.yaml --profile app config --quiet
+      - name: Terraform (mocked providers, no account)
+        run: |
+          for command in "fmt -check -recursive" "init -backend=false -input=false" validate test; do
+            docker run --rm -v "$PWD/deploy/terraform:/tf" -w /tf "$TERRAFORM_IMAGE" $command
+          done
       - name: Known vulnerabilities in the locked dependencies
         run: |
           uv export --frozen --no-emit-project --quiet -o "$RUNNER_TEMP/requirements.txt"

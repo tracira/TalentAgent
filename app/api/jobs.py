@@ -61,7 +61,6 @@ async def create_job(body: JobIn, _: AdminPrincipal, request: Request) -> JobOut
     async with state.engine.begin() as connection:
         row = await repo.insert_job(connection, records[0])
         await outbox.add(connection, [new_event(EventType.JOB_CREATED, job_id=row.id)])
-    await state.match_cache.invalidate_corpus()  # after the commit
     return _job_out(row, state.vocab)
 
 
@@ -97,5 +96,4 @@ async def update_job(job_id: int, body: JobPatch, _: AdminPrincipal, request: Re
                 closed = values["status"] == "closed"
                 kind = EventType.JOB_CLOSED if closed else EventType.JOB_REOPENED
             await outbox.add(connection, [new_event(kind, job_id=job_id)])
-    await state.match_cache.invalidate_corpus()
     return _job_out(row, state.vocab)

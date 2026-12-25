@@ -19,7 +19,8 @@ Prometheus is on <http://localhost:9090> (alerts under *Alerts*), Grafana on <ht
 | `TargetDown` | page | [a process is down](target-down.md) |
 
 Without an alert of their own: [Redis is down](redis-down.md), [Kafka is down](kafka-down.md),
-[rolling back a release](rollback.md), [backup and restore](backup-restore.md).
+[rolling back a release](rollback.md), [backup and restore](backup-restore.md),
+[deploying to AWS and load-testing](deploy.md).
 
 Alerts are only shown, not sent: there is no Alertmanager, and nobody is paged. `severity` says which
 of them would be.

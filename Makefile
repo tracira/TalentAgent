@@ -18,7 +18,7 @@ GROUP ?=
 TOPIC ?=
 DRY ?=
 
-.PHONY: help secret token install up stack down logs migrate model ingest-check ingest sync-check sync schedule-on schedule-off schedule-status schedule-run run workers dlq-replay chaos alerts-test drill audit scan testtest-unit lint fmt typecheck check
+.PHONY: help secret token install up stack down logs migrate model ingest-check ingest sync-check sync schedule-on schedule-off schedule-status schedule-run run workers dlq-replay chaos alerts-test drill audit scan lambda loadreport test test-unit lint fmt typecheck check
 
 help: ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -94,6 +94,14 @@ alerts-test: ## Check the alert rules and their tests (needs Docker)
 
 drill: model ## Break a throwaway stack and see every alert fire (about half an hour)
 	uv run python -I scripts/drill.py
+
+lambda: ## Collect the notify function and its dependencies into build/ for Terraform
+	uv pip install --target build/notify -r lambdas/notify/requirements.txt \
+		--python-platform x86_64-manylinux2014 --python-version 3.12 --only-binary=:all:
+	cp lambdas/notify/handler.py build/notify/
+
+loadreport: ## Write the load-test reports from the k6 results in loadtest/results
+	uv run python -I scripts/loadreport.py loadtest/results
 
 audit: ## Known vulnerabilities in the locked dependencies
 	@mkdir -p .scan

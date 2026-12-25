@@ -2,7 +2,8 @@
 
 The API keeps working. Changes are recorded in the outbox and published when the broker returns.
 **Search events are dropped** once their small queue fills, by design. Notifications and analytics
-are delayed, not lost.
+are delayed, not lost. Job edits show up in match results only when cached entries expire (five
+minutes at most); profile edits show at once.
 
 ## Fix
 

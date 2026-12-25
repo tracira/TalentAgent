@@ -21,10 +21,12 @@ differently starts cold.
 result, but files it under the old version, which nobody asks for again. This holds only while reads
 and writes go to one Postgres server; a read replica would need a new design.
 
-**3. The version is bumped after the commit, by the request that wrote.** Every successful `PUT` or
-`PATCH` bumps, even one that changed nothing, so retrying a write whose answer was lost repairs the
-cache. The sync and import scripts bump the corpus version after each run. M4 adds the outbox and an
-invalidator as a backstop, and coalesces job changes.
+**3. The version is bumped after the commit.** For a candidate, by the request that wrote: every
+successful `PUT` or `DELETE` bumps, even one that changed nothing, so retrying a write whose answer
+was lost repairs the cache; the invalidator of ADR 0005 is the backstop. For jobs, by the
+invalidator only, at most once per 30 s (changed in M6: the API used to bump on every job write,
+which made the coalescing useless). The sync and import scripts bump the corpus version after each
+run.
 
 **4. A bump that fails is kept and retried.** If Redis is unreachable during a write, the process
 remembers the bump and performs it before it next reads the cache. Without this, entries from before
@@ -63,9 +65,10 @@ at least 90%. No mixed traffic has been measured; that is M6, with a separate lo
 
 ## Consequences
 
-- A change to one's own profile is visible on the next read. So is a job change made through the API.
-- Any job change empties the cache for everyone. That is fine for a daily sync and rare admin edits;
-  frequent job writes would need the coalescing planned for M4.
+- A change to one's own profile is visible on the next read. A job change is visible within 30 s
+  while the pipeline is up, and at the latest when the entry expires (five minutes).
+- A job change empties the cache for everyone, but no more often than every 30 s.
+- Without the workers (`make run` alone) job changes wait for the entry to expire.
 - A job can stay listed after it closed if the bump was lost. Applying to it is still refused.
 - Writing to the database by hand does not invalidate anything.
 - A deleted profile's cached results (job list and skill names, not the profile text) become

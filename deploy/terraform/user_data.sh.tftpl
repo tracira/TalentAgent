@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# First boot of a talentagent instance (${role}). Output is in /var/log/cloud-init-output.log.
+set -euxo pipefail
+
+cat >/etc/talentagent.conf <<'EOF'
+AWS_REGION=${region}
+BACKUP_BUCKET=${backup_bucket}
+NOTIFY_LAMBDA=${notify_lambda}
+APP_ADDRESS=${app_address}
+EOF
+
+apt-get update
+DEBIAN_FRONTEND=noninteractive apt-get install -y docker.io docker-compose-v2 docker-buildx git
+snap install aws-cli --classic
+git clone ${repo_url} /opt/talentagent
+%{ if role == "app" ~}
+
+cat >/etc/systemd/system/talentagent-backup.service <<'EOF'
+[Unit]
+Description=Dump the database into the backup bucket
+[Service]
+Type=oneshot
+ExecStart=/opt/talentagent/deploy/aws/backup.sh
+EOF
+cat >/etc/systemd/system/talentagent-backup.timer <<'EOF'
+[Unit]
+Description=Daily database backup
+[Timer]
+OnCalendar=daily
+Persistent=true
+[Install]
+WantedBy=timers.target
+EOF
+systemctl daemon-reload
+systemctl enable --now talentagent-backup.timer
+%{ endif ~}
+%{ if auto_stop_hours > 0 ~}
+
+# A forgotten instance stops itself: it then costs only its disk.
+cat >/etc/systemd/system/talentagent-autostop.service <<'EOF'
+[Unit]
+Description=Stop this instance
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/shutdown -h now
+EOF
+cat >/etc/systemd/system/talentagent-autostop.timer <<'EOF'
+[Unit]
+Description=Stop this instance ${auto_stop_hours} hours after it boots
+[Timer]
+OnBootSec=${auto_stop_hours}h
+[Install]
+WantedBy=timers.target
+EOF
+systemctl daemon-reload
+systemctl enable --now talentagent-autostop.timer
+%{ endif ~}

@@ -22,3 +22,10 @@ models/
 # Temporary files of `make audit` and `make scan`.
 .scan/
 data/backups/
+
+# Load tests and deployment: what is generated, and what holds secrets.
+loadtest/data/
+loadtest/results/
+build/
+*.tfvars
+*.tfplan

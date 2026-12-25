@@ -96,6 +96,13 @@ async def change_profile(read: Reader, engine: AsyncEngine) -> None:
     assert response.status_code == 200, response.text
 
 
+async def invalidator_bumps(settings: Settings) -> None:
+    """Job changes do not invalidate at once: the cache-invalidator does, at most once per window.
+    It is not part of these tests, so this stands in for it, reaching Redis directly."""
+    direct = settings.model_copy(update={"redis_url": Settings().redis_url})
+    assert await bump_corpus_version(direct)
+
+
 async def close_backend_job(read: Reader, engine: AsyncEngine) -> None:
     response = await read.client.patch(
         f"/v1/jobs/{await job_id(engine, 'backend')}",
@@ -103,6 +110,7 @@ async def close_backend_job(read: Reader, engine: AsyncEngine) -> None:
         headers=auth(read.settings, "ops", admin=True),
     )
     assert response.status_code == 200, response.text
+    await invalidator_bumps(read.settings)
 
 
 async def add_job(read: Reader, engine: AsyncEngine) -> None:
@@ -116,6 +124,7 @@ async def add_job(read: Reader, engine: AsyncEngine) -> None:
         headers=auth(read.settings, "ops", admin=True),
     )
     assert response.status_code == 201, response.text
+    await invalidator_bumps(read.settings)
 
 
 async def delete_profile(read: Reader, engine: AsyncEngine) -> None:
@@ -340,7 +349,27 @@ async def test_a_stuck_redis_is_left_alone_once_the_breaker_opens(
     assert not breaker.is_open
 
 
-@pytest.mark.parametrize(("write", "is_fresh"), WRITES, ids=WRITE_IDS)
+async def test_a_job_write_alone_leaves_the_cache_as_it_is(
+    read: Reader, engine: AsyncEngine
+) -> None:
+    # Were every job write to empty the cache, one a second would leave hardly any hits.
+    before = await read()
+    response = await read.client.patch(
+        f"/v1/jobs/{await job_id(engine, 'backend')}",
+        json={"status": "closed"},
+        headers=auth(read.settings, "ops", admin=True),
+    )
+    assert response.status_code == 200, response.text
+
+    assert await read() == ("hit", before[1])
+
+
+# Only the writes the API invalidates itself; job changes wait for the invalidator.
+@pytest.mark.parametrize(
+    ("write", "is_fresh"),
+    [WRITES[0], WRITES[3]],
+    ids=[WRITE_IDS[0], WRITE_IDS[3]],
+)
 async def test_a_write_made_while_redis_was_away_is_not_hidden_when_it_returns(
     read: Reader,
     engine: AsyncEngine,

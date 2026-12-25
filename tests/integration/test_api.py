@@ -9,6 +9,7 @@ from httpx import ASGITransport, AsyncClient
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
+from app.cache.matches import bump_corpus_version
 from app.core.config import Settings
 from app.ingest.pipeline import ingest_jobs
 from app.main import create_app
@@ -248,6 +249,7 @@ async def test_admin_adds_edits_and_closes_a_job(
     closed = await client.patch(url, json={"status": "closed"}, headers=admin)
     assert closed.json()["status"] == "closed"
     assert (await stored())[2] is None  # the daily sync must not reopen it
+    assert await bump_corpus_version(settings)  # the cache-invalidator's part, within 30 s
     assert new["id"] not in [m["job_id"] for m in await matches(client, settings, candidate)]
 
 

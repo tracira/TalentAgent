@@ -47,8 +47,9 @@ does not drain the topic into the dead letters. `make dlq-replay` sends them bac
 **6. Job changes are coalesced.** The invalidator bumps the corpus version at most once per 30 s, so
 a bulk import does not hold the hit rate at zero. The first change does not wait; later ones are
 applied at the end of the window, and their offsets are committed only then. Candidate changes are
-not coalesced. The API still bumps directly after its commit: the event is the backstop for a crash
-in between, or for Redis being down.
+not coalesced, and the API also bumps them directly after its commit, so people see their own edits
+at once. The API does not bump for job changes (since M6): with a write a second, that emptied the
+cache every second whatever the invalidator did.
 
 **7. Email is at-least-once, and no more is claimed.** The Lambda records `event_id` in DynamoDB
 (Powertools) before calling SES. If it dies after SES accepted the mail and before the record is
