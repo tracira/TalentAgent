@@ -79,6 +79,9 @@ schedule-run: ## Run the scheduled job now
 run: secret ## Run the API on the host with reload (needs `make up` and `make model`)
 	uv run uvicorn app.main:create_app --factory --reload --port 8000
 
+assistant: secret ## Job-search web page on http://127.0.0.1:8080 (needs `make run` as well)
+	uv run uvicorn app.assistant.web:create_app --factory --reload --host 127.0.0.1 --port 8080
+
 workers: ## Run the outbox relay and the three consumers on the host (needs `make up`)
 	uv run python -m app.workers all
 

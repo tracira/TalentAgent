@@ -26,6 +26,10 @@ dependencies = [
 ]
 
 [dependency-groups]
+assistant = [
+    "anthropic>=2.25.0",
+    "langgraph>=1.3.6",
+]
 dev = [
     "aws-lambda-powertools>=3.42.2",
     "moto[dynamodb,ses]>=5.2.7",
@@ -38,6 +42,8 @@ dev = [
 
 [tool.uv]
 package = false
+# `assistant` is the local job-search page. The API image leaves it out (see Dockerfile).
+default-groups = ["dev", "assistant"]
 
 [tool.ruff]
 line-length = 100

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TalentAgent · job-search assistant</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>TalentAgent <span>job-search assistant</span></h1>
+  </header>
+
+  <main>
+    <aside class="panel">
+      <form id="profile-form">
+        <label for="profile">Your profile</label>
+        <textarea id="profile" rows="10" maxlength="20000" required
+          placeholder="Skills, experience and what you are looking for. For example: CS master's student. Python, Java, SQL, AWS. Built a REST service with FastAPI and PostgreSQL. Looking for a backend software engineering internship."></textarea>
+        <button type="submit" class="primary">Save and find jobs</button>
+      </form>
+      <div id="skills" hidden>
+        <h2>Skills found in your profile</h2>
+        <ul class="chips"></ul>
+      </div>
+      <form id="filter-form">
+        <h2>Filters</h2>
+        <label class="inline"><input type="checkbox" id="remote"> Remote only</label>
+        <label for="location">Location</label>
+        <input type="text" id="location" maxlength="200" placeholder="e.g. New York">
+        <label for="limit">Number of jobs</label>
+        <select id="limit">
+          <option>5</option>
+          <option selected>10</option>
+          <option>20</option>
+        </select>
+        <button type="submit">Refresh matches</button>
+      </form>
+    </aside>
+
+    <section class="chat" aria-label="Conversation">
+      <div id="log" role="log" aria-live="polite"></div>
+      <form id="composer">
+        <textarea id="message" rows="1" maxlength="20000" aria-label="Message" disabled
+          placeholder="Chat is off. Use your profile and the filters."></textarea>
+        <button type="submit" disabled>Send</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

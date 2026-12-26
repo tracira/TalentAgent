@@ -39,6 +39,28 @@ matching addresses in `.env`.
 `make stack` runs everything in containers: the API, the workers, Prometheus on `localhost:9090` and
 Grafana on `localhost:3000`. `make help` lists every target.
 
+## Job-search page
+
+A web page on top of the API: paste your background, see matching jobs and record where you
+applied, or ask for it in a chat. It is for your own machine only.
+
+```bash
+make run         # the API
+make assistant   # in another terminal: http://127.0.0.1:8080
+```
+
+The form, filters and buttons work on their own. The chat uses Claude, through LangGraph, and needs
+a sign-in. What you type, your profile and the jobs found are sent to Anthropic and billed to your
+account:
+
+```bash
+ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+```
+
+`TA_ASSISTANT_MODEL` picks the model (default `claude-opus-5-6`; `claude-haiku-5-5` costs far less).
+Saving the profile and recording an application wait for your Confirm, and nothing is ever sent to
+an employer. How it works: [docs/M7_GUIDE.md](docs/M7_GUIDE.md) (Chinese).
+
 ## Loading job data
 
 The jobs come from the Kaggle dataset
@@ -212,6 +234,7 @@ than 0.02.
 ```
 app/
   api/          routes and request/response schemas
+  assistant/    the job-search web page: a LangGraph chat loop that calls the API
   core/         settings, logging, middleware, auth, errors, metrics
   db/           engine, table definitions, queries
   cache/        match cache: versioned keys, single flight, circuit breaker
