@@ -148,6 +148,18 @@ async def test_writes_and_searches_are_counted_once_even_when_published_twice(
     assert await dead_letters(settings, APPLICATION_TOPIC, ANALYTICS) == []
 
 
+async def test_a_batch_counts_each_event_once_however_often_it_holds_it(
+    engine: AsyncEngine,
+) -> None:
+    first, second = job_event(1), job_event(2)
+    analytics = Analytics(engine)
+
+    await analytics.handle_many([first, second, first])
+    await analytics.handle_many([second, job_event(1)])  # one seen before, one new
+
+    assert await counts(engine) == {("job.updated", 1): 2, ("job.updated", 2): 1}
+
+
 async def _nothing_left(engine: AsyncEngine) -> bool:
     return await unpublished(engine) == 0
 
@@ -258,6 +270,45 @@ async def test_a_failing_handler_is_retried_and_only_then_dead_lettered(
 
     assert len(attempts) == min(failures + 1, RETRIES + 1)
     assert (len(given_up), len(await dead_letters(settings, JOB_TOPIC, ANALYTICS))) == (dead, dead)
+
+
+async def test_a_batch_that_fails_is_handled_one_by_one_to_find_the_bad_message(
+    settings: Settings,
+) -> None:
+    handled: set[int] = set()
+
+    async def handle(event: Event) -> None:
+        if event.payload.job_id == 2:
+            raise ValueError("this one")
+        handled.add(event.payload.job_id or 0)
+
+    async def handle_many(events: list[Event]) -> None:
+        if any(event.payload.job_id == 2 for event in events):
+            raise ValueError("somewhere in here")
+        handled.update(event.payload.job_id or 0 for event in events)
+
+    await publish(settings, JOB_TOPIC, *(job_event(n).encode() for n in (1, 2, 3)))
+    consumer, producer = create_consumer(settings, ANALYTICS), create_producer(settings)
+    await consumer.start()
+    await producer.start()
+    try:
+        letters = DeadLetters(producer, prefix=settings.kafka_topic_prefix, group=ANALYTICS)
+        worker = Worker(
+            consumer, letters, handle, group=ANALYTICS, handle_many=handle_many, backoff_s=0.001
+        )
+
+        async def done() -> bool:
+            await worker.step()
+            return await caught_up(settings, ANALYTICS)
+
+        await until(done)
+    finally:
+        await consumer.stop()
+        await producer.stop()
+
+    assert handled == {1, 3}
+    [letter] = await dead_letters(settings, JOB_TOPIC, ANALYTICS)
+    assert Event.model_validate_json(letter.value).payload.job_id == 2
 
 
 async def test_slow_handling_commits_in_slices_and_handles_everything_once(

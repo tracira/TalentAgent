@@ -27,8 +27,8 @@ server cannot slow the test down. The report script, not a person, decides wheth
 median of three runs, nothing dropped, and in the throughput test a rate counts only if every lower
 rate passed too.
 
-**6. Money is guarded three ways:** a budget that mails at half of $20, instances that stop
-themselves after eight hours, and `terraform destroy`.
+**6. Money is guarded three ways:** a budget that mails at half of $20 and at all of it, counting what
+is used before credits; instances that stop themselves after eight hours; and `terraform destroy`.
 
 **7. Job writes invalidate through the pipeline only.** Preparing the throughput test showed that
 the API bumped the cache on every job write, so the 30 s coalescing of ADR 0005 never had an effect:
@@ -56,10 +56,17 @@ invalidate at once.
 Shortened runs on a laptop, the stack on four of its cores. They are not results, and another
 machine will give other rates, but they show what to watch on AWS.
 
-- The highest stable rate was 400 requests a second with the cache off and 1,200 with it on (87% hits,
-  p95 24 ms): **three times, short of the goal of four.** The steps are coarse (400, then 600).
-- A job write a second empties the cache every 30 s. Each time, many requests miss at once: at 1,200
-  a second p95 stayed low but p99 was 244 ms. If the hit rate holds the goal back on AWS, serving the
-  old entry while computing the new one is the next thing to try.
-- With the cache off, 600 a second was already too many. Past the limit, requests waited two seconds
+- Highest stable rate, same steps, before and after batching the analytics consumer and reading the
+  cache in one round trip: **600 with the cache off both times; 1,200 then 1,600 with it on, so 2.0
+  times then 2.7, short of the goal of four.** At 1,200 a second p95 went from 32 to 14 ms. A first
+  run whose steps skipped 600 had said three times; it understated the uncached rate.
+- CPU per request at saturation: a cache hit 1.81 to 0.90 ms, a miss 6.04 to 5.26 ms.
+- A job write a second empties the cache every 30 s, and each time many requests miss at once.
+  Merging over 60 s raised the hit rate from about 89% to 94% and cut p99 at 1,600 from 635 to
+  113 ms, but 2,000 a second still failed, so the ratio did not move and the window stays 30 s.
+- The failure at 2,000 was a collapse, and
+  [ADR 0009](0009-serve-stale-while-refreshing.md) serves the old entry while computing the new one
+  because of it. Whether that reaches four times is not measured: the laptop ran out of memory during
+  the comparison.
+- Past the uncached limit, requests waited two seconds
   for Postgres and were answered 503, which is the intended way to fail.

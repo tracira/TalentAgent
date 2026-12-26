@@ -107,12 +107,27 @@ CI 里多了两项：生产 compose 配置检查、Terraform 测试。
 | 问题 | 影响 | 打算 |
 |------|------|------|
 | AWS 上没跑过 | Terraform 只用假 provider 测过，真 AWS 可能不接受 | 第一次 `apply` 时修 |
-| 本机演练吞吐是 3 倍（400 → 1200），目标 4 倍 | 简历的数字可能要改 | 以 AWS 实测为准 |
-| 缓存每 30 秒整体失效一次 | 1200 RPS 时 p95 是 24 ms，p99 到了 244 ms | 需要时做“先返回旧值，后台重算” |
+| 吞吐 4 倍还没确认 | 简历的数字可能要改 | 改缓存之前是 2.7 倍（600 → 1600）。改完后的三轮对比因为笔记本内存耗尽不能用，要在空闲的机器或 AWS 上重测 |
+| Redis 熔断后请求全压到数据库 | 压力大时连接池耗尽，服务可能恢复不过来 | 还没做：限制同时回源的请求数 |
 | 单台机器 | 机器坏了全停 | 作品项目可接受 |
 | 机器能读账号里所有 SSM 参数 | SSM 托管策略带来的 | 账号里只放这一个项目 |
 
 本机数字来自缩短版的测试，每档只跑 30 秒，不能当结果引用。
+
+## 之后的优化
+
+| 改了什么 | 看哪里 | 效果（笔记本上） |
+|----------|--------|------------------|
+| 统计消费者整批入库 | [consuming.py](../app/workers/consuming.py) 的 `_process_many`、[analytics.py](../app/workers/analytics.py) | 积压不再拖慢吞吐 |
+| 读缓存一次往返（Lua） | [matches.py](../app/cache/matches.py) 的 `_LOOKUP` | 命中一次的 CPU 1.81 → 0.90 ms（和上一项合计） |
+| 职位变动后先返回旧结果 | [matches.py](../app/cache/matches.py)、[ADR 0009](adr/0009-serve-stale-while-refreshing.md) | 2,000 RPS 从垮掉变成撑住（单次测试）；代价是职位改动最晚 60 秒可见 |
+| 排序看职级 | [seniority.py](../app/matching/seniority.py)、[ADR 0008](adr/0008-job-level-in-ranking.md) | 留出画像 NDCG@10 0.654 → 0.699 |
+
+读 `seniority.py` 时按这个顺序：`candidate_level` 从档案读级别，`job_level` 从职位名读级别，
+`seniority_gap` 算差几级；扣分发生在 [rerank.py](../app/matching/rerank.py) 的 `rerank`。
+
+读“先返回旧结果”时，从 [matches.py](../app/cache/matches.py) 的 `get` 看起：版本号对得上是 `hit`；
+对不上但结果不到 60 秒是 `stale`，先返回，同时 `_refresh` 在后台重算；更旧或没有才是 `miss`。
 
 ## 5. 动手验证
 

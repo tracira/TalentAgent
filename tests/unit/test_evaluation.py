@@ -57,4 +57,5 @@ def test_the_application_serves_the_configuration_chosen_on_dev() -> None:
 
     # The field default, so that a local TA_MATCH_ALPHA cannot make this pass or fail.
     assert Settings.model_fields["match_alpha"].default == config.alpha
+    assert Settings.model_fields["match_seniority_beta"].default == config.seniority_beta
     assert build_profile_text("profile", ["SQL"]) == chosen

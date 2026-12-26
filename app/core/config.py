@@ -38,6 +38,8 @@ class Settings(BaseSettings):
     # score = alpha * similarity + (1 - alpha) * skill overlap. Close to 1 because cosine
     # similarity varies far less than the overlap between the jobs being reordered.
     match_alpha: float = Field(0.97, ge=0, le=1)
+    # Taken off the score for each step between the candidate's level and the job's title.
+    match_seniority_beta: float = Field(0.04, ge=0, le=1)
     match_recall_size: int = Field(100, ge=10, le=1000)
     # 200, not 100: Recall@100 at 20K jobs is 0.93 at 100 and 0.98 at 200 (loadtest/reports).
     hnsw_ef_search: int = Field(200, ge=10, le=1000)
@@ -46,6 +48,9 @@ class Settings(BaseSettings):
     # Match results cached in Redis (docs/adr/0004). Off to measure the path without it.
     cache_enabled: bool = True
     cache_ttl_s: int = Field(300, ge=1, le=3600)  # the longest a result can be stale
+    # After jobs change, a result computed less than this long ago is still served while it is
+    # computed again, so a job change can take this long to show. 0 computes it first.
+    cache_stale_s: float = Field(60.0, ge=0, le=3600)
     cache_prefix: str = "ta"  # namespace, so two databases can share one Redis
 
     # The event pipeline (docs/adr/0005). An empty bootstrap stops the API sending search

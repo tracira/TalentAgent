@@ -48,6 +48,7 @@ def throughput(p95_by_rate: dict[int, float]) -> loadreport.Summary:
         metrics[f"http_reqs{{step:{rate}}}"] = {"values": {"count": rate * 120}}
         metrics[f"http_req_duration{{step:{rate}}}"] = {"values": {"p(95)": p95}}
         metrics[f"cache_hit{{step:{rate}}}"] = {"values": {"rate": 0.9}}
+        metrics[f"cache_stale{{step:{rate}}}"] = {"values": {"rate": 0.05}}
     return {"metrics": metrics}
 
 
@@ -95,6 +96,7 @@ def test_throughput_compares_the_cache_off_and_on(tmp_path: Path) -> None:
 
     assert report is not None
     assert "Cache off 300 RPS, cache on 1200 RPS: 4.0 times. **Met.**" in report
+    assert "| on | 1 | 1200 | 40.0 | 90.0% | 5.0% |" in report  # stale is not a hit
     assert "limit was" not in report
     assert "No env.json" in report
 

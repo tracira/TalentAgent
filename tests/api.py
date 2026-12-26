@@ -47,6 +47,7 @@ def settings_for(database_url: str) -> Settings:
         match_alpha=0.5,  # let skills outweigh the noise from FakeEncoder
         cache_prefix=f"test:{uuid4().hex}",  # each test starts with a cold cache
         kafka_bootstrap="",  # the pipeline tests turn it on
+        cache_stale_s=0,  # a job change shows at once; the tests of serving stale turn it on
     )
 
 

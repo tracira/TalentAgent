@@ -10,6 +10,9 @@ authentication and a way to tell whether the ranking is any good. The goal G1 is
 matching beats keyword search: NDCG@10 on held-out profiles above the full-text baseline, with a
 paired bootstrap 95% interval that does not cross zero. **G1 is not met** (decision 9).
 
+*Update 2026-12-25: met on 60 new profiles once the ranking read job levels
+([ADR 0008](0008-job-level-in-ranking.md)). LLM grades, so provisional.*
+
 ## Decisions
 
 **1. Two stages, with a small weight for skills.** HNSW returns the 100 nearest open jobs; they are
@@ -70,7 +73,7 @@ results is M3 (ADR 0004).
 
 ## Consequences
 
-- G1 stays open. Candidates for the next attempt, to be tried on dev and confirmed on new profiles:
+- G1 stays open (closed later by ADR 0008). Candidates for the next attempt, to be tried on dev and confirmed on new profiles:
   fusing full-text and vector recall, a larger embedding model, and removing company boilerplate
   before embedding and skill extraction.
 - The test set has been looked at. It was re-run once after `ef_search` changed (a recall decision);

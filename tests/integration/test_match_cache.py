@@ -4,7 +4,7 @@ and Redis going away."""
 import asyncio
 from collections.abc import AsyncIterator, Awaitable, Callable
 from typing import Any
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 import pytest
 from fastapi import FastAPI
@@ -434,3 +434,154 @@ async def test_scripts_can_invalidate_and_say_when_they_cannot() -> None:
 
     dead = settings.model_copy(update={"redis_url": "redis://127.0.0.1:1/0"})
     assert not await bump_corpus_version(dead)
+
+
+# --- serving stale after a job change -------------------------------------------------
+
+
+class Stale:
+    """A cache that serves stale for 60 s, on a clock the test moves."""
+
+    def __init__(self, cache: MatchCache, settings: Settings, redis: Any) -> None:
+        self.cache, self.settings, self.redis, self.now = cache, settings, redis, 1000.0
+
+    async def read(self, candidate: UUID, compute: "Computation") -> tuple[str, bytes]:
+        result = await self.cache.get(candidate, "alice", "p", compute)
+        return result.status, result.body
+
+    async def jobs_change(self) -> None:
+        assert await bump_corpus_version(self.settings)
+
+
+@pytest.fixture
+async def stale() -> AsyncIterator[Stale]:
+    settings = settings_for("unused")
+    redis = create_redis(settings)
+    cache = MatchCache(
+        redis,
+        ranker="r",
+        prefix=settings.cache_prefix,
+        ttl_s=300,
+        stale_s=60,
+        refresh_slots=1,
+        clock=lambda: state.now,
+    )
+    state = Stale(cache, settings, redis)
+    yield state
+    await cache.drain()
+    await purge_cache(settings)
+    await redis.aclose()
+
+
+def ready(body: bytes, *, fail: bool = False) -> Computation:
+    computation = Computation(body, fail=fail)
+    computation.release.set()
+    return computation
+
+
+async def test_a_stale_entry_is_served_while_it_is_computed_again(stale: Stale) -> None:
+    candidate = uuid4()
+    await stale.read(candidate, ready(b"old"))
+    await stale.jobs_change()
+    new = Computation(b"new")
+
+    # Several readers at once: all answered before the computation ends, which runs once.
+    answers = [await stale.read(candidate, new) for _ in range(3)]
+    assert answers == [("stale", b"old")] * 3
+    new.release.set()
+    await stale.cache.drain()
+
+    assert await stale.read(candidate, new) == ("hit", b"new")
+    assert new.calls == 1
+
+
+async def test_an_entry_too_old_to_serve_stale_is_computed_first(stale: Stale) -> None:
+    candidate = uuid4()
+    await stale.read(candidate, ready(b"old"))
+    stale.now += 60
+    assert await stale.read(candidate, ready(b"unused")) == ("hit", b"old")  # nothing changed
+
+    await stale.jobs_change()
+
+    assert await stale.read(candidate, ready(b"new")) == ("miss", b"new")
+
+
+async def test_a_candidate_change_is_never_served_stale(stale: Stale) -> None:
+    candidate = uuid4()
+    await stale.read(candidate, ready(b"old"))
+
+    await stale.cache.invalidate_candidate(candidate)
+
+    assert await stale.read(candidate, ready(b"new")) == ("miss", b"new")
+
+
+async def test_only_a_few_entries_are_refreshed_at_once(stale: Stale) -> None:
+    first, second = uuid4(), uuid4()
+    for candidate in (first, second):
+        await stale.read(candidate, ready(b"old"))
+    await stale.jobs_change()
+    slow, waiting = Computation(b"new"), ready(b"new")
+
+    assert await stale.read(first, slow) == ("stale", b"old")
+    await slow.started.wait()
+    assert await stale.read(second, waiting) == ("stale", b"old")  # the one slot is taken
+    slow.release.set()
+    await stale.cache.drain()
+    assert waiting.calls == 0
+
+    assert await stale.read(second, waiting) == ("stale", b"old")
+    await stale.cache.drain()
+    assert await stale.read(second, waiting) == ("hit", b"new")
+
+
+async def test_a_refresh_that_fails_is_tried_again(stale: Stale) -> None:
+    candidate = uuid4()
+    await stale.read(candidate, ready(b"old"))
+    await stale.jobs_change()
+
+    assert await stale.read(candidate, ready(b"", fail=True)) == ("stale", b"old")
+    await stale.cache.drain()
+    assert await stale.read(candidate, ready(b"new")) == ("stale", b"old")
+    await stale.cache.drain()
+
+    assert await stale.read(candidate, ready(b"unused")) == ("hit", b"new")
+
+
+async def test_a_refresh_leaves_an_entry_another_process_is_computing(stale: Stale) -> None:
+    candidate = uuid4()
+    await stale.read(candidate, ready(b"old"))
+    [key] = [k async for k in stale.redis.scan_iter(match=f"{stale.settings.cache_prefix}:match:*")]
+    await stale.jobs_change()
+    await stale.redis.set(f"{key.decode()}:1:lock", "theirs", px=2000)
+    ours = ready(b"new")
+
+    assert await stale.read(candidate, ours) == ("stale", b"old")
+    await stale.cache.drain()
+
+    assert ours.calls == 0
+
+
+async def test_a_job_closed_is_gone_one_read_later(
+    settings: Settings, engine: AsyncEngine, proxy: RedisProxy
+) -> None:
+    encoder = FakeEncoder()
+    await ingest_jobs(engine, JOBS, encoder, Vocabulary.load())
+    lenient = settings.model_copy(update={"cache_stale_s": 60.0})
+    app = create_app(lenient, encoder=encoder)
+    async with (
+        app.router.lifespan_context(app),
+        AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client,
+    ):
+        candidate = str(uuid4())
+        await put_profile(client, lenient, candidate)
+        read = Reader(client, lenient, candidate)
+        before = (await read())[1]
+
+        await close_backend_job(read, engine)
+
+        assert await read() == ("stale", before)
+        await app.state.match_cache.drain()
+        status, titles = await read()
+        assert (status, "Backend Engineer" in titles) == ("hit", False)
+        assert 'cache_requests_total{result="stale"}' in (await client.get("/metrics")).text
+    await purge_cache(lenient)

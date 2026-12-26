@@ -13,7 +13,7 @@
   "panels": [
     {
       "type": "stat",
-      "title": "Hit ratio, last 5 minutes",
+      "title": "Answered from the cache (hit or stale), last 5 minutes",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -25,7 +25,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum(rate(cache_requests_total{result=\"hit\"}[5m])) / sum(rate(cache_requests_total[5m]))",
+          "expr": "sum(rate(cache_requests_total{result=~\"hit|stale\"}[5m])) / sum(rate(cache_requests_total[5m]))",
           "legendFormat": "",
           "refId": "A"
         }

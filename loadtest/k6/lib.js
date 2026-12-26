@@ -8,6 +8,7 @@ import { Rate } from 'k6/metrics';
 export const BASE = __ENV.BASE_URL;
 export const candidates = new SharedArray('candidates', () => JSON.parse(open(__ENV.CANDIDATES)));
 const cacheHit = new Rate('cache_hit');
+const cacheStale = new Rate('cache_stale'); // answered from before a job change
 
 export const COMMON_OPTIONS = {
   insecureSkipTLSVerify: true, // the deployed stack signs its own certificate
@@ -55,6 +56,7 @@ export function getMatches(candidate, auth) {
     tags: { name: 'matches' },
   });
   cacheHit.add(response.headers['X-Cache'] === 'hit');
+  cacheStale.add(response.headers['X-Cache'] === 'stale');
 }
 
 export function seconds(text) {

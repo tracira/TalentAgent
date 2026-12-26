@@ -29,11 +29,17 @@ makes repeats harmless in its own way:
 
 | Consumer | A repeat is harmless because |
 |---|---|
-| analytics | the ledger row `(group, event_id)` and the counter commit in one transaction |
+| analytics | the ledger rows `(group, event_id)` and the counters commit in one transaction |
 | notification | the `notifications` row says `sent`; failing that, the Lambda's own record |
 | cache-invalidator | bumping a version twice changes nothing anyone can see |
 
 The ledger is kept 30 days, Kafka 7: a repeat can never arrive after its record is gone.
+
+Analytics takes a whole poll into one transaction (since M6). Every search is an event, so a
+transaction each was most of what a cache hit cost, and the consumer could not keep pace with the
+throughput goal: after 20 s at full speed it needed another minute to catch up. If a batch fails for
+a reason other than an outage, its messages are handled one by one, so one bad message still reaches
+the dead-letter topic alone.
 
 **4. Search events skip the outbox.** Writing a row per read would cost what the cache saves. They go
 to a bounded in-memory queue and then straight to Kafka, and are dropped when Kafka is away. They are

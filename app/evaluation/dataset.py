@@ -15,6 +15,7 @@ from app.embeddings.encoder import Encoder
 from app.embeddings.text import build_profile_text
 from app.evaluation import metrics
 from app.matching.rerank import Recalled, Weights, collapse_roles, rerank, role_key
+from app.matching.seniority import candidate_level
 from app.matching.skills import Vocabulary
 
 EVAL_DIR = Path(__file__).resolve().parents[2] / "eval"
@@ -24,7 +25,7 @@ JUDGE = "llm"
 @dataclass(frozen=True)
 class Profile:
     id: str
-    split: str  # "dev" or "test"
+    split: str  # "dev", "test" or "holdout"
     role: str
     text: str
 
@@ -41,6 +42,8 @@ class Config:
     alpha: float = 0.7  # served weight; 1.0 means no rerank
     rerank_alpha: float = 0.9  # best weight below 1, for the comparison table
     fts: tuple[str, int, bool] = ("profile", 1, False)  # query, normalization, cover density
+    seniority_beta: float = 0.0  # served: taken off per step of level mismatch
+    keyword_beta: float = 0.0  # the same rule for the keyword baseline, on its own scale
 
 
 @dataclass(frozen=True)
@@ -193,7 +196,7 @@ def load_gate() -> tuple[GateFixture, float]:
 
 def gate_ndcg(fixture: GateFixture, encoder: Encoder, vocab: Vocabulary) -> float:
     """Mean dev NDCG@10 of the application's current defaults over each profile's graded jobs."""
-    alpha = Settings().match_alpha
+    settings = Settings()
     position = {external_id: i for i, external_id in enumerate(fixture.external_ids)}
     vectors = fixture.vectors.astype(np.float32)
     vectors /= np.linalg.norm(vectors, axis=1, keepdims=True)
@@ -219,7 +222,16 @@ def gate_ndcg(fixture: GateFixture, encoder: Encoder, vocab: Vocabulary) -> floa
                     similarity=float(vectors[i] @ query),
                 )
             )
-        ranked = collapse_roles(rerank(candidates, set(skills), fixture.weights, alpha))
+        ranked = collapse_roles(
+            rerank(
+                candidates,
+                set(skills),
+                fixture.weights,
+                settings.match_alpha,
+                level=candidate_level(profile.text),
+                beta=settings.match_seniority_beta,
+            )
+        )
         by_role = {r.role: r.grade for r in judged.values()}
         got = [by_role[role_key(item.job)] for item in ranked]
         scores.append(metrics.ndcg(got, list(by_role.values())))

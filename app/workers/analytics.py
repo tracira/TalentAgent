@@ -4,6 +4,7 @@ The ledger row (this group has seen this event) and the counter change in one tr
 so a redelivered or republished event finds the row and changes nothing.
 """
 
+from collections import Counter
 from datetime import UTC
 
 from sqlalchemy.dialects.postgresql import insert as pg_insert
@@ -20,25 +21,47 @@ class Analytics:
         self._engine = engine
 
     async def handle(self, event: Event) -> None:
+        await self.handle_many([event])
+
+    async def handle_many(self, events: list[Event]) -> None:
+        """Every search is an event: a transaction each would cost more than the search."""
+        unique = {event.event_id: event for event in events}
+        # In a fixed order, so that two consumers cannot deadlock on each other's rows.
         first_time = (
             pg_insert(ProcessedEvent)
-            .values(consumer_group=ANALYTICS, event_id=event.event_id)
+            .values([{"consumer_group": ANALYTICS, "event_id": i} for i in sorted(unique)])
             .on_conflict_do_nothing()
             .returning(ProcessedEvent.event_id)
         )
-        counter = pg_insert(AnalyticsDaily).values(
-            day=event.occurred_at.astimezone(UTC).date(),  # when it happened, not now
-            event_type=event.event_type.value,
-            job_id=event.payload.job_id or 0,
-            count=1,
-        )
-        add_one = counter.on_conflict_do_update(
-            index_elements=[AnalyticsDaily.day, AnalyticsDaily.event_type, AnalyticsDaily.job_id],
-            set_={"count": AnalyticsDaily.count + 1},
-        )
         async with self._engine.begin() as connection:
-            if await connection.scalar(first_time) is None:
+            new = list(await connection.scalars(first_time))
+            if not new:
                 return
-            await connection.execute(add_one)
-            fault("consumer.before_db_commit")
-        fault("consumer.after_db_commit")
+            counts = Counter(
+                (
+                    unique[i].occurred_at.astimezone(UTC).date(),  # when it happened, not now
+                    unique[i].event_type.value,
+                    unique[i].payload.job_id or 0,
+                )
+                for i in new
+            )
+            counter = pg_insert(AnalyticsDaily).values(
+                [
+                    {"day": day, "event_type": kind, "job_id": job, "count": n}
+                    for (day, kind, job), n in sorted(counts.items())
+                ]
+            )
+            await connection.execute(
+                counter.on_conflict_do_update(
+                    index_elements=[
+                        AnalyticsDaily.day,
+                        AnalyticsDaily.event_type,
+                        AnalyticsDaily.job_id,
+                    ],
+                    set_={"count": AnalyticsDaily.count + counter.excluded.count},
+                )
+            )
+            for _ in new:  # the crash tests count events, not batches
+                fault("consumer.before_db_commit")
+        for _ in new:
+            fault("consumer.after_db_commit")

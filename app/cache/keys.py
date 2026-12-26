@@ -2,11 +2,12 @@
 
     <prefix>:ver:corpus                  bumped when jobs change
     <prefix>:ver:cand:<candidate>        bumped when that profile changes or is deleted
-    <prefix>:match:v1:<ranker>:<candidate>:<cand_ver>:<corpus_ver>:<params>
+    <prefix>:match:v2:<ranker>:<candidate>:<cand_ver>:<params>
 
-A write does not delete cached results. It bumps a version, so the next read builds a new
-key; the old entries are never asked for again and expire by TTL. Version keys have no TTL,
-and Redis runs with volatile-lru, so memory pressure evicts results but never versions.
+A write does not delete cached results. A candidate write bumps a version that is part of the
+key, so the next read builds a new key and the old entry expires by TTL. A job write bumps the
+corpus version, which entries carry inside them (app/cache/matches.py). Version keys have no
+TTL, and Redis runs with volatile-lru, so memory pressure evicts results but never versions.
 """
 
 import hashlib
@@ -15,7 +16,7 @@ from uuid import UUID
 
 # Bump when the response shape or the ranking code changes. Settings that change the ranking
 # are part of `ranker_version` already.
-CACHE_FORMAT = 1
+CACHE_FORMAT = 2
 
 
 def _digest(*parts: object) -> str:
@@ -41,13 +42,12 @@ def candidate_version_key(prefix: str, candidate_id: UUID) -> str:
 
 
 def match_key(
-    prefix: str,
-    ranker: str,
-    candidate_id: UUID,
-    candidate_version: int,
-    corpus_version: int,
-    params: str,
+    prefix: str, ranker: str, candidate_id: UUID, candidate_version: int, params: str
 ) -> str:
-    return (
-        f"{prefix}:match:v1:{ranker}:{candidate_id}:{candidate_version}:{corpus_version}:{params}"
-    )
+    head, tail = match_key_ends(prefix, ranker, candidate_id, params)
+    return f"{head}{candidate_version}{tail}"
+
+
+def match_key_ends(prefix: str, ranker: str, candidate_id: UUID, params: str) -> tuple[str, str]:
+    """A match key without the candidate's version, which only Redis knows."""
+    return f"{prefix}:match:v2:{ranker}:{candidate_id}:", f":{params}"

@@ -19,6 +19,10 @@
      旧结果不用删：新版本号拼出新 key，旧 key 再也没人读，到期自己消失
 ```
 
+> 上图是 M3 时的设计。后来职位版本号从 key 挪进了缓存值里，职位变动后会先返回旧结果
+> （`X-Cache: stale`）再后台重算，见 [ADR 0009](adr/0009-serve-stale-while-refreshing.md)。
+> 画像改动仍然换 key，下一次读就是新的。
+
 ## 1. 开发流程
 
 ### 搭建顺序
@@ -113,7 +117,7 @@ Redis 调用超时是 50 ms，不重试。连续失败 5 次后"熔断"：直接
 
 - [config.py](../app/core/config.py)：`cache_enabled`、`cache_ttl_s`（默认 300 秒，实际 ±10%）、`cache_prefix`。
 - [compose.yaml](../deploy/compose.yaml)：内存上限 512 MB；`volatile-lru` 只淘汰带过期时间的结果，不淘汰版本号；不写盘。
-- 响应头 `X-Cache`；指标 `cache_requests_total{result="hit|miss|error"}`。
+- 响应头 `X-Cache`；指标 `cache_requests_total{result="hit|stale|miss|error"}`。
 
 ## 3. 测试（M3 新增 30 个，全部 258 个）
 

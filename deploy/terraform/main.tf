@@ -217,6 +217,21 @@ resource "aws_budgets_budget" "monthly" {
   limit_unit   = "USD"
   time_unit    = "MONTHLY"
 
+  # Count what is used before credits: net of them the cost reads zero, and no mail is sent
+  # until the credits are gone.
+  cost_types {
+    include_credit = false
+  }
+
+  # A new account has no history to forecast from, so the full amount is watched as spent too.
+  notification {
+    comparison_operator        = "GREATER_THAN"
+    threshold                  = 100
+    threshold_type             = "PERCENTAGE"
+    notification_type          = "ACTUAL"
+    subscriber_email_addresses = [var.budget_email]
+  }
+
   notification {
     comparison_operator        = "GREATER_THAN"
     threshold                  = 50

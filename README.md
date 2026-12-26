@@ -2,16 +2,19 @@
 
 Semantic job matching engine.
 
-**Status: M5 (observability and hardening).** A daily sync from public job boards fills the job table,
-and an authenticated API matches candidate profiles against it, caching results in Redis. Changes are
-published through an outbox to Kafka, where consumers count them, send a notification and invalidate
-the cache. Prometheus watches all of it, with alerts, runbooks and Grafana dashboards. It runs on one
-machine; nothing is deployed to AWS yet.
+**Status: M6 (deployment and load-test tooling).** A daily sync from public job boards fills the job
+table, and an authenticated API matches candidate profiles against it, caching results in Redis.
+Changes are published through an outbox to Kafka, where consumers count them, send a notification and
+invalidate the cache. Prometheus watches all of it, with alerts, runbooks and Grafana dashboards. The
+Terraform and load-test scripts for AWS are written; nothing is deployed there yet.
 
-The relevance goal is **not met yet**: on 30 held-out profiles the served ranking scores NDCG@10 0.556
-against 0.473 for keyword search, but the 95% interval of the difference includes zero. Grades are
-from an LLM and have not been spot-checked by a person. See
-[eval/reports/relevance.md](eval/reports/relevance.md).
+On 60 held-out profiles the ranking scores NDCG@10 0.699 against 0.572 for keyword search given the
+same job-level rule (+0.128, 95% CI +0.063 to +0.194), and 0.521 without it. The protocol was written
+before the run ([eval/holdout.md](eval/holdout.md)). Grades are from an LLM and have not been
+spot-checked by a person, so treat this as provisional. An earlier run on 30 other profiles, before
+the ranking read job levels, was inconclusive. See
+[the held-out report](eval/reports/relevance-holdout.md) and
+[the earlier one](eval/reports/relevance.md).
 
 ## Requirements
 
@@ -129,12 +132,14 @@ Errors are `application/problem+json` (RFC 9457). A candidate that belongs to so
 
 ### Caching
 
-Match results are cached in Redis for up to five minutes, under keys that carry a version of the
-profile and of the job table ([ADR 0004](docs/adr/0004-versioned-match-cache.md)). A change to a
-profile is visible on the next read; a job change within 30 seconds, because the cache-invalidator
-applies job changes at most once per window, so that frequent edits do not empty the cache. The `X-Cache` header says `hit`, `miss` or
-`bypass` (cache off or Redis unreachable; the request is answered from Postgres). Set
-`TA_CACHE_ENABLED=false` to turn it off.
+Match results are cached in Redis for up to five minutes, versioned by the profile and by the job
+table ([ADR 0004](docs/adr/0004-versioned-match-cache.md)). A change to a profile is visible on the
+next read. A job change is visible within 60 seconds: the cache-invalidator applies job changes at
+most once per 30 s, and a result computed less than `TA_CACHE_STALE_S` ago is still served once
+while it is computed again, so that a change does not send every request to Postgres at the same
+moment ([ADR 0009](docs/adr/0009-serve-stale-while-refreshing.md)). The `X-Cache` header says `hit`,
+`stale`, `miss` or `bypass` (cache off or Redis unreachable; the request is answered from Postgres).
+Set `TA_CACHE_ENABLED=false` to turn it off.
 
 On one machine with 20K jobs, a hit takes 2 ms against 10 ms for a miss (p50), and one worker serves
 2,256 requests a second if every one hits, against 385 without the cache

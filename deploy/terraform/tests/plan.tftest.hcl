@@ -65,6 +65,15 @@ run "defaults" {
   }
 }
 
+run "budget_counts_usage_before_credits" {
+  command = apply
+
+  assert {
+    condition     = aws_budgets_budget.monthly.cost_types[0].include_credit == false
+    error_message = "Credits would offset the cost and no alert would be sent."
+  }
+}
+
 run "with_mail_and_no_generator" {
   command = apply
 

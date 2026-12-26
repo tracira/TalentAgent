@@ -1,7 +1,7 @@
 """Stage two: reorder the recalled jobs by similarity and skill overlap.
 
     overlap = sum of idf(s) over skills in both  /  sum of idf(s) over the job's skills
-    score   = alpha * similarity + (1 - alpha) * overlap
+    score   = alpha * similarity + (1 - alpha) * overlap - beta * seniority gap
 
 Pure functions, no I/O, so the formula can be tested and evaluated on its own.
 """
@@ -9,6 +9,8 @@ Pure functions, no I/O, so the formula can be tested and evaluated on its own.
 import math
 from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass, replace
+
+from app.matching.seniority import job_level, seniority_gap
 
 RRF_K = 60
 
@@ -79,15 +81,25 @@ def _split(candidate: Collection[int], job: Recalled) -> tuple[tuple[int, ...], 
 
 
 def rerank(
-    recalled: Sequence[Recalled], candidate: Collection[int], weights: Weights, alpha: float
+    recalled: Sequence[Recalled],
+    candidate: Collection[int],
+    weights: Weights,
+    alpha: float,
+    *,
+    level: int | None = None,
+    beta: float = 0.0,
 ) -> list[Ranked]:
-    """Best first. Ties go to the lower job id, so the same input gives the same order."""
+    """Best first. Ties go to the lower job id, so the same input gives the same order.
+
+    `level` is the candidate's (see seniority.py); None leaves levels out of the score.
+    """
     ranked = []
     for job in recalled:
         overlap = skill_overlap(candidate, job.skill_ids, weights)
         score = job.similarity
         if overlap is not None:
             score = alpha * job.similarity + (1 - alpha) * overlap
+        score -= beta * seniority_gap(level, job_level(job.title))
         matched, missing = _split(candidate, job)
         ranked.append(Ranked(job, score, matched, missing))
     return sorted(ranked, key=lambda r: (-r.score, r.job.job_id))

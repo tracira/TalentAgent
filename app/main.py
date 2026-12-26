@@ -17,6 +17,7 @@ from app.core.security import require_secret
 from app.db.session import create_engine
 from app.embeddings.encoder import Encoder, OnnxEncoder
 from app.events.search import SearchEvents
+from app.matching.seniority import RULES_VERSION
 from app.matching.skills import Vocabulary
 from app.matching.stats import SkillStats
 
@@ -39,11 +40,14 @@ def create_app(settings: Settings | None = None, *, encoder: Encoder | None = No
                 app.state.encoder.model_version,
                 app.state.vocab.version,
                 settings.match_alpha,
+                settings.match_seniority_beta,
+                RULES_VERSION,
                 settings.match_recall_size,
                 settings.hnsw_ef_search,
             ),
             prefix=settings.cache_prefix,
             ttl_s=settings.cache_ttl_s,
+            stale_s=settings.cache_stale_s,
             enabled=settings.cache_enabled,
         )
         app.state.search_events = SearchEvents(settings) if settings.kafka_bootstrap else None
@@ -54,6 +58,7 @@ def create_app(settings: Settings | None = None, *, encoder: Encoder | None = No
         finally:
             if app.state.search_events is not None:
                 await app.state.search_events.stop()
+            await app.state.match_cache.drain()
             await app.state.redis.aclose()
             await app.state.engine.dispose()
 

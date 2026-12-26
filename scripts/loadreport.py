@@ -39,6 +39,7 @@ class Step:
     p95_ms: float
     errors: float
     hit_rate: float
+    stale_rate: float
     dropped: int
 
     @property
@@ -64,6 +65,7 @@ def steps(summary: Summary) -> list[Step]:
             p95_ms=values(summary, f"http_req_duration{{step:{rate}}}").get("p(95)", 0.0),
             errors=values(summary, f"http_req_failed{{step:{rate}}}").get("rate", 0.0),
             hit_rate=values(summary, f"cache_hit{{step:{rate}}}").get("rate", 0.0),
+            stale_rate=values(summary, f"cache_stale{{step:{rate}}}").get("rate", 0.0),
             dropped=int(values(summary, f"dropped_iterations{{scenario:r{rate}}}").get("count", 0)),
         )
         for rate in rates
@@ -151,10 +153,10 @@ def throughput_report(directory: Path) -> str | None:
         for number, run in enumerate(found, start=1):
             top = highest_stable(run)
             stable.append(top.rate if top else 0)
-            rows.append(
-                f"| {cache} | {number} | {top.rate if top else 'none'} | "
-                + (f"{top.p95_ms:.1f} | {top.hit_rate:.1%} |" if top else "- | - |")
-            )
+            there = "- | - | - |"
+            if top:
+                there = f"{top.p95_ms:.1f} | {top.hit_rate:.1%} | {top.stale_rate:.1%} |"
+            rows.append(f"| {cache} | {number} | {top.rate if top else 'none'} | {there}")
             if top and run and top is run[-1]:
                 notes.append(
                     f"Cache {cache}, run {number}: the highest rate tried passed, so the limit was "
@@ -172,6 +174,7 @@ def throughput_report(directory: Path) -> str | None:
             cells.append(f"{median(s.p95_ms for s in at):.1f}" if at else "-")
         at = [step for run in tables["on"] for step in run if step.rate == rate]
         cells.append(f"{median(s.hit_rate for s in at):.1%}" if at else "-")
+        cells.append(f"{median(s.stale_rate for s in at):.1%}" if at else "-")
         by_rate.append(f"| {rate} | " + " | ".join(cells) + " |")
 
     count = min(len(found) for found in measured.values())
@@ -187,14 +190,16 @@ def throughput_report(directory: Path) -> str | None:
             "",
             environment(directory),
             "",
-            "| Cache | Run | Highest stable RPS | p95 ms there | Hit rate there |",
-            "|---|---|---|---|---|",
+            "Stale answers were computed before the latest job change and are not counted as hits.",
+            "",
+            "| Cache | Run | Highest stable RPS | p95 ms there | Fresh hits there | Stale there |",
+            "|---|---|---|---|---|---|",
             *rows,
             "",
             "Medians over the runs:",
             "",
-            "| RPS | p95 ms, cache off | p95 ms, cache on | Hit rate, cache on |",
-            "|---|---|---|---|",
+            "| RPS | p95 ms, cache off | p95 ms, cache on | Fresh hits | Stale |",
+            "|---|---|---|---|---|",
             *by_rate,
             "",
             f"Cache off {off:.0f} RPS, cache on {on:.0f} RPS: {ratio:.1f} times. "

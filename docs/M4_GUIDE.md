@@ -86,7 +86,7 @@ async with engine.begin() as connection:
 ### ④ 消费循环：[consuming.py](../app/workers/consuming.py)（M4 的核心，先读这个文件）
 
 ```
-取一批 → 逐条处理 → 处理完的才提交 offset
+取一批 → 逐条处理（analytics 是整批一个事务） → 处理完的才提交 offset
           ├ 读不懂          → 直接进死信
           ├ 出错            → 重试 5 次（间隔翻倍），还不行进死信
           └ 数据库连不上    → 不进死信，退回去等它恢复
@@ -96,7 +96,7 @@ async with engine.begin() as connection:
 
 ### ⑤ 三个消费者
 
-**[analytics.py](../app/workers/analytics.py)**：在同一个事务里先往 `processed_events` 插一行，插进去了才给计数 +1。重复消息插不进去，什么也不做。这就是"零重复计数"的全部原理。
+**[analytics.py](../app/workers/analytics.py)**：在同一个事务里先往 `processed_events` 插事件 ID，插进去了的才计数。重复消息插不进去，什么也不做。这就是"零重复计数"的全部原理。M6 起一次处理一整批：每次搜索都是一个事件，逐条开事务太贵。整批失败时退回逐条处理，坏的那条单独进死信。
 
 **[notification.py](../app/workers/notification.py)**：`pending` → 调 Lambda → `sent`。调完还没写 `sent` 就崩了，会再调一次；[Lambda](../lambdas/notify/handler.py) 自己用 DynamoDB 记着发过的 `event_id`，不会发第二封。
 

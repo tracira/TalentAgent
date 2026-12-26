@@ -1,6 +1,6 @@
 # ADR 0004: Versioned cache for match results
 
-- Status: accepted
+- Status: accepted; decision 1 changed by [ADR 0009](0009-serve-stale-while-refreshing.md)
 - Date: 2026-12-23
 
 ## Context
@@ -63,11 +63,16 @@ One machine, 19,859 jobs, one worker ([details](../../loadtest/reports/m3-cache.
 A hit costs about 0.17 of a miss, so by arithmetic the 4× throughput goal (G3) needs a hit rate of
 at least 90%. No mixed traffic has been measured; that is M6, with a separate load generator.
 
+Since M6 the versions and the entry are read by one Lua script, in one round trip instead of two:
+about a tenth less CPU on a hit. The script names a key it was not given, which a single Redis
+allows and a Redis Cluster would not.
+
 ## Consequences
 
-- A change to one's own profile is visible on the next read. A job change is visible within 30 s
-  while the pipeline is up, and at the latest when the entry expires (five minutes).
-- A job change empties the cache for everyone, but no more often than every 30 s.
+- A change to one's own profile is visible on the next read. A job change is visible within 60 s
+  while the pipeline is up (30 s before ADR 0009), and at the latest when the entry expires (five
+  minutes).
+- A job change makes every entry stale, but no more often than every 30 s.
 - Without the workers (`make run` alone) job changes wait for the entry to expire.
 - A job can stay listed after it closed if the bump was lost. Applying to it is still refused.
 - Writing to the database by hand does not invalidate anything.

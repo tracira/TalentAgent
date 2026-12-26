@@ -6,6 +6,7 @@ uv run python -I scripts/evaluate.py pool --split dev   list the jobs that still
 uv run python -I scripts/evaluate.py grade --split dev --file grades.txt
 uv run python -I scripts/evaluate.py tune               compare variants on dev, write config
 uv run python -I scripts/evaluate.py report             frozen config on test -> report
+uv run python -I scripts/evaluate.py holdout            the systems of eval/holdout.md -> report
 uv run python -I scripts/evaluate.py spotcheck          100 graded pairs for a person to redo
 uv run python -I scripts/evaluate.py agreement          person vs recorded grades
 uv run python -I scripts/evaluate.py gate               rewrite the CI regression fixture
@@ -26,7 +27,7 @@ import re
 import subprocess
 import sys
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from statistics import NormalDist, fmean, stdev
 from typing import Any
@@ -57,6 +58,7 @@ from app.matching.rerank import (  # noqa: E402
     rrf_rerank,
 )
 from app.matching.retrieval import keyword_search, recall  # noqa: E402
+from app.matching.seniority import candidate_level, job_level, seniority_gap  # noqa: E402
 from app.matching.skills import Vocabulary  # noqa: E402
 from app.matching.stats import load_weights  # noqa: E402
 
@@ -75,6 +77,8 @@ FTS_VARIANTS = tuple(
     for normalization in (0, 1, 2)
     for cover in (False, True)
 )
+SENIORITY_BETAS = (0.02, 0.04, 0.06, 0.08)
+KEYWORD_BETAS = (0.05, 0.1, 0.2, 0.4)  # keyword scores are first scaled to 1 at the top
 KEEP = 50  # results kept per system, for Recall@50
 TIE = 0.02  # NDCG differences this small count as a tie
 
@@ -250,6 +254,86 @@ async def run_systems(split: str) -> Run:
     return Run(profiles, results)
 
 
+async def run_with_levels(
+    split: str,
+    config: dataset.Config,
+    betas: Sequence[float],
+    keyword_betas: Sequence[float],
+) -> Run:
+    """The served ranking and the keyword baseline, each also marking down level mismatches.
+
+    Both get the same rule, so that a difference between them is not the rule's doing.
+    """
+    profiles = [p for p in dataset.load_profiles() if p.split == split]
+    encoder, vocab, settings = OnnxEncoder(), Vocabulary.load(), Settings()
+    results: dict[str, dict[str, list[Recalled]]] = {}
+
+    def keep(system: str, profile: dataset.Profile, jobs: list[Recalled]) -> None:
+        results.setdefault(system, {})[profile.id] = jobs
+
+    engine = eval_engine()
+    async with engine.connect() as connection, connection.begin():
+        weights = await load_weights(connection)
+        for profile in profiles:
+            skills = vocab.extract(profile.text)
+            level = candidate_level(profile.text)
+            query_text = build_profile_text(
+                profile.text,
+                vocab.names(skills),
+                instruction=config.instruction,
+                skills_line=config.skills_line,
+            )
+            recalled = await recall(
+                connection,
+                encoder.encode([query_text])[0],
+                encoder.model_version,
+                limit=settings.match_recall_size,
+                ef_search=settings.hnsw_ef_search,
+            )
+            for beta in (0.0, *betas):
+                ranked = rerank(
+                    recalled, set(skills), weights, config.alpha, level=level, beta=beta
+                )
+                keep(f"semantic[beta={beta}]", profile, _jobs(ranked))
+
+            query, normalization, cover = config.fts
+            found = await keyword_search(
+                connection,
+                profile.text if query == "profile" else " ".join(vocab.names(skills)),
+                limit=KEEP * 4,
+                normalization=normalization,
+                cover_density=cover,
+            )
+            top = max((job.similarity for job in found), default=1.0) or 1.0
+            for beta in (0.0, *keyword_betas):
+                ranked = sorted(
+                    (
+                        Ranked(
+                            job,
+                            job.similarity / top
+                            - beta * seniority_gap(level, job_level(job.title)),
+                            (),
+                            (),
+                        )
+                        for job in found
+                    ),
+                    key=lambda r: (-r.score, r.job.job_id),
+                )
+                keep(f"keyword[beta={beta}]", profile, _jobs(ranked))
+    await engine.dispose()
+    return Run(profiles, results)
+
+
+def holdout_systems(config: dataset.Config) -> dict[str, str]:
+    """Label -> system name, as fixed in eval/holdout.md before the profiles were scored."""
+    return {
+        "V0 keyword": "keyword[beta=0.0]",
+        "V0s keyword + level rule": f"keyword[beta={config.keyword_beta}]",
+        "V2 semantic, as served before": "semantic[beta=0.0]",
+        "V3 semantic + level rule": f"semantic[beta={config.seniority_beta}]",
+    }
+
+
 def frozen_systems(config: dataset.Config) -> dict[str, str]:
     """Label -> system name for the configuration chosen on dev."""
     name = vector_name((config.instruction, config.skills_line))
@@ -268,14 +352,22 @@ _YEARS = re.compile(r"(\d{1,2})\s*(?:\+|(?:-|–|to)\s*\d{1,2})?\s*\+?\s*years",
 
 async def pool(split: str) -> None:
     """Write the top results not yet graded, shuffled and with no hint of who returned them."""
-    run = await run_systems(split)
-    if split == "test":
+    if split == "holdout":
+        config = dataset.load_config()
+        run = await run_with_levels(split, config, (config.seniority_beta,), (config.keyword_beta,))
+        depth = {name: 10 for name in holdout_systems(config).values()}
+    elif split == "test":
+        run = await run_systems(split)
         systems = frozen_systems(dataset.load_config()).values()
         depth = {name: 20 for name in systems}
     else:
+        run = await run_systems(split)
         config = dataset.Config()  # the defaults stand for "the three main systems" here
         main = set(frozen_systems(config).values())
         depth = {name: (20 if name in main else 10) for name in run.results}
+        levels = await run_with_levels(split, dataset.load_config(), SENIORITY_BETAS, KEYWORD_BETAS)
+        run.results.update(levels.results)
+        depth |= {name: 10 for name in levels.results}
 
     grades = dataset.load_grades(split)
     descriptions = {row["external_id"]: row["description"] for row in read_snapshot()}
@@ -402,6 +494,22 @@ async def tune() -> None:
         alpha=alpha,
         rerank_alpha=rerank_alpha,
         fts=fts,
+    )
+    levels = await run_with_levels("dev", config, SENIORITY_BETAS, KEYWORD_BETAS)
+
+    def best_beta(system: str, betas: Sequence[float]) -> float:
+        values = {
+            b: fmean(score(levels, f"{system}[beta={b}]", grades).ndcg) for b in (0.0, *betas)
+        }
+        for b, value in values.items():
+            print(f"  {system} beta={b}: NDCG@10 {value:.3f}")
+        # On a tie the weaker rule wins.
+        return max(values, key=lambda b: (values[b], -b))
+
+    config = replace(
+        config,
+        seniority_beta=best_beta("semantic", SENIORITY_BETAS),
+        keyword_beta=best_beta("keyword", KEYWORD_BETAS),
     )
     dataset.save_config(config)
 
@@ -554,6 +662,70 @@ G1（test 集 NDCG@10 高于 FTS baseline，bootstrap 95% CI 不跨 0）：{verd
     print("\n".join(rows))
 
 
+# --- held-out profiles --------------------------------------------------------------------
+
+
+async def holdout() -> None:
+    """Score the systems of eval/holdout.md on the held-out profiles and write the report."""
+    config = dataset.load_config()
+    run = await run_with_levels("holdout", config, (config.seniority_beta,), (config.keyword_beta,))
+    grades = dataset.load_grades("holdout")
+    scores = {
+        label: score(run, system, grades) for label, system in holdout_systems(config).items()
+    }
+    table = ["| system | NDCG@10 | MRR | P@10 |", "|---|---|---|---|"]
+    for label, result in scores.items():
+        values = (result.ndcg, result.mrr, result.precision)
+        table.append(f"| {label} | " + " | ".join(f"{fmean(v):.3f}" for v in values) + " |")
+
+    new, rule, old = (
+        "V3 semantic + level rule",
+        "V0s keyword + level rule",
+        "V2 semantic, as served before",
+    )
+    comparisons = [(new, rule), (new, "V0 keyword"), (new, old), (old, "V0 keyword")]
+    rows = ["| NDCG@10 之差 | 均值 | 95% CI | CI 跨 0？ |", "|---|---|---|---|"]
+    for system, baseline in comparisons:
+        mean, low, high = metrics.bootstrap_difference(scores[system].ndcg, scores[baseline].ndcg)
+        rows.append(
+            f"| {system} − {baseline} | {mean:+.3f} | [{low:+.3f}, {high:+.3f}] | "
+            f"{'是' if low <= 0 <= high else '否'} |"
+        )
+    primary = metrics.bootstrap_difference(scores[new].ndcg, scores[rule].ndcg)
+
+    breakdown = per_profile(run.profiles, scores[new], scores[rule])
+    document = f"""# 留出画像上的结果
+
+由 `scripts/evaluate.py holdout` 生成，不要手改。方案、对照和指标在打分前写在
+[eval/holdout.md](../holdout.md) 里。
+
+**主要结论：语义匹配加职级规则比同样加了规则的关键词搜索高 {primary[0]:+.3f}
+（95% CI [{primary[1]:+.3f}, {primary[2]:+.3f}]），区间{"不" if primary[1] > 0 else ""}跨 0。**
+评分者是 LLM，未经人工复核前是暂定结果。
+
+{chr(10).join(table)}
+
+{chr(10).join(rows)}
+
+## 主要对比按画像看
+
+{breakdown}
+
+## 局限
+
+- 画像和评分都出自 LLM（Claude），职级规则也是它写的。画像是合成的，写法比真实简历整齐。
+- 评分标准本身把职级差距算进分数（`eval/rubric.md`），职级规则针对的正是这一项；
+  所以对照组也加了同一条规则。
+- 只 pool 了四个系统各自的 top-10（共 {len(grades)} 条评分），不报 Recall。
+- 语料只有 6 家科技公司。关键词基线是 Postgres `ts_rank`，没有 IDF；没有和 BM25 比。
+"""  # noqa: E501 - report prose
+    path = ROOT / "eval" / "reports" / "relevance-holdout.md"
+    path.write_text(document)
+    print(f"wrote {path.relative_to(ROOT)}")
+    print("\n".join(table))
+    print("\n".join(rows))
+
+
 # --- spot check ---------------------------------------------------------------------------
 
 
@@ -646,11 +818,11 @@ async def gate() -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("snapshot", "load", "tune", "report", "spotcheck", "agreement", "gate"):
+    for name in ("snapshot", "load", "tune", "report", "holdout", "spotcheck", "agreement", "gate"):
         commands.add_parser(name)
     for name in ("pool", "grade"):
         sub = commands.add_parser(name)
-        sub.add_argument("--split", choices=("dev", "test"), required=True)
+        sub.add_argument("--split", choices=("dev", "test", "holdout"), required=True)
         if name == "grade":
             sub.add_argument("--file", type=Path, required=True)
     args = parser.parse_args()
@@ -665,9 +837,14 @@ def main() -> int:
         asyncio.run(pool(args.split))
     else:
         asyncio.run(
-            {"snapshot": snapshot, "load": load, "tune": tune, "report": report, "gate": gate}[
-                args.command
-            ]()
+            {
+                "snapshot": snapshot,
+                "load": load,
+                "tune": tune,
+                "report": report,
+                "holdout": holdout,
+                "gate": gate,
+            }[args.command]()
         )
     return 0
 

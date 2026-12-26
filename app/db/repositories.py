@@ -15,6 +15,7 @@ type AnyRow = Row[*tuple[Any, ...]]
 async def get_candidate(connection: AsyncConnection, candidate_id: UUID) -> AnyRow | None:
     query = select(
         Candidate.owner_sub,
+        Candidate.profile_text,
         Candidate.skill_ids,
         Candidate.embedding,
         Candidate.model_version,

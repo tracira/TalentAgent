@@ -32,6 +32,7 @@ from app.events import outbox
 from app.events.schemas import EventType, new_event
 from app.matching.rerank import Ranked, collapse_roles, rerank
 from app.matching.retrieval import Filters, recall
+from app.matching.seniority import candidate_level
 from app.matching.skills import Vocabulary
 
 router = APIRouter(prefix="/v1/candidates", tags=["candidates"])
@@ -171,7 +172,14 @@ async def _rank(
         weights = await state.skill_stats.weights(connection)
 
     with stage("rerank"):
-        ranked = rerank(recalled, set(candidate.skill_ids), weights, settings.match_alpha)
+        ranked = rerank(
+            recalled,
+            set(candidate.skill_ids),
+            weights,
+            settings.match_alpha,
+            level=candidate_level(candidate.profile_text),
+            beta=settings.match_seniority_beta,
+        )
         top = collapse_roles(ranked)[:limit]
     return MatchesOut(
         candidate_id=candidate_id,

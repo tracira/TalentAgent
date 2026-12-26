@@ -70,8 +70,14 @@ async def run_consumer(group: str, settings: Settings, stop: asyncio.Event) -> N
                 window_s=settings.invalidate_coalesce_s,
             ).run(stop)
         elif group == ANALYTICS:
-            handle = Analytics(engine).handle
-            await Worker(consumer, dead_letters, handle, group=group).run(stop)
+            counting = Analytics(engine)
+            await Worker(
+                consumer,
+                dead_letters,
+                counting.handle,
+                group=group,
+                handle_many=counting.handle_many,
+            ).run(stop)
         else:
             notifier: Notifier = (
                 LambdaNotifier(lambda_client(), settings.notify_lambda)

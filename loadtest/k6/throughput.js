@@ -33,6 +33,7 @@ RATES.forEach((rate, i) => {
   thresholds[`http_req_failed{step:${rate}}`] = ['rate<0.001'];
   thresholds[`http_reqs{step:${rate}}`] = ['count>=0'];
   thresholds[`cache_hit{step:${rate}}`] = ['rate>=0'];
+  thresholds[`cache_stale{step:${rate}}`] = ['rate>=0'];
   thresholds[`dropped_iterations{scenario:r${rate}}`] = ['count==0'];
 });
 if (WRITES > 0) {

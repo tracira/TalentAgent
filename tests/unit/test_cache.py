@@ -22,10 +22,10 @@ def test_queries_that_give_the_same_results_share_an_entry() -> None:
 def test_a_different_ranking_or_version_is_a_different_key() -> None:
     old, new = ranker_version("m@1", "v1", 0.97), ranker_version("m@1", "v1", 0.9)
     keys = {
-        match_key("ta", old, CANDIDATE, 1, 1, "p"),
-        match_key("ta", new, CANDIDATE, 1, 1, "p"),
-        match_key("ta", old, CANDIDATE, 2, 1, "p"),
-        match_key("ta", old, CANDIDATE, 1, 2, "p"),
+        match_key("ta", old, CANDIDATE, 1, "p"),
+        match_key("ta", new, CANDIDATE, 1, "p"),
+        match_key("ta", old, CANDIDATE, 2, "p"),
+        match_key("ta", old, CANDIDATE, 1, "q"),
     }
 
     assert old != new
