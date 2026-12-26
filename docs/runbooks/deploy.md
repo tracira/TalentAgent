@@ -62,15 +62,16 @@ aws s3 cp data/loadtest/jobs20k.dump s3://<bucket>/data/jobs20k.dump
 ```
 
 On the app instance, restore it beside the empty database and switch, as in
-[backup and restore](backup-restore.md), then seed the 5,000 candidates:
+[backup and restore](backup-restore.md), then seed the 5,000 candidates. Keep each `</dev/null`:
+`exec -T` reads standard input, and would swallow the commands that follow it in a script or a paste.
 
 ```bash
 dc() { sudo docker compose -p talentagent "$@"; }
 aws s3 cp s3://<bucket>/data/jobs20k.dump /tmp/jobs20k.dump
-dc exec -T postgres createdb -U talent talent_restore
+dc exec -T postgres createdb -U talent talent_restore </dev/null
 dc exec -T postgres pg_restore -U talent -d talent_restore --exit-on-error < /tmp/jobs20k.dump
 dc stop api relay analytics notification invalidator
-dc exec -T postgres psql -U talent -d postgres -c "alter database talent rename to talent_empty" -c "alter database talent_restore rename to talent"
+dc exec -T postgres psql -U talent -d postgres -c "alter database talent rename to talent_empty" -c "alter database talent_restore rename to talent" </dev/null
 dc restart redis
 sudo deploy/aws/deploy.sh main
 export TA_JWT_SECRET=$(aws ssm get-parameter --region <region> --name /talentagent/jwt-secret --with-decryption --query Parameter.Value --output text)
