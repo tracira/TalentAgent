@@ -23,6 +23,7 @@ logger = logging.getLogger("app.search_events")
 QUEUE_SIZE = 1_000
 RECONNECT_S = 5.0
 STOP_TIMEOUT_S = 2.0
+LINGER_MS = 50  # nothing waits for these events, so send them in batches
 
 
 def _count_failure(sent: "asyncio.Future[Any]") -> None:
@@ -65,7 +66,7 @@ class SearchEvents:
     async def _connect(self) -> AIOKafkaProducer:
         warned = False
         while True:
-            producer = create_producer(self._settings)
+            producer = create_producer(self._settings, linger_ms=LINGER_MS)
             try:
                 await producer.start()
                 return producer

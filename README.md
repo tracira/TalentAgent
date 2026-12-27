@@ -6,7 +6,7 @@ Semantic job matching engine.
 table, and an authenticated API matches candidate profiles against it, caching results in Redis.
 Changes are published through an outbox to Kafka, where consumers count them, send a notification and
 invalidate the cache. Prometheus watches all of it, with alerts, runbooks and Grafana dashboards. The
-Terraform and load-test scripts for AWS are written; nothing is deployed there yet.
+stack has been deployed to AWS with Terraform and load-tested there ([Deploying](#deploying)).
 
 On 60 held-out profiles the ranking scores NDCG@10 0.699 against 0.572 for keyword search given the
 same job-level rule (+0.128, 95% CI +0.063 to +0.194), and 0.521 without it. The protocol was written
@@ -131,7 +131,19 @@ a failed run also raises a macOS notification.
 Terraform for one EC2 instance and a load generator, a production Compose file with TLS, and k6
 tests with a script that judges the latency and throughput goals
 ([runbook](docs/runbooks/deploy.md), [ADR 0007](docs/adr/0007-deployment-and-load-testing.md)).
-**None of it has been run on AWS yet**, so there are no deployed numbers.
+
+Measured on AWS on 2026-12-26, one `m6i.xlarge` (4 vCPU) holding 19,859 jobs, driven from a
+`c6i.xlarge`, median of three runs:
+
+| | before tuning | after |
+|---|---|---|
+| p95 at 200 requests/s, cache off | 152 ms | 9.5 ms |
+| Highest rate, cache off | 175/s | 300/s |
+| Highest rate, cache on | 700/s | 1,200/s |
+
+A rate counts only with p95 under 100 ms, errors under 0.1% and no request skipped by the load
+generator. Reports: [latency](loadtest/reports/latency.md),
+[throughput](loadtest/reports/throughput.md).
 
 ## API
 
@@ -165,7 +177,8 @@ Set `TA_CACHE_ENABLED=false` to turn it off.
 
 On one machine with 20K jobs, a hit takes 2 ms against 10 ms for a miss (p50), and one worker serves
 2,256 requests a second if every one hits, against 385 without the cache
-([details](loadtest/reports/m3-cache.md)). Throughput under realistic traffic has not been measured.
+([details](loadtest/reports/m3-cache.md)). On AWS, with Zipf-distributed candidates and a job edit a second, the cache takes the highest rate
+from 300 to 1,200 requests a second ([report](loadtest/reports/throughput.md)).
 
 ### Events
 

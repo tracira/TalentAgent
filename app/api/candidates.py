@@ -27,10 +27,10 @@ from app.core.security import CurrentPrincipal, Principal
 from app.db import repositories as repo
 from app.db.repositories import AnyRow
 from app.embeddings.encoder import Encoder
-from app.embeddings.text import PROFILE_TEMPLATE_VERSION, build_profile_text
+from app.embeddings.text import PROFILE_TEMPLATE_VERSION, build_profile_text, spell_out
 from app.events import outbox
 from app.events.schemas import EventType, new_event
-from app.matching.rerank import Ranked, collapse_roles, rerank
+from app.matching.rerank import Ranked, best_matches
 from app.matching.retrieval import Filters, recall
 from app.matching.seniority import candidate_level
 from app.matching.skills import Vocabulary
@@ -53,7 +53,8 @@ def embed_profile(encoder: Encoder, vocab: Vocabulary, profile: str) -> tuple[li
 
 
 def profile_hash(profile: str) -> bytes:
-    return hashlib.sha256(f"{PROFILE_TEMPLATE_VERSION}\x1f{profile}".encode()).digest()
+    """Of what is embedded: a profile whose spelled-out form changes is embedded again."""
+    return hashlib.sha256(f"{PROFILE_TEMPLATE_VERSION}\x1f{spell_out(profile)}".encode()).digest()
 
 
 @router.put("/{candidate_id}/profile")
@@ -168,19 +169,20 @@ async def _rank(
                 limit=settings.match_recall_size,
                 ef_search=settings.hnsw_ef_search,
                 filters=filters,
+                cards=state.job_cards,
             )
         weights = await state.skill_stats.weights(connection)
 
     with stage("rerank"):
-        ranked = rerank(
+        top = best_matches(
             recalled,
             set(candidate.skill_ids),
             weights,
             settings.match_alpha,
             level=candidate_level(candidate.profile_text),
             beta=settings.match_seniority_beta,
+            limit=limit,
         )
-        top = collapse_roles(ranked)[:limit]
     return MatchesOut(
         candidate_id=candidate_id,
         profile_version=candidate.profile_version,

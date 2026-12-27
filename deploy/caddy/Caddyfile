@@ -11,5 +11,10 @@
 	tls internal
 	# Metrics are for Prometheus, inside the network.
 	respond /metrics 404
-	reverse_proxy api:8000
+	reverse_proxy api:8000 {
+		transport http {
+			# The default keeps 32, and opens a new connection for each request above that.
+			keepalive_idle_conns_per_host 256
+		}
+	}
 }

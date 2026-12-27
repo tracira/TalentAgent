@@ -16,7 +16,7 @@ from uuid import UUID
 
 # Bump when the response shape or the ranking code changes. Settings that change the ranking
 # are part of `ranker_version` already.
-CACHE_FORMAT = 2
+CACHE_FORMAT = 3
 
 
 def _digest(*parts: object) -> str:

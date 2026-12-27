@@ -1,4 +1,5 @@
 import asyncio
+import gc
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
@@ -17,6 +18,7 @@ from app.core.security import require_secret
 from app.db.session import create_engine
 from app.embeddings.encoder import Encoder, OnnxEncoder
 from app.events.search import SearchEvents
+from app.matching.retrieval import JobCards
 from app.matching.seniority import RULES_VERSION
 from app.matching.skills import Vocabulary
 from app.matching.stats import SkillStats
@@ -53,9 +55,14 @@ def create_app(settings: Settings | None = None, *, encoder: Encoder | None = No
         app.state.search_events = SearchEvents(settings) if settings.kafka_bootstrap else None
         if app.state.search_events is not None:
             app.state.search_events.start()
+        # What start-up built (modules, the model) lives as long as the process. Frozen, the
+        # collector stops walking it on every full collection.
+        gc.collect()
+        gc.freeze()
         try:
             yield
         finally:
+            gc.unfreeze()
             if app.state.search_events is not None:
                 await app.state.search_events.stop()
             await app.state.match_cache.drain()
@@ -66,8 +73,9 @@ def create_app(settings: Settings | None = None, *, encoder: Encoder | None = No
     app.state.settings = settings
     app.state.vocab = Vocabulary.load()
     app.state.skill_stats = SkillStats(settings.skill_stats_ttl_s)
+    app.state.job_cards = JobCards()
     app.state.embed_slots = asyncio.Semaphore(settings.embed_concurrency)
-    app.add_middleware(RequestContextMiddleware)
+    app.add_middleware(RequestContextMiddleware, sample=settings.access_log_sample)
     install_problem_handlers(app)
     for module in (health, metrics, candidates, jobs, applications):
         app.include_router(module.router)

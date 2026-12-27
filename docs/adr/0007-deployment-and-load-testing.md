@@ -1,6 +1,6 @@
 # ADR 0007: One instance, deployed with Terraform, load-tested from a second one
 
-Status: accepted for the code; **not yet run on AWS**, so nothing here is proven there.
+Status: accepted. Run on AWS on 2026-12-26; see "What AWS showed".
 
 ## Context
 
@@ -70,3 +70,25 @@ machine will give other rates, but they show what to watch on AWS.
   the comparison.
 - Past the uncached limit, requests waited two seconds
   for Postgres and were answered 503, which is the intended way to fail.
+
+## What AWS showed
+
+us-east-1, `m6i.xlarge` (2 cores, 4 threads) and `c6i.xlarge`, 19,859 jobs, 5,000 candidates, four
+API workers. The first runs missed both goals: median p95 152 ms at 200 requests a second with the
+cache off, and 175 and 700 requests a second as the highest rates with it off and on. After the
+changes below, over three runs each: p95 9.5 ms; 300 and 1,200 requests a second.
+
+- A cache miss costs less (job details kept in the process and checked against the row version, only
+  the returned matches ordered in full, the profile vector passed as text): 4.21 to 2.25 ms of CPU
+  for one computation on an idle server.
+- The Redis timeout went from 50 to 500 ms
+  ([ADR 0009](0009-serve-stale-while-refreshing.md)). Until then the service collapsed at 1,000.
+- `gc.freeze` after start-up, more idle connections from Caddy to the API, and search events sent in
+  batches: 1,000 to 1,100 in a single screening run.
+- **Access logs are sampled in production:** 1% of successful GETs under 100 ms
+  (`TA_ACCESS_LOG_SAMPLE`); failures, writes and slow requests are all logged, and the metrics count
+  every request. The analytics ledger is inserted as one array, which took that consumer from 13-24%
+  of a core to 3-7%. Together: 1,100 to 1,300 in a single screening run, 1,200 in the three official
+  runs, where 1,300 failed because k6 had to skip requests.
+
+The commit named in the reports exists only on the instance: it is commit 24d778f plus these changes.

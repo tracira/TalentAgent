@@ -1,9 +1,8 @@
 # Deploy to AWS and load-test
 
-**Not yet run against AWS.** Rehearsed on one machine: the production Compose stack behind Caddy,
-the restore of the dataset, the seeding and both k6 scripts; `deploy.sh` and `backup.sh` only against
-stand-ins for `aws` and Docker; the Terraform only with mocked providers
-(`terraform -chdir=deploy/terraform test`). Correct this file as you go.
+Run against AWS on 2026-12-26: Terraform, `deploy.sh`, restoring the dataset, seeding and both k6
+scripts. Not verified there: `backup.sh`, the rollback, the notification function and
+`terraform destroy`. Correct this file as you go.
 
 It costs money while the instances run: about $0.36 an hour for the two (us-east-1 on-demand list
 prices, check them first). They stop themselves 8 hours after booting; a stopped instance still pays

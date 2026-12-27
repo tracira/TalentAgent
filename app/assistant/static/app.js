@@ -178,8 +178,13 @@ async function showMatches() {
     say("assistant", "No open job fits these filters. Try removing the location or “Remote only”.");
     return;
   }
-  const heading = matches.length === 1 ? "Here is the best match." :
+  let heading = matches.length === 1 ? "Here is the best match." :
     `Here are your ${matches.length} best matches.`;
+  if (remembered("skills", null)?.length === 0) {
+    // Part of the heading, so that it is on screen with the results.
+    heading += " They are only a rough guess: I found no skills in your profile. Add your " +
+      "skills, your level (for example \"CS student\") and the kind of role you want.";
+  }
   say("assistant", heading, jobList(matches));
 }
 

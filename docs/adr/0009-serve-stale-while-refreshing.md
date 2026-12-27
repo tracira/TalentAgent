@@ -33,6 +33,12 @@ is visible on the next read.
 **Also changed: Caddy's memory limit, 256 MB to 512 MB.** It spent a 2,000 RPS test at the limit,
 with the kernel reclaiming its memory all the while.
 
+**Changed later: the Redis timeout, 50 ms to 500 ms.** On AWS (m6i.xlarge), with stale entries
+served, the same collapse came back at 1,000 requests a second: the timeouts fired because the
+event loop was too busy to read replies, not because Redis was slow. With 500 ms the same step
+passed. The price is that a Redis that hangs delays up to five requests per process by half a
+second before the breaker opens.
+
 ## Consequences
 
 - A job change is visible within 60 s, not 30 s, while the pipeline is up. This is the price. A

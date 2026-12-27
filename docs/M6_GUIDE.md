@@ -2,7 +2,7 @@
 
 **M6 解决一句话问题：简历里的延迟和吞吐数字，要有别人能复现的证据。**
 
-> **现状：代码写完，在本机演练过，AWS 上还一步没跑。** 所以还没有 `loadtest/reports/`，G2、G3 也还没有判定。
+> **现状：已经部署到 AWS 实测过，G2、G3 达标。** 200 RPS、缓存关时 p95 是 9.5 ms（目标 ≤45）；最高稳定吞吐缓存关 300 RPS、缓存开 1,200 RPS（4 倍）。报告在 [latency.md](../loadtest/reports/latency.md) 和 [throughput.md](../loadtest/reports/throughput.md)。
 
 ```
 你的电脑 ── terraform ──→ AWS
@@ -25,7 +25,7 @@
 | 3. 基础设施 | `deploy/terraform/` | 一条命令建，一条命令拆 |
 | 4. 实例上的脚本 | `deploy/aws/` | 部署、回滚、备份 |
 | 5. 本机演练 | 另起一套 compose 环境 | 花钱之前先把脚本的错找出来 |
-| 6. AWS 实测 | `loadtest/reports/` | **还没做** |
+| 6. AWS 实测 | `loadtest/reports/` | 第一次没达标，优化后达标，见第 4 节 |
 
 ### 常用命令
 
@@ -102,17 +102,40 @@ make loadreport                           # 从 loadtest/results 生成报告
 
 CI 里多了两项：生产 compose 配置检查、Terraform 测试。
 
-## 4. 已知问题
+## 4. AWS 实测和优化
+
+同一套机器和数据（19,859 个职位、5,000 个候选人），正式数字都是三轮：
+
+| | 优化前 | 优化后 |
+|---|---|---|
+| p95，200 RPS，缓存关 | 152 ms | 9.5 ms |
+| 最高稳定吞吐，缓存关 | 175 RPS | 300 RPS |
+| 最高稳定吞吐，缓存开 | 700 RPS | 1,200 RPS |
+
+“稳定”指 p95 < 100 ms、错误 < 0.1%、没有一个请求被跳过。跳过是指服务器卡住时 k6 的虚拟用户全在等回复，到点的请求发不出去。
+
+按做的顺序：
+
+| 改了什么 | 看哪里 | 效果 |
+|----------|--------|------|
+| 缓存没命中时少算：职位详情留在进程里（按行版本核对），只把要返回的几条排完 | [retrieval.py](../app/matching/retrieval.py) 的 `JobCards`、[rerank.py](../app/matching/rerank.py) 的 `best_matches` | 一次计算的 CPU 4.21 → 2.25 ms |
+| Redis 超时 50 → 500 ms | [config.py](../app/core/config.py)、[ADR 0009](adr/0009-serve-stale-while-refreshing.md) | 原来 1,000 RPS 就雪崩，改后通过 |
+| 启动后 `gc.freeze()`、Caddy 长连接放大、搜索事件攒 50 ms 一起发 | [main.py](../app/main.py)、[Caddyfile](../deploy/caddy/Caddyfile)、[search.py](../app/events/search.py) | 摸底（单次）1,000 → 1,100 |
+| 访问日志抽样、统计去重改成传一个数组 | [middleware.py](../app/core/middleware.py)、[analytics.py](../app/workers/analytics.py) | 摸底（单次）1,100 → 1,300；正式三轮停在 1,200 |
+
+为什么超时太短会雪崩：服务一忙，事件循环来不及读 Redis 的回复，50 ms 一过就被当成 Redis 挂了。熔断打开后缓存全部失效，请求都去查数据库，连接池耗尽，越来越慢。
+
+## 5. 已知问题
 
 | 问题 | 影响 | 打算 |
 |------|------|------|
-| AWS 上没跑过 | Terraform 只用假 provider 测过，真 AWS 可能不接受 | 第一次 `apply` 时修 |
-| 吞吐 4 倍还没确认 | 简历的数字可能要改 | 改缓存之前是 2.7 倍（600 → 1600）。改完后的三轮对比因为笔记本内存耗尽不能用，要在空闲的机器或 AWS 上重测 |
-| Redis 熔断后请求全压到数据库 | 压力大时连接池耗尽，服务可能恢复不过来 | 还没做：限制同时回源的请求数 |
+| 1,200 RPS 就是这台机器的上限附近 | 1,300 时有请求被跳过 | 要更高就换大机器或多台 |
+| Redis 熔断后请求全压到数据库 | 真的挂了时连接池可能耗尽 | 误判超时已修；限制同时回源的请求数还没做 |
+| 生产环境访问日志只记 1% 的成功读请求 | 查某一次成功请求时可能没有日志 | 需要时设 `TA_ACCESS_LOG_SAMPLE=1` |
 | 单台机器 | 机器坏了全停 | 作品项目可接受 |
 | 机器能读账号里所有 SSM 参数 | SSM 托管策略带来的 | 账号里只放这一个项目 |
 
-本机数字来自缩短版的测试，每档只跑 30 秒，不能当结果引用。
+本机演练的数字每档只跑 30 秒，不能当结果引用。
 
 ## 之后的优化
 
@@ -129,7 +152,7 @@ CI 里多了两项：生产 compose 配置检查、Terraform 测试。
 读“先返回旧结果”时，从 [matches.py](../app/cache/matches.py) 的 `get` 看起：版本号对得上是 `hit`；
 对不上但结果不到 60 秒是 `stale`，先返回，同时 `_refresh` 在后台重算；更旧或没有才是 `miss`。
 
-## 5. 动手验证
+## 6. 动手验证
 
 **1. 不用账号，检查 Terraform：**
 
@@ -165,4 +188,4 @@ set -a; . ./.env; set +a; cd loadtest && mkdir -p data results && python3 ../scr
 
 ## 下一步
 
-准备一个付费计划的 AWS 账号，把代码推到 GitHub 的 `main`，按 [runbook](runbooks/deploy.md) 部署压测，再回来填数字。M6 是最后一个里程碑：报告归档后，对照简历逐条核对，哪条没达到就改简历。
+M6 是最后一个性能里程碑。对照简历逐条核对时，数字以 `loadtest/reports/` 为准。不用的时候把实例停掉；不再需要就 `terraform destroy`（停机状态下磁盘仍在计费）。

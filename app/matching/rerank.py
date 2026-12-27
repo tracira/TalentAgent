@@ -9,15 +9,16 @@ Pure functions, no I/O, so the formula can be tested and evaluated on its own.
 import math
 from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass, replace
+from functools import lru_cache
+from typing import NamedTuple
 
 from app.matching.seniority import job_level, seniority_gap
 
 RRF_K = 60
 
 
-@dataclass(frozen=True)
-class Recalled:
-    """A job returned by stage one."""
+class Recalled(NamedTuple):
+    """A job returned by stage one. A tuple, because every match builds a hundred of them."""
 
     job_id: int
     external_id: str
@@ -69,9 +70,10 @@ def skill_overlap(
     """
     if not candidate or not job_skills:
         return None
-    total = sum(weights[skill] for skill in job_skills)
-    covered = sum(weights[skill] for skill in job_skills if skill in candidate)
-    return covered / total
+    by_skill, default = weights.by_skill, weights.default
+    of_job = [by_skill.get(skill, default) for skill in job_skills]
+    covered = [w for skill, w in zip(job_skills, of_job, strict=True) if skill in candidate]
+    return sum(covered) / sum(of_job)
 
 
 def _split(candidate: Collection[int], job: Recalled) -> tuple[tuple[int, ...], tuple[int, ...]]:
@@ -93,16 +95,26 @@ def rerank(
 
     `level` is the candidate's (see seniority.py); None leaves levels out of the score.
     """
-    ranked = []
-    for job in recalled:
-        overlap = skill_overlap(candidate, job.skill_ids, weights)
-        score = job.similarity
-        if overlap is not None:
-            score = alpha * job.similarity + (1 - alpha) * overlap
-        score -= beta * seniority_gap(level, job_level(job.title))
-        matched, missing = _split(candidate, job)
-        ranked.append(Ranked(job, score, matched, missing))
+    ranked = [
+        Ranked(job, _score(job, candidate, weights, alpha, level, beta), *_split(candidate, job))
+        for job in recalled
+    ]
     return sorted(ranked, key=lambda r: (-r.score, r.job.job_id))
+
+
+def _score(
+    job: Recalled,
+    candidate: Collection[int],
+    weights: Weights,
+    alpha: float,
+    level: int | None,
+    beta: float,
+) -> float:
+    overlap = skill_overlap(candidate, job.skill_ids, weights)
+    score = job.similarity
+    if overlap is not None:
+        score = alpha * job.similarity + (1 - alpha) * overlap
+    return score - beta * seniority_gap(level, job_level(job.title))
 
 
 def rrf_rerank(
@@ -121,7 +133,12 @@ def rrf_rerank(
 
 
 def role_key(job: Recalled) -> tuple[str, str]:
-    return job.company.casefold(), " ".join(job.title.casefold().split())
+    return _role(job.company, job.title)
+
+
+@lru_cache(maxsize=32_768)  # the same postings come back on every query
+def _role(company: str, title: str) -> tuple[str, str]:
+    return company.casefold(), " ".join(title.casefold().split())
 
 
 def collapse_roles(ranked: Sequence[Ranked]) -> list[Ranked]:
@@ -141,3 +158,33 @@ def collapse_roles(ranked: Sequence[Ranked]) -> list[Ranked]:
         if location and location != best[key].job.location and location not in elsewhere[key]:
             elsewhere[key].append(location)
     return [replace(item, other_locations=tuple(elsewhere[key])) for key, item in best.items()]
+
+
+def best_matches(
+    recalled: Sequence[Recalled],
+    candidate: Collection[int],
+    weights: Weights,
+    alpha: float,
+    *,
+    level: int | None = None,
+    beta: float = 0.0,
+    limit: int,
+) -> list[Ranked]:
+    """`collapse_roles(rerank(...))[:limit]`, building only what is returned.
+
+    The API keeps a handful of a hundred jobs, and building the rest cost more than scoring them.
+    """
+    scored = sorted(
+        (-_score(job, candidate, weights, alpha, level, beta), job.job_id, job) for job in recalled
+    )
+    best: dict[tuple[str, str], tuple[Recalled, float, list[str]]] = {}
+    for negated, _, job in scored:
+        key = role_key(job)
+        if (kept := best.get(key)) is None:
+            best[key] = (job, -negated, [])
+        elif job.location and job.location != kept[0].location and job.location not in kept[2]:
+            kept[2].append(job.location)
+    return [
+        Ranked(job, score, *_split(candidate, job), tuple(elsewhere))
+        for job, score, elsewhere in list(best.values())[:limit]
+    ]

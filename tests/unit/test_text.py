@@ -3,6 +3,7 @@ from app.embeddings.text import (
     build_embedding_text,
     build_profile_text,
     prioritize_requirements,
+    spell_out,
 )
 
 POSTING = """About us
@@ -54,3 +55,10 @@ def test_profile_text_is_a_query_with_an_optional_skills_line() -> None:
     assert text == QUERY_INSTRUCTION + "Backend developer."
     assert build_profile_text("x", ["SQL"], instruction=False, skills_line=True) == "Skills: SQL\nx"
     assert build_profile_text("x", [], instruction=False, skills_line=True) == "x"
+
+
+def test_job_title_shorthands_are_spelled_out_before_embedding() -> None:
+    assert spell_out("SDE intern") == "SDE (software development engineer) intern"
+    assert build_profile_text("swe", [], instruction=False) == "swe (software engineer)"
+    for unchanged in ("Sweet shop manager", "my-sde-tool", "Python developer."):
+        assert spell_out(unchanged) == unchanged

@@ -24,13 +24,14 @@ def dlq_name(prefix: str, topic: str, group: str) -> str:
     return f"{prefix}{topic}.{group}.dlq"
 
 
-def create_producer(settings: Settings) -> AIOKafkaProducer:
+def create_producer(settings: Settings, *, linger_ms: int = 0) -> AIOKafkaProducer:
     """Must be called inside a running event loop."""
     return AIOKafkaProducer(
         bootstrap_servers=settings.kafka_bootstrap,
         acks="all",
         enable_idempotence=True,  # a retried send is not stored twice, and order is kept
         request_timeout_ms=10_000,
+        linger_ms=linger_ms,  # how long to wait for more messages to send in one request
     )
 
 

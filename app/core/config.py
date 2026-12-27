@@ -16,6 +16,7 @@ class Settings(BaseSettings):
 
     environment: Literal["local", "ci", "prod"] = "local"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
+    access_log_sample: float = Field(1.0, ge=0, le=1)  # see app/core/middleware.py
 
     database_url: str = LOCAL_DATABASE_URL
     db_pool_size: int = 10
@@ -23,7 +24,9 @@ class Settings(BaseSettings):
     db_statement_timeout_ms: int = 500
 
     redis_url: str = "redis://localhost:6380/0"
-    redis_timeout_ms: int = 50
+    # A busy event loop reads a reply late. At 50 ms that looked like a dead Redis under load,
+    # the breaker opened and every request went to Postgres (docs/adr/0009).
+    redis_timeout_ms: int = 500
     redis_connect_timeout_ms: int = 250
 
     readiness_timeout_s: float = 1.0

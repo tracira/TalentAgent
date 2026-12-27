@@ -66,7 +66,7 @@ create_app()
 请求
  → middleware.py   分配 request_id，开始计时
  → health.py       处理路由
- → middleware.py   响应头写入 x-request-id，打一条访问日志
+ → middleware.py   响应头写入 x-request-id，打一条访问日志（生产环境里成功且快的 GET 只抽样记 1%，出错、写请求和超过 100 ms 的全记）
  → logging.py      输出成一行 JSON
 ```
 
@@ -92,7 +92,7 @@ create_app()
 | [db/session.py](../app/db/session.py) | 连接池 10，不允许超出 | 保护数据库 |
 | | `statement_timeout` 500 ms | 慢查询不拖垮服务 |
 | | `hide_parameters=True` | 异常信息里不带查询参数 |
-| [cache/client.py](../app/cache/client.py) | 操作超时 50 ms，连接超时 250 ms | 缓存慢了就放弃 |
+| [cache/client.py](../app/cache/client.py) | 操作超时 500 ms，连接超时 250 ms | 缓存慢了就放弃 |
 
 ### ⑥ 迁移：[migrations/](../migrations/env.py)
 

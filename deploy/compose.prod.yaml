@@ -62,6 +62,7 @@ services:
     environment:
       TA_ENVIRONMENT: prod
       TA_CACHE_ENABLED: ${TA_CACHE_ENABLED:-true}
+      TA_ACCESS_LOG_SAMPLE: ${TA_ACCESS_LOG_SAMPLE:-0.01}
       PROMETHEUS_MULTIPROC_DIR: /tmp/prom
 
   relay: *worker

@@ -1,4 +1,5 @@
 import logging
+import random
 import re
 import time
 import uuid
@@ -13,6 +14,7 @@ from app.core.problems import RETRY_AFTER_S, is_unavailable, problem_response
 logger = logging.getLogger("app.request")
 
 _VALID_REQUEST_ID = re.compile(r"[A-Za-z0-9._-]{1,64}")
+SLOW_S = 0.1  # the latency objective: a slower request is always logged
 
 
 class RequestContextMiddleware:
@@ -22,8 +24,10 @@ class RequestContextMiddleware:
     still carries the request id and the access log still sees the status.
     """
 
-    def __init__(self, app: ASGIApp) -> None:
+    def __init__(self, app: ASGIApp, *, sample: float = 1.0) -> None:
+        """`sample` is the share of successful, fast GETs that are logged."""
         self.app = app
+        self.sample = sample
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] != "http":
@@ -65,13 +69,21 @@ class RequestContextMiddleware:
             # The route template ("/v1/candidates/{candidate_id}/matches"), not the path.
             route = getattr(scope.get("route"), "path", "unmatched")
             observe_request(route, scope["method"], status, elapsed)
-            logger.info(
-                "request",
-                extra={
-                    "method": scope["method"],
-                    "path": scope["path"],
-                    "status": status,
-                    "duration_ms": round(elapsed * 1000, 2),
-                },
-            )
+            # The metrics above count every request. A line each, at a thousand a second, costs
+            # CPU the requests need, so ordinary reads are sampled (TA_ACCESS_LOG_SAMPLE).
+            if (
+                status >= 400
+                or scope["method"] != "GET"
+                or elapsed >= SLOW_S
+                or random.random() < self.sample  # noqa: S311 - which lines to keep, no secret
+            ):
+                logger.info(
+                    "request",
+                    extra={
+                        "method": scope["method"],
+                        "path": scope["path"],
+                        "status": status,
+                        "duration_ms": round(elapsed * 1000, 2),
+                    },
+                )
             request_id_var.reset(token)

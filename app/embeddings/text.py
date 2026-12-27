@@ -23,6 +23,14 @@ _MAX_SECTION_CHARS = 1500
 PROFILE_TEMPLATE_VERSION = "p1"
 # bge models are trained to see this in front of a query that searches longer passages.
 QUERY_INSTRUCTION = "Represent this sentence for searching relevant passages: "
+# Titles the model reads poorly in short: a profile of just "sde" matched almost at random.
+_SHORTHANDS = {
+    "sde": "software development engineer",
+    "swe": "software engineer",
+    "mle": "machine learning engineer",
+    "fde": "forward deployed engineer",
+}
+_SHORTHAND = re.compile(rf"(?<![\w-])({'|'.join(_SHORTHANDS)})(?![\w-])", re.IGNORECASE)
 
 
 def prioritize_requirements(description: str) -> str:
@@ -52,6 +60,11 @@ def build_embedding_text(title: str, skill_names: Sequence[str], description: st
     return "\n".join(parts)
 
 
+def spell_out(profile: str) -> str:
+    """The profile with the full title after each shorthand; otherwise unchanged."""
+    return _SHORTHAND.sub(lambda m: f"{m[0]} ({_SHORTHANDS[m[0].lower()]})", profile)
+
+
 def build_profile_text(
     profile: str,
     skill_names: Sequence[str],
@@ -66,6 +79,6 @@ def build_profile_text(
     parts = []
     if skills_line and skill_names:
         parts.append("Skills: " + ", ".join(skill_names))
-    parts.append(profile.strip())
+    parts.append(spell_out(profile).strip())
     text = "\n".join(parts)
     return QUERY_INSTRUCTION + text if instruction else text

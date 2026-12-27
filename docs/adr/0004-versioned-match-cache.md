@@ -41,7 +41,7 @@ of what makes it cheap.
 processes, the first takes a Redis lock (`SET NX PX 2000`); the others poll for its result for up to
 200 ms and then compute it themselves.
 
-**7. Redis failing is never the request failing.** 50 ms timeout, no retries, and after 5 failures in
+**7. Redis failing is never the request failing.** 500 ms timeout (50 ms at first: see ADR 0009), no retries, and after 5 failures in
 a row a circuit breaker skips Redis, trying again every 5 s. Readiness reports `degraded`, not down.
 
 **8. TTL 300 s, ±10%.** The bound on every kind of staleness, and the jitter keeps entries written

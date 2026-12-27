@@ -1,10 +1,12 @@
 import math
+import random
 
 import pytest
 
 from app.matching.rerank import (
     Recalled,
     Weights,
+    best_matches,
     collapse_roles,
     idf_weights,
     rerank,
@@ -107,3 +109,26 @@ def test_one_role_posted_in_several_cities_takes_one_place() -> None:
 
     assert [r.job.job_id for r in collapsed] == [1, 4]
     assert collapsed[0].other_locations == ("Berlin",)
+
+
+@pytest.mark.parametrize("seed", range(40))
+def test_best_matches_is_the_head_of_the_collapsed_ranking(seed: int) -> None:
+    draw = random.Random(seed)  # noqa: S311 - test data
+    jobs = [
+        job(
+            job_id,
+            draw.choice([0.5, 0.6, 0.7, draw.random()]),  # repeats, so that ties happen
+            tuple(draw.sample(range(8), draw.randrange(4))),
+            title=draw.choice(["Engineer", "engineer ", "Senior Engineer", "Intern", "Analyst"]),
+            company=draw.choice(["Acme", "ACME", "Other"]),
+            location=draw.choice(["Paris", "Berlin", "Rome", None]),
+        )
+        for job_id in draw.sample(range(1, 200), 40)
+    ]
+    have = set(draw.sample(range(8), draw.randrange(5)))
+    weights = idf_weights(100, {skill: draw.randrange(1, 90) for skill in range(6)})
+    level, limit = draw.choice([None, 0, 3]), draw.randrange(1, 15)
+
+    expected = collapse_roles(rerank(jobs, have, weights, 0.9, level=level, beta=0.04))[:limit]
+
+    assert best_matches(jobs, have, weights, 0.9, level=level, beta=0.04, limit=limit) == expected

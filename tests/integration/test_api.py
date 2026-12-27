@@ -13,7 +13,7 @@ from app.cache.matches import bump_corpus_version
 from app.core.config import Settings
 from app.ingest.pipeline import ingest_jobs
 from app.main import create_app
-from app.matching.retrieval import keyword_search, recall
+from app.matching.retrieval import keyword_search, location_pattern, recall
 from app.matching.skills import Vocabulary
 from tests.api import (
     JOBS,
@@ -251,6 +251,56 @@ async def test_admin_adds_edits_and_closes_a_job(
     assert (await stored())[2] is None  # the daily sync must not reopen it
     assert await bump_corpus_version(settings)  # the cache-invalidator's part, within 30 s
     assert new["id"] not in [m["job_id"] for m in await matches(client, settings, candidate)]
+
+
+async def test_job_details_kept_in_memory_follow_any_edit(
+    client: AsyncClient, settings: Settings, engine: AsyncEngine
+) -> None:
+    candidate = str(uuid4())
+    await put_profile(client, settings, candidate)
+    first = (await matches(client, settings, candidate))[0]
+
+    # Not through the API, and without touching updated_at: only the row version tells.
+    async with engine.begin() as connection:
+        await connection.execute(
+            text("UPDATE jobs SET url = 'https://example.com/moved' WHERE id = :id"),
+            {"id": first["job_id"]},
+        )
+    assert await bump_corpus_version(settings)
+
+    again = (await matches(client, settings, candidate))[0]
+    assert (again["job_id"], again["url"]) == (first["job_id"], "https://example.com/moved")
+
+
+@pytest.mark.parametrize(
+    ("query", "location", "found"),
+    [
+        ("US", "Aarhus, Denmark", False),
+        ("US", "Canberra, Australia", False),
+        ("US", "Bengaluru, India", False),
+        ("US", "Toronto, ON, Canada", False),
+        ("US", "San Francisco, CA", True),
+        ("us", "New York City, New York", True),
+        ("US", "US-Remote, Chicago", True),
+        ("UK", "London, England", True),
+        ("uk", "Milwaukee, WI", False),
+        ("york", "NEW YORK, NY", True),
+        ("lond", "London, United Kingdom", True),
+        ("ny", "Sunnyvale", False),
+        ("(remote)", "Berlin (Remote)", True),
+        ("%", "Remote", False),
+    ],
+)
+async def test_a_location_is_matched_by_words_not_letters(
+    engine: AsyncEngine, query: str, location: str, found: bool
+) -> None:
+    async with engine.connect() as connection:
+        matched = await connection.scalar(
+            text("SELECT CAST(:location AS text) ~ CAST(:pattern AS text)"),
+            {"location": location, "pattern": location_pattern(query)},
+        )
+
+    assert matched is found
 
 
 async def test_job_patch_errors(client: AsyncClient, settings: Settings) -> None:

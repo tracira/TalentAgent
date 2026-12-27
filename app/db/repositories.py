@@ -3,7 +3,7 @@
 from typing import Any
 from uuid import UUID, uuid4
 
-from sqlalchemy import Row, delete, func, select, update
+from sqlalchemy import Row, Text, cast, delete, func, select, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncConnection
 
@@ -17,7 +17,7 @@ async def get_candidate(connection: AsyncConnection, candidate_id: UUID) -> AnyR
         Candidate.owner_sub,
         Candidate.profile_text,
         Candidate.skill_ids,
-        Candidate.embedding,
+        cast(Candidate.embedding, Text).label("embedding"),  # only ever sent back to a search
         Candidate.model_version,
         Candidate.skills_version,
         Candidate.content_hash,
