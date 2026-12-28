@@ -82,6 +82,45 @@ services:
     logging: *logging
     mem_limit: 256m
 
+  # The job-search page. It has no sign-in and acts as one user, so like Grafana it listens on
+  # loopback only, is never behind Caddy and is reached with SSM port forwarding. deploy.sh
+  # starts it when an Anthropic key is stored.
+  assistant:
+    profiles: ["assistant"]
+    image: talentagent-assistant:${IMAGE_TAG:-dev}
+    build:
+      context: ..
+      args:
+        SYNC_GROUPS: "--group assistant"
+    command: ["uvicorn", "app.assistant.web:create_app", "--factory", "--host", "0.0.0.0",
+      "--port", "8080", "--no-access-log"]
+    environment:
+      TA_ENVIRONMENT: prod
+      # It talks to the API only. The settings want a non-local address; no password is given.
+      TA_DATABASE_URL: postgresql+asyncpg://talent@postgres:5432/talent
+      TA_JWT_SECRET: ${TA_JWT_SECRET:-}
+      TA_ASSISTANT_PRIVATE: "true"
+      TA_ASSISTANT_API_URL: http://api:8000
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    ports:
+      - "127.0.0.1:8080:8080"
+    healthcheck:
+      test: ["CMD", "python", "-c",
+        "import urllib.request as u; u.urlopen('http://127.0.0.1:8080/api/status', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    mem_limit: 512m
+    logging: *logging
+    depends_on:
+      api:
+        condition: service_healthy
+
   # TLS on 443. Reach Grafana and Prometheus with SSM port forwarding, not from here.
   caddy:
     profiles: ["app"]

@@ -48,6 +48,23 @@ curl -s http://127.0.0.1:8000/readyz
 
 Grafana and Prometheus listen on loopback only. Forward a port with the `grafana_tunnel` output.
 
+## The job-search page (optional)
+
+Store an Anthropic API key once, from your own machine. It is billed to your Console account and
+must not pass through a chat, a file in the repository or Terraform:
+
+```bash
+read -rs KEY && aws ssm put-parameter --region us-east-1 --name /talentagent/anthropic-api-key --type SecureString --value "$KEY"; unset KEY
+```
+
+Deploy again. `deploy.sh` finds the key and starts the page on the instance's port 8080, loopback
+only: it has no sign-in, so do not put it behind Caddy or open the port. Forward the port with the
+AWS Session Manager plugin and open <http://localhost:8080>:
+
+```bash
+aws ssm start-session --region us-east-1 --target <app instance id> --document-name AWS-StartPortForwardingSession --parameters portNumber=8080,localPortNumber=8080
+```
+
 ## Load the 20,000 jobs
 
 On your machine (needs `make up` and the evaluation database of `make ingest` or
