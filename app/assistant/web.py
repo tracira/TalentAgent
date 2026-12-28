@@ -1,9 +1,10 @@
 """The assistant's web page and the few endpoints it calls.
 
-For your own machine only. It signs API tokens itself, like scripts/dev_token.py, so whoever
-can reach it acts as the local user. It therefore refuses to run in production, answers only
-to local host names, and takes writes only as JSON, which another website cannot send here
-without a preflight that fails.
+It has no sign-in of its own: it signs API tokens itself, like scripts/dev_token.py, so whoever
+can reach it acts as one user and spends your Claude credit. It therefore answers only to local
+host names, takes writes only as JSON, which another website cannot send here without a preflight
+that fails, and refuses to run in production unless TA_ASSISTANT_PRIVATE says that nothing but
+the machine's own loopback reaches the port, as deploy/compose.prod.yaml arranges.
 
     make run         # the API, on :8000
     make assistant   # this page, on http://127.0.0.1:8080
@@ -53,6 +54,7 @@ class AssistantSettings(BaseSettings):
     api_url: str = "http://127.0.0.1:8000"
     sub: str = "web-demo"  # whose profile and applications the page works with
     model: str = MODEL  # TA_ASSISTANT_MODEL, for example claude-haiku-5-5 to spend less
+    private: bool = False  # lets it start in production: see the top of this file
     # Read from .env too, which the SDK on its own does not do.
     anthropic_api_key: SecretStr | None = Field(None, validation_alias="ANTHROPIC_API_KEY")
 
@@ -103,7 +105,7 @@ def create_app(
     """`transport` and `claude` replace the network in tests."""
     settings = settings or Settings()
     assistant = assistant or AssistantSettings()
-    if settings.environment == "prod":
+    if settings.environment == "prod" and not assistant.private:
         raise ValueError("the assistant page is for local use and signs its own tokens")
     require_secret(settings)
 

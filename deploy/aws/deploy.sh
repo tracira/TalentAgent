@@ -23,11 +23,13 @@ private_ip() {
 }
 
 write_env() {
-  local sha=$1 password secret address
+  local sha=$1 password secret address anthropic
   # Assigned one at a time, so that a failed lookup stops the script.
   password=$(parameter postgres-password)
   secret=$(parameter jwt-secret)
   address=$(private_ip)
+  # Stored by hand, not by Terraform, so that the key is never in its state. Optional.
+  anthropic=$(parameter anthropic-api-key 2>/dev/null) || anthropic=""
   install -d -m 0700 "$(dirname "$ENV_FILE")"
   (
     umask 077
@@ -36,6 +38,7 @@ write_env() {
       "TA_JWT_SECRET=$secret" \
       "TA_SITE_ADDRESS=$address" \
       "TA_NOTIFY_LAMBDA=$NOTIFY_LAMBDA" \
+      "ANTHROPIC_API_KEY=$anthropic" \
       "AWS_DEFAULT_REGION=$AWS_REGION" \
       "IMAGE_TAG=$sha" \
       "TA_API_WORKERS=${TA_API_WORKERS:-4}" \
@@ -56,6 +59,12 @@ main() {
 
   local compose=(docker compose --env-file "$ENV_FILE"
     -f deploy/compose.yaml -f deploy/compose.prod.yaml --profile app)
+  # The job-search page runs only when there is a key for it.
+  local assistant=false
+  if grep -q '^ANTHROPIC_API_KEY=.' "$ENV_FILE"; then
+    assistant=true
+    compose+=(--profile assistant)
+  fi
   if [[ $mode == --rollback ]]; then
     docker image inspect "talentagent:$sha" >/dev/null
     "${compose[@]}" up -d --no-build --no-deps --wait api relay analytics notification invalidator
@@ -63,6 +72,10 @@ main() {
     if ! docker image inspect "talentagent:$sha" >/dev/null 2>&1; then
       python3 scripts/fetch_model.py # the embedding model, checked by size and sha256
       "${compose[@]}" build migrate
+    fi
+    if $assistant && ! docker image inspect "talentagent-assistant:$sha" >/dev/null 2>&1; then
+      python3 scripts/fetch_model.py
+      "${compose[@]}" build assistant
     fi
     "${compose[@]}" up -d --wait
   fi

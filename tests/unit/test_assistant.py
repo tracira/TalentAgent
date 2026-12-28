@@ -192,3 +192,4 @@ def test_it_does_not_start_in_production() -> None:
 
     with pytest.raises(ValueError, match="local use"):
         create_app(production)
+    create_app(production, AssistantSettings(private=True))  # loopback only: allowed
