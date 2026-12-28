@@ -11,6 +11,16 @@ let chatOn = false;
 let pending = false; // a change is waiting for Confirm or Cancel
 let working = false;
 
+const EXAMPLE = "CS master's student. Python, Java, SQL, AWS. Built a REST service with FastAPI " +
+  "and PostgreSQL, added Redis caching and Kafka consumers, deployed with Docker and Terraform. " +
+  "Looking for a backend software engineering internship.";
+
+// "home" asks for the profile; "results" is the conversation with the matches.
+function show(view) {
+  byId("home").hidden = view !== "home";
+  byId("results").hidden = view !== "results";
+}
+
 function element(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);
   node.append(...children);
@@ -38,6 +48,7 @@ async function api(method, path, body) {
 }
 
 function say(role, text, extra) {
+  show("results"); // whatever is said has to be on screen
   const bubble = element("p", { className: "bubble", textContent: text });
   const message = element("div", { className: `message ${role}` }, bubble);
   if (extra) {
@@ -45,9 +56,11 @@ function say(role, text, extra) {
     message.append(extra);
   }
   log.append(message);
-  // Show the start of a long answer, not its end. On a narrow screen this moves the page.
-  if (extra) message.scrollIntoView({ block: "start" });
-  else log.scrollTop = log.scrollHeight;
+  // Show the start of a long answer, not its end; the first answer also keeps the heading in
+  // view. On a narrow screen this moves the page.
+  if (!extra) message.scrollIntoView({ block: "nearest" });
+  else if (log.childElementCount > 2) message.scrollIntoView({ block: "start" });
+  else document.querySelector(".scroll").scrollTop = 0;
   return message;
 }
 
@@ -132,19 +145,23 @@ function trackControls(job) {
 function jobCard(job, rank) {
   const others = job.other_locations.length;
   const where = [
-    job.company,
     job.location,
     others ? `+${others} more location${others > 1 ? "s" : ""}` : null,
     job.remote ? "Remote" : null,
   ].filter(Boolean).join(" · ");
+  const skills = job.matched_skills.length + job.missing_skills.length;
   const card = element("li", { className: "job" },
-    element("h3", { textContent: `${rank}. ${job.title}` }),
-    element("p", { textContent: where }));
+    element("span", { className: "index", textContent: String(rank).padStart(2, "0") }),
+    element("h3", { textContent: job.title }),
+    element("span", { className: "company", textContent: job.company }),
+    element("span", { className: "where", textContent: where }),
+    element("span", { className: "fit",
+      textContent: skills ? `${job.matched_skills.length}/${skills}` : "–" }));
   if (job.matched_skills.length) {
-    card.append(skillRow("You have", job.matched_skills, "have"));
+    card.append(skillRow("Have", job.matched_skills, "have"));
   }
   if (job.missing_skills.length) {
-    card.append(skillRow("Also asks for", job.missing_skills, ""));
+    card.append(skillRow("Need", job.missing_skills, ""));
   }
   const actions = element("div", { className: "actions" });
   const url = job.url && webLink(job.url);
@@ -168,12 +185,16 @@ function searchParams() {
 }
 
 function jobList(matches) {
+  const columns = element("li", { className: "columns", ariaHidden: "true" },
+    ...["No.", "Role", "Company", "Location", "Skills"]
+      .map((name) => element("span", { textContent: name })));
   return element("ol", { className: "jobs" },
-    ...matches.map((job, index) => jobCard(job, index + 1)));
+    columns, ...matches.map((job, index) => jobCard(job, index + 1)));
 }
 
 async function showMatches() {
   const { matches } = await api("GET", `/api/matches?${searchParams()}`);
+  byId("count-jobs").textContent = matches.length;
   if (!matches.length) {
     say("assistant", "No open job fits these filters. Try removing the location or “Remote only”.");
     return;
@@ -189,13 +210,15 @@ async function showMatches() {
 }
 
 function showSkills(skills) {
+  byId("count-skills").textContent = skills.length || "–";
   byId("skills").hidden = !skills.length;
   byId("skills").querySelector("ul").replaceChildren(
     ...skills.map((name) => element("li", { textContent: name })));
 }
 
 function setControls() {
-  document.querySelectorAll(".panel button").forEach((button) => { button.disabled = working; });
+  document.querySelectorAll("header button, #profile-form button, #filter-form button")
+    .forEach((button) => { button.disabled = working; });
   const closed = !chatOn || working || pending;
   byId("message").disabled = closed;
   byId("composer").querySelector("button").disabled = closed;
@@ -274,6 +297,26 @@ function showTurn(turn) {
   else if (!turn.reply && !cards) say("assistant", "Done.");
 }
 
+byId("edit-profile").addEventListener("click", () => {
+  byId("back").hidden = !byId("log").childElementCount;
+  show("home");
+  byId("profile").focus();
+});
+
+byId("back").addEventListener("click", () => show("results"));
+
+byId("example").addEventListener("click", () => {
+  byId("profile").value = EXAMPLE;
+  byId("profile").focus();
+});
+
+byId("profile").addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
+    event.preventDefault();
+    byId("profile-form").requestSubmit();
+  }
+});
+
 byId("profile-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const text = byId("profile").value.trim();
@@ -323,17 +366,16 @@ async function start() {
     const status = await api("GET", "/api/status");
     candidate = status.candidate_id;
     chatOn = status.chat;
-    if (chatOn) byId("message").placeholder = "Ask for jobs, or tell me about yourself";
+    document.body.classList.toggle("chat-off", !chatOn);
+    byId("chat-note").hidden = !status.note;
+    byId("chat-note").textContent = status.note ?? "";
     byId("profile").value = remembered("profile", "");
     showSkills(remembered("skills", []));
-    say("assistant", "Hi! I find open jobs that fit your background.");
-    if (status.note) say("assistant", status.note);
     try {
       await showMatches();
     } catch (error) {
       if (error.status !== 404) throw error;
-      say("assistant",
-        "Paste your skills and experience under “Your profile”, then press “Save and find jobs”.");
+      show("home"); // no profile saved yet
     }
   });
 }
