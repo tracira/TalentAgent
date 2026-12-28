@@ -3,8 +3,10 @@ groups:
   - name: talentagent
     rules:
       # Replay groups only run by hand, so their lag says nothing about health.
+      # The exporter reports -1 for a partition with no committed offset, which would cancel out
+      # real backlog, so it counts as 0. Messages waiting in such a partition are not counted.
       - record: group:kafka_consumergroup_lag:sum
-        expr: sum by (consumergroup) (kafka_consumergroup_lag{consumergroup!~"(.*[.])?replay[.].*"})
+        expr: sum by (consumergroup) (clamp_min(kafka_consumergroup_lag{consumergroup!~"(.*[.])?replay[.].*"}, 0))
 
       - alert: MatchLatencyHigh
         expr: |

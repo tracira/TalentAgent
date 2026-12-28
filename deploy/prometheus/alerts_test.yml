@@ -108,6 +108,36 @@ tests:
           - labels: 'ALERTS{alertname="ConsumerLagGrowing", alertstate="firing", consumergroup="analytics", severity="page"}'
             value: 1
 
+  # kafka-exporter says -1 for a partition with no committed offset, if the group has committed
+  # others of that topic. Five of those must not take 5 off the backlog of the sixth.
+  - name: partitions with no committed offset do not hide a backlog
+    interval: 30s
+    input_series:
+      - series: 'kafka_consumergroup_lag{consumergroup="notification", topic="talent.application.v1", partition="0"}'
+        values: "0+1x40"
+      - series: 'kafka_consumergroup_lag{consumergroup="notification", topic="talent.application.v1", partition="1"}'
+        values: "-1x40"
+      - series: 'kafka_consumergroup_lag{consumergroup="notification", topic="talent.application.v1", partition="2"}'
+        values: "-1x40"
+      - series: 'kafka_consumergroup_lag{consumergroup="notification", topic="talent.application.v1", partition="3"}'
+        values: "-1x40"
+      - series: 'kafka_consumergroup_lag{consumergroup="notification", topic="talent.application.v1", partition="4"}'
+        values: "-1x40"
+      - series: 'kafka_consumergroup_lag{consumergroup="notification", topic="talent.application.v1", partition="5"}'
+        values: "-1x40"
+    promql_expr_test:
+      - expr: group:kafka_consumergroup_lag:sum
+        eval_time: 5m
+        exp_samples:
+          - labels: 'group:kafka_consumergroup_lag:sum{consumergroup="notification"}'
+            value: 10
+      # Over 10 from 5m30s, so it fires at 15m30s. With the -1s counted it would be 18m.
+      - expr: ALERTS{alertstate="firing"}
+        eval_time: 17m
+        exp_samples:
+          - labels: 'ALERTS{alertname="ConsumerLagGrowing", alertstate="firing", consumergroup="notification", severity="page"}'
+            value: 1
+
   - name: a backlog that drains, a flat one, and a replay group are not falling behind
     interval: 30s
     input_series:
