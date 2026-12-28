@@ -352,6 +352,23 @@ Terraform tests and security scans, then builds the image. The full crash test r
 
 ## License
 
-[MIT](LICENSE) for the code. Job titles and company names in the evaluation data and screenshots
-belong to their owners; the Kaggle dataset and the
-[embedding model](https://huggingface.co/BAAI/bge-small-en-v1.5) keep their own terms.
+TalentAgent's own code and documentation are under the [MIT License](LICENSE). What it uses keeps
+its own terms:
+
+| Part | License or terms |
+| --- | --- |
+| Code, documentation, skill vocabulary, evaluation profiles | [MIT](LICENSE) |
+| Embedding model, [bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5) | MIT |
+| Kaggle job data (not included here) | CC BY-SA 4.0 |
+| Job titles and company names in the evaluation data and screenshots | Belong to their owners |
+| PostgreSQL, pgvector | PostgreSQL License |
+| Redis 7.4 | RSALv2 or SSPLv1 |
+| Kafka, kafka_exporter, Prometheus, Caddy | Apache-2.0 |
+| Grafana, k6 | AGPL-3.0 |
+| Python packages | Listed one by one in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) |
+
+## Contributing
+
+[Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) ·
+[Security](SECURITY.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md) ·
+[Citation](CITATION.cff)

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use TalentAgent, please cite it as below."
+title: "TalentAgent: semantic job matching"
+type: software
+authors:
+  - family-names: Cheng
+    given-names: Guoyueyang
+repository-code: "https://github.com/tracira/TalentAgent"
+url: "https://tracira.github.io/portfolio/talentagent/"
+license: MIT
+keywords:
+  - semantic search
+  - job matching
+  - pgvector
+  - FastAPI
+  - Kafka
+  - Redis
